@@ -1,27 +1,19 @@
-// Importa provas FGV (PDF) + gabaritos para o banco de questões do app.
-// Uso: node tools/import-provas.mjs [pasta-das-provas]   (padrão: ../provas, com as de 2026 em ../provas/2026)
-// Gera src/provas.json e tools/figuras/regioes.json (áreas de figura a recortar; ver tools/figuras).
-// Fontes: FGV Conhecimento – DATAPREV 2024 (gabarito definitivo) e DATAPREV 2026 (gabarito preliminar de 13/10/2026).
+// Extrai e classifica os cadernos oficiais. A validação e a promoção do banco ficam em importar.mjs.
 import { execFileSync } from 'node:child_process';
-import fs from 'node:fs';
 import path from 'node:path';
 import { loadLines, makeLine } from './pdf-layout.mjs';
 import { formatBlocks, inline } from './formatar.mjs';
 
-const PDFTOTEXT = process.env.PDFTOTEXT || 'C:\\Program Files\\Git\\mingw64\\bin\\pdftotext.exe';
-const dir = path.resolve(process.argv[2] || '../provas');
-const OUT = path.join(import.meta.dirname, '..', 'src', 'provas.json');
-const REGIOES = path.join(import.meta.dirname, 'figuras', 'regioes.json');
+const PDFTOTEXT = process.env.PDFTOTEXT || (process.platform === 'win32' ? 'C:\\Program Files\\Git\\mingw64\\bin\\pdftotext.exe' : 'pdftotext');
 
 // Modo de importação:
 //   all    = todas as 70 questões (gerais deduplicadas entre cadernos)
 //   filtro = gerais + específicas que batem com o edital do Perfil 3 (curadoria de 2024)
-const EXAMES = [
+export const EXAMES = [
   {
     ano: 2024,
     source: 'fgv2024',
-    pasta: dir,
-    gabarito: { file: 'FGV2024_DATAPREV_Gabarito_Definitivo.pdf', tipo: 'definitivo' },
+    subpasta: '',
     provas: [
       ['FGV2024_DATAPREV_DevSoftware_Tipo1.pdf', 'Desenvolvimento de Software', 'Dev Software', 'all'],
       ['FGV2024_DATAPREV_ArquiteturaEngenharia_Tipo1.pdf', 'Arquitetura, Engenharia e Sustentação Tecnológica', 'Arquitetura', 'filtro'],
@@ -37,8 +29,7 @@ const EXAMES = [
     // Administração e Governança e Engenharia (estatística) não são de TI e ficam de fora.
     ano: 2026,
     source: 'fgv2026',
-    pasta: path.join(dir, '2026'),
-    gabarito: { file: 'dataprev2026-gabaritos-para-publicacao.pdf', tipo: 'preliminar' },
+    subpasta: '2026',
     provas: [
       ['analista-de-tecnologia-da-informacao-desenvolvimento-de-software-cns003-tipo-1.pdf', 'DESENVOLVIMENTO DE SOFTWARE', 'Dev Software', 'all'],
       ['analista-de-tecnologia-da-informacao-arquitetura-engenharia-e-sustentacao-tecnologica-cns002-tipo-1.pdf', 'ARQUITETURA, ENGENHARIA E SUSTENTAÇÃO TECNOLÓGICA', 'Arquitetura', 'all'],
@@ -50,8 +41,6 @@ const EXAMES = [
     ],
   },
 ];
-
-const SPEC = new Set(['dev', 'arq', 'proc', 'seg', 'bd', 'gov', 'outros']);
 
 // Tópicos do edital do Perfil 3 (Anexo I) → disciplina do app. Pesos por palavra-chave.
 const TOPICS = {
@@ -105,11 +94,16 @@ const dedupKeys = (stem, opts) => {
 };
 
 // ───────────────────────────── gabaritos ─────────────────────────────
-const pdfText = (file) => execFileSync(PDFTOTEXT, ['-layout', '-enc', 'UTF-8', file, '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+const pdfText = (file, args = []) => execFileSync(PDFTOTEXT, ['-layout', '-enc', 'UTF-8', ...args, file, '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
 
 // { 'TÍTULO DO CADERNO': ['E','D',...] } — apenas o TIPO 1. Anuladas aparecem como '*'.
-function parseGabarito(file) {
-  const lines = pdfText(file).split(/\r?\n/).map((l) => l.trim());
+function parseGabarito(file, { tipo, ano }) {
+  const text = pdfText(file);
+  const heading = text.match(/GABARITOS?\s+(?:OFICIA(?:L|IS)\s+)?(DEFINITIV[OA]S?|PRELIMINAR(?:ES)?)\b[^\r\n]*(\d{2}\/\d{2}\/\d{4})/i);
+  if (!heading || !heading[1].toLowerCase().startsWith(tipo === 'definitivo' ? 'definitiv' : 'preliminar') || !heading[2].endsWith(String(ano))) {
+    throw new Error(`O cabeçalho de ${file} não corresponde ao gabarito ${tipo} de ${ano}.`);
+  }
+  const lines = text.split(/\r?\n/).map((l) => l.trim());
   const result = {};
   let title = [];
   for (let i = 0; i < lines.length; i++) {
@@ -122,12 +116,17 @@ function parseGabarito(file) {
     title = [];
     if (tipo[1] !== '1') continue;
     const answers = [];
-    for (let j = i + 1; j < lines.length && answers.length < 70; j++) {
-      if (/^\d+(\s+\d+)+$/.test(lines[j])) {
-        answers.push(...lines[j + 1].replace(/\s+/g, '').split(''));
-        j++;
-      }
+    let j = i + 1;
+    while (answers.length < 70) {
+      while (j < lines.length && !lines[j]) j++;
+      if (!/^\d+(?:\s+\d+)+$/.test(lines[j])) break;
+      const numbers = lines[j++].split(/\s+/).map(Number);
+      const letters = (lines[j++] ?? '').replace(/\s+/g, '');
+      if (!/^[A-E*]+$/.test(letters) || letters.length !== numbers.length ||
+          !numbers.every((n, k) => n === answers.length + k + 1)) break;
+      answers.push(...letters);
     }
+    if (Object.hasOwn(result, name.toUpperCase())) throw new Error(`Gabarito com título repetido: ${name}`);
     result[name.toUpperCase()] = answers;
   }
   return result;
@@ -193,15 +192,20 @@ function findFigs(seq, L, { endBreak = false } = {}) {
   return figs;
 }
 
-async function parseProva(file) {
+export async function parseProva(file, {
+  total = 70,
+  heading = /^(Conhecimentos Gerais|Língua Portuguesa)/i,
+  extraHeading,
+} = {}) {
   const L = await loadLines(file);
   const { lines } = L;
   const atLeft = (l) => Math.abs(l.xRel) < 3;
+  const findSection = (line) => sectionOf(line) || (extraHeading?.test(line.text) ? 'esp' : null);
 
   // Início de cada questão: linha só com o número, na margem da coluna (de preferência em negrito)
   const starts = [];
-  let from = lines.findIndex((l) => /^(Conhecimentos Gerais|Língua Portuguesa)/i.test(l.text));
-  for (let n = 1; n <= 70; n++) {
+  let from = lines.findIndex((l) => heading.test(l.text));
+  for (let n = 1; n <= total; n++) {
     const cand = (bold) => lines.findIndex((l, i) => i > from && atLeft(l) && l.text === String(n) && (!bold || l.runs[0].st));
     const k = cand(true) >= 0 ? cand(true) : cand(false);
     if (k < 0) throw new Error(`não achei a questão ${n}`);
@@ -212,8 +216,8 @@ async function parseProva(file) {
   const qs = [];
   let section = 'port';
   let ctx = null; // { text, left, lines }
-  for (let n = 1; n <= 70; n++) {
-    const end = n < 70 ? starts[n + 1] : lines.length;
+  for (let n = 1; n <= total; n++) {
+    const end = n < total ? starts[n + 1] : lines.length;
     const seg = lines.slice(starts[n] + 1, end);
 
     // Alternativas: itens que começam com (A)…(E), em ordem
@@ -241,7 +245,7 @@ async function parseProva(file) {
 
     // Enunciado (antes da (A)) e alternativas (sub-linhas entre marcadores)
     const [aLi, aIi] = marks[0];
-    const stemLines = seg.slice(0, aLi).filter((l) => !sectionOf(l) && !isJunk(l));
+    const stemLines = seg.slice(0, aLi).filter((l) => !findSection(l) && !isJunk(l));
     if (aIi > 0) stemLines.push(sub(seg[aLi], 0, aIi, L));
     const optLines = [];
     let trailing = [];
@@ -263,7 +267,8 @@ async function parseProva(file) {
         let j = li + 1;
         const allBold = (l) => l.runs.every((r) => r.st === 'b' || !r.t.trim());
         const cont = (l, prev) =>
-          l.xRel > 9 && l.xRel < 19 && !sectionOf(l) && !(allBold(l) && !allBold(prev)) &&
+          l.xRel > 9 && (l.xRel < 19 || (extraHeading && l.runs.some((run) => run.st === 'code'))) &&
+          !findSection(l) && !(allBold(l) && !allBold(prev)) &&
           (l.page !== prev.page || l.col !== prev.col || l.y - prev.y < L.lineGap * 1.12);
         while (j < seg.length && cont(seg[j], seg[j - 1])) out.push(seg[j++]);
         trailing = seg.slice(j);
@@ -287,15 +292,15 @@ async function parseProva(file) {
     const curCtx = ctx && ctx.left > 0 ? ctx : null;
     const curSection = section;
     if (ctx) ctx.left--;
-    if (n < 70) {
-      const secLine = trailing.find((l) => sectionOf(l));
+    if (n < total) {
+      const secLine = trailing.find((l) => findSection(l));
       if (secLine) {
-        section = sectionOf(secLine);
+        section = findSection(secLine);
         ctx = null;
         optLines[4].push(...trailing.slice(0, trailing.indexOf(secLine)).filter((l) => !isJunk(l)));
         trailing = trailing.slice(trailing.indexOf(secLine) + 1);
       }
-      trailing = trailing.filter((l) => !isJunk(l) && !sectionOf(l));
+      trailing = trailing.filter((l) => !isJunk(l) && !findSection(l));
       if (trailing.length) {
         const text = trailing.map((l) => l.text).join(' ');
         if (contextCount(text) < Infinity) {
@@ -307,6 +312,7 @@ async function parseProva(file) {
 
     qs.push({
       n,
+      page: numLine.page,
       section: curSection,
       ctx: curCtx,
       stemLines,
@@ -317,101 +323,97 @@ async function parseProva(file) {
   return { qs, L };
 }
 
-// ───────────────────────────── principal ─────────────────────────────
-const all = [];
-const seen = new Map(); // dedup das gerais repetidas entre cadernos
-const regioes = {}; // arquivo da figura → { pdf, parts }
-const dropped = [];
-const report = [];
-let anuladas = 0;
+export async function extrairQuestoes(dir, gabaritos) {
+  const all = [];
+  const seen = new Map();
+  const regioes = {};
+  const dropped = [];
+  const report = [];
+  let anuladas = 0;
 
-for (const ex of EXAMES) {
-  const gabFile = path.join(ex.pasta, ex.gabarito.file);
-  if (!fs.existsSync(gabFile)) { console.warn(`(pulando ${ex.ano}: gabarito não encontrado)`); continue; }
-  const gab = parseGabarito(gabFile);
-  const tag = String(ex.ano).slice(2);
-  for (const [file, gabName, label, mode] of ex.provas) {
-    const pdf = path.join(ex.pasta, file);
-    if (!fs.existsSync(pdf)) { console.warn(`(pulando ${file}: não encontrado)`); continue; }
-    const up = (t) => t.toUpperCase().replace(/[^A-ZÀ-Ú]/g, '');
-    const key = Object.keys(gab).find((k) => up(k).endsWith(up(gabName)));
-    const answers = gab[key];
-    if (!answers || answers.length !== 70) throw new Error(`gabarito de "${gabName}" inválido (${answers?.length}) — títulos: ${Object.keys(gab).join(' | ')}`);
-    let parsed;
-    try {
-      parsed = await parseProva(pdf);
-    } catch (e) {
-      console.warn(`⚠️  ${ex.ano} ${label}: ${e.message} (caderno pulado)`);
-      continue;
-    }
-    const { qs, L } = parsed;
-    let added = 0;
-    for (const q of qs) {
-      const ans = answers[q.n - 1];
-      if (!'ABCDE'.includes(ans)) { anuladas++; continue; }
-      const ref = `${label} Q${q.n}`;
-      if (q.broken) { dropped.push(`${ex.ano} ${ref}: incompleta no PDF (alternativas em imagem)`); continue; }
-      const id = `fgv${tag}-${label}-${q.n}`.replace(/\s+/g, '_');
-
-      // Figuras → nomes de arquivo; o recorte é feito depois por tools/figuras (Electron + pdf.js)
-      const pend = {}; // só entram em regioes se a questão ficar no banco (não for duplicada)
-      const figSrc = (name, f) => {
-        const src = `figuras/${name}.png`;
-        pend[src] = { pdf, parts: f.parts };
-        return { after: f.after, src };
-      };
-      const stemFigs = q.figs.map((f, k) => figSrc(`${id}${q.figs.length > 1 ? '-' + (k + 1) : ''}`, f));
-      const stem = formatBlocks(q.stemLines, L, stemFigs);
-      let ctxText = '';
-      if (q.ctx) {
-        q.ctx.id ||= id; // figuras do texto-base: nomeadas pela 1ª questão que o usa
-        const ctxFigs = q.ctx.figs.map((f, k) => figSrc(`contexto-${q.ctx.id}${q.ctx.figs.length > 1 ? '-' + (k + 1) : ''}`, f));
-        ctxText = stripMeta(formatBlocks(q.ctx.lines, L, ctxFigs));
+  for (const ex of EXAMES) {
+    const pasta = path.join(dir, ex.subpasta);
+    const meta = gabaritos[ex.source];
+    const gab = parseGabarito(path.join(pasta, meta.arquivo), { ...meta, ano: ex.ano });
+    const tag = String(ex.ano).slice(2);
+    for (const [file, gabName, label, mode] of ex.provas) {
+      const pdf = path.join(pasta, file);
+      const cover = pdfText(pdf, ['-f', '1', '-l', '1']);
+      if (!/\bTIPO\s+1\b/.test(cover) || !norm(cover).includes(norm(gabName))) {
+        throw new Error(`Capa inesperada para ${ex.ano} / ${label}: ${file}`);
       }
-
-      const isEsp = q.section === 'esp';
-      let disc;
-      if (!isEsp) disc = GERAIS_DISC[q.section] || 'ling';
-      else {
-        const c = classify(`${stem} ${q.opts.join(' ')}`);
-        const ov = `${ex.ano} ${ref}`;
-        if (ov in OVERRIDES) disc = OVERRIDES[ov];
-        else if (mode === 'all' && label === 'Dev Software') disc = c.disc || 'arq';
-        else if (c.disc && c.score > c.off) disc = c.disc;
-        else if (mode === 'all') disc = 'outros';
-        if (!disc) { dropped.push(`${ex.ano} ${ref}: ${stem.slice(0, 90)}`); continue; }
+      const up = (t) => t.toUpperCase().replace(/[^A-ZÀ-Ú]/g, '');
+      const keys = Object.keys(gab).filter((k) => up(k).endsWith(up(gabName)));
+      const answers = gab[keys[0]];
+      if (keys.length !== 1 || answers.length !== 70) {
+        throw new Error(`Gabarito de ${ex.ano} / ${gabName} inválido ou ambíguo (${answers?.length ?? 0}/70 respostas).`);
       }
-      const keys = dedupKeys(stem, q.opts).map((k) => ex.ano + k);
-      const dup = keys.map((k) => seen.get(k)).find(Boolean);
-      if (dup && dup.ans === ans) { dup.ref += `, ${ref}`; continue; }
-      if (dup) console.warn(`⚠️  ${ex.ano} ${ref} igual a ${dup.ref}, mas com gabarito diferente (${ans} × ${dup.ans}): mantidas as duas`);
-      const item = {
-        id,
-        disc,
-        source: ex.source,
-        prova: label,
-        ...(ctxText ? { ctx: ctxText } : {}),
-        q: stem,
-        opts: q.opts,
-        ans,
-        ...(ex.gabarito.tipo === 'preliminar' ? { gab: 'preliminar' } : {}),
-        ref: `FGV ${ex.ano} · ${ref}`,
-      };
-      for (const k of keys) seen.set(k, item);
-      Object.assign(regioes, pend);
-      all.push(item);
-      added++;
+      let parsed;
+      try {
+        parsed = await parseProva(pdf);
+      } catch (error) {
+        throw new Error(`Erro no caderno ${ex.ano} / ${label}: ${error.message}`, { cause: error });
+      }
+      const { qs, L } = parsed;
+      let added = 0, duplicated = 0, filtered = 0, cancelled = 0;
+      for (const q of qs) {
+        const ans = answers[q.n - 1];
+        if (ans === '*') { anuladas++; cancelled++; continue; }
+        const ref = `${label} Q${q.n}`;
+        if (q.broken || q.opts.some((option) => !option.trim())) throw new Error(`${ex.ano} ${ref}: não foi possível ler as cinco alternativas.`);
+        const id = `fgv${tag}-${label}-${q.n}`.replace(/\s+/g, '_');
+
+        // Figuras → nomes de arquivo; o recorte é feito depois por tools/figuras (Electron + pdf.js)
+        const pend = {}; // só entram em regioes se a questão ficar no banco (não for duplicada)
+        const figSrc = (name, f) => {
+          const src = `figuras/${name}.png`;
+          pend[src] = { pdf, parts: f.parts };
+          return { after: f.after, src };
+        };
+        const stemFigs = q.figs.map((f, k) => figSrc(`${id}${q.figs.length > 1 ? '-' + (k + 1) : ''}`, f));
+        const stem = formatBlocks(q.stemLines, L, stemFigs);
+        let ctxText = '';
+        if (q.ctx) {
+          q.ctx.id ||= id; // figuras do texto-base: nomeadas pela 1ª questão que o usa
+          const ctxFigs = q.ctx.figs.map((f, k) => figSrc(`contexto-${q.ctx.id}${q.ctx.figs.length > 1 ? '-' + (k + 1) : ''}`, f));
+          ctxText = stripMeta(formatBlocks(q.ctx.lines, L, ctxFigs));
+        }
+
+        const isEsp = q.section === 'esp';
+        let disc;
+        if (!isEsp) disc = GERAIS_DISC[q.section] || 'ling';
+        else {
+          const c = classify(`${stem} ${q.opts.join(' ')}`);
+          const ov = `${ex.ano} ${ref}`;
+          if (ov in OVERRIDES) disc = OVERRIDES[ov];
+          else if (mode === 'all' && label === 'Dev Software') disc = c.disc || 'arq';
+          else if (c.disc && c.score > c.off) disc = c.disc;
+          else if (mode === 'all') disc = 'outros';
+          if (!disc) { filtered++; dropped.push(`${ex.ano} ${ref}: ${stem.slice(0, 90)}`); continue; }
+        }
+        const keys = dedupKeys(stem, q.opts).map((k) => ex.ano + k);
+        const dup = keys.map((k) => seen.get(k)).find(Boolean);
+        if (dup && dup.ans === ans) { dup.ref += `, ${ref}`; duplicated++; continue; }
+        if (dup) console.warn(`⚠️  ${ex.ano} ${ref} igual a ${dup.ref}, mas com gabarito diferente (${ans} × ${dup.ans}): mantidas as duas`);
+        const item = {
+          id,
+          disc,
+          source: ex.source,
+          prova: label,
+          ...(ctxText ? { ctx: ctxText } : {}),
+          q: stem,
+          opts: q.opts,
+          ans,
+          ref: `FGV ${ex.ano} · ${ref}`,
+        };
+        for (const k of keys) seen.set(k, item);
+        Object.assign(regioes, pend);
+        all.push(item);
+        added++;
+      }
+      report.push(`${ex.ano} ${label}: ${added} novas, ${duplicated} repetidas, ${filtered} fora do recorte e ${cancelled} anuladas`);
     }
-    report.push(`${ex.ano} ${label}: ${added} questões novas`);
   }
-}
 
-fs.writeFileSync(OUT, JSON.stringify(all, null, 1));
-fs.writeFileSync(REGIOES, JSON.stringify(regioes, null, 1));
-console.log(report.join('\n'));
-if (process.env.VERBOSE) console.log('\nDescartadas:\n' + dropped.join('\n'));
-const count = {};
-for (const q of all) count[`${q.source} ${q.disc}`] = (count[`${q.source} ${q.disc}`] || 0) + 1;
-console.log('Por fonte/disciplina:', count);
-console.log(`Figuras a recortar: ${Object.keys(regioes).length} (node_modules/electron/dist/electron tools/figuras/main.cjs)`);
-console.log(`\nTotal: ${all.length} questões (${anuladas} anuladas puladas, ${dropped.length} descartadas) → ${path.relative(process.cwd(), OUT)}`);
+  return { questoes: all, regioes, report, dropped, anuladas };
+}

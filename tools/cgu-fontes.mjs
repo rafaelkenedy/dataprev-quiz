@@ -1,0 +1,23 @@
+export const supplementarySources = {
+  "tcepa24-dados": "https://arquivos.qconcursos.com/prova/arquivo_prova/115786/fgv-2024-tce-pa-auditor-de-controle-externo-area-administrativa-ciencia-de-dados-prova.pdf",
+  "tcepa24-gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/tcepa-1108_gabaritos-para-publicacao_definitivo_20240913.pdf",
+  "cgu12-esaf": "https://arquivos.qconcursos.com/prova/arquivo_prova/28308/esaf-2012-cgu-analista-de-financas-e-controle-prova-3-desenvolvimento-de-sistemas-da-informacao-prova.pdf",
+  "cgu12-gabarito": "https://arquivos.qconcursos.com/prova/arquivo_gabarito/28307/esaf-2012-cgu-analista-de-financas-e-controle-prova-3-correicao-gabarito.pdf",
+  "stn24-manha": "https://conhecimento.fgv.br/sites/default/files/concursos/area-de-tecnologia-da-informacao-transformacao-digitalcns105-tipo-1.pdf",
+  "stn24-tarde": "https://conhecimento.fgv.br/sites/default/files/concursos/area-de-tecnologia-da-informacao-transformacao-digitalcns205-tipo-1.pdf",
+  "stn24-gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/stn2024_gabaritos_manha-e-tarde_sdjsldds.pdf",
+  "cgesp25-manha": "https://conhecimento.fgv.br/sites/default/files/concursos/cns1a02-auditor-estadual-de-controle-cge-tecnologia-da-informacao-cns1a02-tipo-1.pdf",
+  "cgesp25-tarde": "https://conhecimento.fgv.br/sites/default/files/concursos/cns2a02-auditor-estadual-de-controle-cge-tecnologia-da-informacao-cns2a02-tipo-1.pdf",
+  "cgesp25-gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/auditor-estadual-de-controle-cge-definitivo.pdf",
+  "pcdf25-dev": "https://cdn.cebraspe.org.br/concursos/PC_DF_24_ADM/arquivos/021_PCDF_002_01.PDF",
+  "pcdf25-gabarito": "https://cdn.cebraspe.org.br/concursos/PC_DF_24_ADM/arquivos/GAB_DEFINITIVO_021_PCDF_002_01.PDF",
+  "tceac24-ti": "https://arquivos.qconcursos.com/prova/arquivo_prova/117775/cespe-cebraspe-2024-tce-ac-analista-de-tecnologia-da-informacao-area-sistemas-de-informacao-prova.pdf",
+  "tceac24-gabarito": "https://cdn.cebraspe.org.br/concursos/tce_ac_24/arquivos/GAB_DEFINITIVO_993_TCE_AC_011_01.PDF",
+  "ufes24-ti": "https://arquivos.qconcursos.com/prova/arquivo_prova/121461/ufes-2024-ufes-tecnico-de-tecnologia-da-informacao-prova.pdf",
+  "cpnu25-admin": "https://conhecimento.fgv.br/sites/default/files/concursos/b5501.pdf",
+  "cpnu25-gabarito": "https://conhecimento.fgv.br/sites/default/files/concursos/cpnu_gabarito_oficial_definitivo_retificado_21.11.2025.pdf",
+  "ufes24-gabarito": "https://progep.ufes.br/sites/progep.ufes.br/files/field/anexo/gabdefi2024_d_tecnico_de_tecnologia_da_informacao.pdf",
+  "uem25-ti": "https://prh.uem.br/res/concurso-publico/edital-n-o-175-2025-prh-concurso-publico-analista-de-informatica-contador-assistente-social-engenheiro-civil-e-engenheiro-eletricista/provas-e-gabaritos/analista-de-informatica.pdf",
+  "uem25-gabarito": "https://prh.uem.br/res/concurso-publico/edital-n-o-175-2025-prh-concurso-publico-analista-de-informatica-contador-assistente-social-engenheiro-civil-e-engenheiro-eletricista/gabdef-1.pdf",
+  "pcdf25-discursiva-gabarito": "https://cdn.cebraspe.org.br/concursos/pc_df_24_adm/arquivos/PADR%C3%83O%20DEFINITIVO%20DE%20RESPOSTA%20-%20PROVA%20DISCURSIVA_CARGO_2_INFORM%C3%81TICA_%20DESENVOLVIMENTO%20DE%20SISTEMAS.pdf"
+};

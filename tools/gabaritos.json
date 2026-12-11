@@ -1,0 +1,12 @@
+{
+  "fgv2024": {
+    "arquivo": "FGV2024_DATAPREV_Gabarito_Definitivo.pdf",
+    "tipo": "definitivo",
+    "data": "2024-12-13"
+  },
+  "fgv2026": {
+    "arquivo": "dataprev2026-gabaritos-para-publicacao.pdf",
+    "tipo": "preliminar",
+    "data": "2026-10-13"
+  }
+}

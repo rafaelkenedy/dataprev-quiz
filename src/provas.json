@@ -1,4 +1,18 @@
-[
+{"gabaritos": {
+  "fgv2024": {
+    "arquivo": "FGV2024_DATAPREV_Gabarito_Definitivo.pdf",
+    "tipo": "definitivo",
+    "data": "2024-12-13",
+    "sha256": "f2f0b93b313eff060af7925976e0e326cc38e93d8fb48e5494682c82a345cd8c"
+  },
+  "fgv2026": {
+    "arquivo": "dataprev2026-gabaritos-para-publicacao.pdf",
+    "tipo": "preliminar",
+    "data": "2026-10-13",
+    "sha256": "77fef273e696ca3a540d3febb00caa4985cd12794ce6efd5fd92127af5e47ae0"
+  }
+},
+"questoes": [
  {
   "id": "fgv24-Dev_Software-1",
   "disc": "ling",
@@ -2539,7 +2553,6 @@
    "O advérbio “historicamente” se refere a realidades passadas no terreno do processamento de dados."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q1, Arquitetura Q1, Análise de Negócio Q1, Segurança Cibernética Q1, Gestão de Serviços TIC Q1, Inteligência da Informação Q1, Analista de Processamento Q1"
  },
  {
@@ -2556,7 +2569,6 @@
    "Enquanto o demonstrativo “isso” se refere a algo já dito, o pronome “cada um” se refere a algo futuro do trecho."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q2, Arquitetura Q2, Análise de Negócio Q2, Segurança Cibernética Q2, Gestão de Serviços TIC Q2, Inteligência da Informação Q2, Analista de Processamento Q2"
  },
  {
@@ -2573,7 +2585,6 @@
    "Para os que não conseguem governar a própria casa nem os povos, uma boa desculpa é dizer que estes são ingovernáveis."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q3, Arquitetura Q3, Análise de Negócio Q3, Segurança Cibernética Q3, Gestão de Serviços TIC Q3, Inteligência da Informação Q3, Analista de Processamento Q3"
  },
  {
@@ -2590,7 +2601,6 @@
    "O termo “Entretanto” traz o valor de oposição."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q4, Arquitetura Q4, Análise de Negócio Q4, Segurança Cibernética Q4, Gestão de Serviços TIC Q4, Inteligência da Informação Q4, Analista de Processamento Q4"
  },
  {
@@ -2607,7 +2617,6 @@
    "As autoridades interviram nos problemas políticos surgidos na semana passada."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q5, Arquitetura Q5, Análise de Negócio Q5, Segurança Cibernética Q5, Gestão de Serviços TIC Q5, Inteligência da Informação Q5, Analista de Processamento Q5"
  },
  {
@@ -2624,7 +2633,6 @@
    "Ela não sabia desde que momento de sua vida ela trazia aquela marca de nascença na testa."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q6, Arquitetura Q6, Análise de Negócio Q6, Segurança Cibernética Q6, Gestão de Serviços TIC Q6, Inteligência da Informação Q6, Analista de Processamento Q6"
  },
  {
@@ -2641,7 +2649,6 @@
    "Qual pode ser a vida que começa pelos gritos da mãe, que a dá, e os choros do filho que a recebe. / a vida."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q7, Arquitetura Q7, Análise de Negócio Q7, Segurança Cibernética Q7, Gestão de Serviços TIC Q7, Inteligência da Informação Q7, Analista de Processamento Q7"
  },
  {
@@ -2658,7 +2665,6 @@
    "Quarenta anos é uma idade terrível. Porque é a idade em que chegamos a ser o que somos."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q8, Arquitetura Q8, Análise de Negócio Q8, Segurança Cibernética Q8, Gestão de Serviços TIC Q8, Inteligência da Informação Q8, Analista de Processamento Q8"
  },
  {
@@ -2676,7 +2682,6 @@
    "O texto indica uma série de atividades da governança em ordem cronológica, montando um texto narrativo."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q9, Arquitetura Q9, Análise de Negócio Q9, Segurança Cibernética Q9, Gestão de Serviços TIC Q9, Inteligência da Informação Q9, Analista de Processamento Q9"
  },
  {
@@ -2694,7 +2699,6 @@
    "controle de atividades."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q10, Arquitetura Q10, Análise de Negócio Q10, Segurança Cibernética Q10, Gestão de Serviços TIC Q10, Inteligência da Informação Q10, Analista de Processamento Q10"
  },
  {
@@ -2712,7 +2716,6 @@
    "argumentativo e expositivo."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q11, Arquitetura Q11, Análise de Negócio Q11, Segurança Cibernética Q11, Gestão de Serviços TIC Q11, Inteligência da Informação Q11, Analista de Processamento Q11"
  },
  {
@@ -2730,7 +2733,6 @@
    "empresas modernas."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q12, Arquitetura Q12, Análise de Negócio Q12, Segurança Cibernética Q12, Gestão de Serviços TIC Q12, Inteligência da Informação Q12, Analista de Processamento Q12"
  },
  {
@@ -2748,7 +2750,6 @@
    "F – T – F."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q13, Arquitetura Q13, Análise de Negócio Q13, Segurança Cibernética Q13, Gestão de Serviços TIC Q13, Inteligência da Informação Q13, Analista de Processamento Q13"
  },
  {
@@ -2766,7 +2767,6 @@
    "diagnosis."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q14, Arquitetura Q14, Análise de Negócio Q14, Segurança Cibernética Q14, Gestão de Serviços TIC Q14, Inteligência da Informação Q14, Analista de Processamento Q14"
  },
  {
@@ -2784,7 +2784,6 @@
    "avoid using personal input."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q15, Arquitetura Q15, Análise de Negócio Q15, Segurança Cibernética Q15, Gestão de Serviços TIC Q15, Inteligência da Informação Q15, Analista de Processamento Q15"
  },
  {
@@ -2802,7 +2801,6 @@
    "solution."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q16, Arquitetura Q16, Análise de Negócio Q16, Segurança Cibernética Q16, Gestão de Serviços TIC Q16, Inteligência da Informação Q16, Analista de Processamento Q16"
  },
  {
@@ -2820,7 +2818,6 @@
    "LLMs like to use predictable figurative expressions."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q17, Arquitetura Q17, Análise de Negócio Q17, Segurança Cibernética Q17, Gestão de Serviços TIC Q17, Inteligência da Informação Q17, Analista de Processamento Q17"
  },
  {
@@ -2838,7 +2835,6 @@
    "ambiguous and confusing."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q18, Arquitetura Q18, Análise de Negócio Q18, Segurança Cibernética Q18, Gestão de Serviços TIC Q18, Inteligência da Informação Q18, Analista de Processamento Q18"
  },
  {
@@ -2856,7 +2852,6 @@
    "move around."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q19, Arquitetura Q19, Análise de Negócio Q19, Segurança Cibernética Q19, Gestão de Serviços TIC Q19, Inteligência da Informação Q19, Analista de Processamento Q19"
  },
  {
@@ -2874,7 +2869,6 @@
    "All three assertions are correct."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q20, Arquitetura Q20, Análise de Negócio Q20, Segurança Cibernética Q20, Gestão de Serviços TIC Q20, Inteligência da Informação Q20, Analista de Processamento Q20"
  },
  {
@@ -2892,7 +2886,6 @@
    "unrestricted."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q21, Arquitetura Q21, Análise de Negócio Q21, Segurança Cibernética Q21, Gestão de Serviços TIC Q21, Inteligência da Informação Q21, Analista de Processamento Q21"
  },
  {
@@ -2910,7 +2903,6 @@
    "old is gold."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q22, Arquitetura Q22, Análise de Negócio Q22, Segurança Cibernética Q22, Gestão de Serviços TIC Q22, Inteligência da Informação Q22, Analista de Processamento Q22"
  },
  {
@@ -2928,7 +2920,6 @@
    "surveying."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q23, Arquitetura Q23, Análise de Negócio Q23, Segurança Cibernética Q23, Gestão de Serviços TIC Q23, Inteligência da Informação Q23, Analista de Processamento Q23"
  },
  {
@@ -2946,7 +2937,6 @@
    "brought back."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q24, Arquitetura Q24, Análise de Negócio Q24, Segurança Cibernética Q24, Gestão de Serviços TIC Q24, Inteligência da Informação Q24, Analista de Processamento Q24"
  },
  {
@@ -2963,7 +2953,6 @@
    "Se as rotinas não prioritárias forem transferidas para o período noturno, então a taxa de ocupação dos servidores será superior a 80%."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q25, Arquitetura Q25, Análise de Negócio Q25, Segurança Cibernética Q25, Gestão de Serviços TIC Q25, Inteligência da Informação Q25, Analista de Processamento Q25"
  },
  {
@@ -2980,7 +2969,6 @@
    "foi classificada como emergencial, mas não foi implantada no mesmo dia em que foi autorizada."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q26, Arquitetura Q26, Análise de Negócio Q26, Segurança Cibernética Q26, Gestão de Serviços TIC Q26, Inteligência da Informação Q26, Analista de Processamento Q26"
  },
  {
@@ -2997,7 +2985,6 @@
    "10."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q27, Arquitetura Q27, Análise de Negócio Q27, Segurança Cibernética Q27, Gestão de Serviços TIC Q27, Inteligência da Informação Q27, Analista de Processamento Q27"
  },
  {
@@ -3014,7 +3001,6 @@
    "[(p∨q)∧¬r]∧(p∨q)"
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q28, Arquitetura Q28, Análise de Negócio Q28, Segurança Cibernética Q28, Gestão de Serviços TIC Q28, Inteligência da Informação Q28, Analista de Processamento Q28"
  },
  {
@@ -3031,7 +3017,6 @@
    "Pelo menos um equipamento examinado não recebeu etiqueta patrimonial ou não teve sua localização registrada no inventário."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q29, Arquitetura Q29, Análise de Negócio Q29, Segurança Cibernética Q29, Gestão de Serviços TIC Q29, Inteligência da Informação Q29, Analista de Processamento Q29"
  },
  {
@@ -3048,7 +3033,6 @@
    "A pressão sobre a disponibilidade de água e energia, demandadas pelo processamento contínuo e por certos sistemas de refrigeração."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q30, Arquitetura Q30, Análise de Negócio Q30, Segurança Cibernética Q30, Gestão de Serviços TIC Q30, Inteligência da Informação Q30, Analista de Processamento Q30"
  },
  {
@@ -3065,7 +3049,6 @@
    "A compensação imediata da oferta pelos demais membros da OPEP, que ampliaram a produção para estabilizar o mercado internacional."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q31, Arquitetura Q31, Análise de Negócio Q31, Segurança Cibernética Q31, Gestão de Serviços TIC Q31, Inteligência da Informação Q31, Analista de Processamento Q31"
  },
  {
@@ -3082,7 +3065,6 @@
    "cancelar as tarifas norte-americanas e restabelecer as condições comerciais vigentes antes da decisão do governo."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q32, Arquitetura Q32, Análise de Negócio Q32, Segurança Cibernética Q32, Gestão de Serviços TIC Q32, Inteligência da Informação Q32, Analista de Processamento Q32"
  },
  {
@@ -3099,7 +3081,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q33, Arquitetura Q33, Análise de Negócio Q33, Segurança Cibernética Q33, Gestão de Serviços TIC Q33, Inteligência da Informação Q33, Analista de Processamento Q33"
  },
  {
@@ -3116,7 +3097,6 @@
    "executar um escaneamento do disco rígido do computador do usuário, para identificar preferências pessoais e replicar o estilo de escrita do proprietário da máquina."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q34, Arquitetura Q34, Análise de Negócio Q34, Segurança Cibernética Q34, Gestão de Serviços TIC Q34, Inteligência da Informação Q34, Analista de Processamento Q34"
  },
  {
@@ -3133,7 +3113,6 @@
    "F – F – V."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q35, Arquitetura Q35, Análise de Negócio Q35, Segurança Cibernética Q35, Gestão de Serviços TIC Q35, Inteligência da Informação Q35, Analista de Processamento Q35"
  },
  {
@@ -3150,7 +3129,6 @@
    "Deve ser concedido, de forma ampla e irrestrita, o acesso ao banco de dados a todos os servidores da universidade, sob a justificativa de que, por serem dados geridos pelo Estado, aplica-se o princípio constitucional da publicidade absoluta sobre qualquer informação não classificada como ultrassecreta."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q36, Arquitetura Q36, Análise de Negócio Q36, Segurança Cibernética Q36, Gestão de Serviços TIC Q36, Inteligência da Informação Q36, Analista de Processamento Q36"
  },
  {
@@ -3167,7 +3145,6 @@
    "A conduta de Roberto não configura o crime de invasão de dispositivo informático (Art. 154-A do CP), pois a elementar do tipo penal exige que a ação ocorra \"sem autorização expressa ou tácita\". Como Roberto possuía acesso legítimo, ele responderá por outros crimes (como violação de sigilo funcional) mas não por este, amparado na Lei nº 12.737/2012."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q37, Arquitetura Q37, Análise de Negócio Q37, Segurança Cibernética Q37, Gestão de Serviços TIC Q37, Inteligência da Informação Q37, Analista de Processamento Q37"
  },
  {
@@ -3184,7 +3161,6 @@
    "Para facilitar investigações criminais, o Marco Civil da Internet unificou as regras, determinando que tanto provedores de conexão quanto de aplicação guardem todos os registros de uso e conexão pelo prazo comum de 5 (cinco) anos."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q38, Arquitetura Q38, Análise de Negócio Q38, Segurança Cibernética Q38, Gestão de Serviços TIC Q38, Inteligência da Informação Q38, Analista de Processamento Q38"
  },
  {
@@ -3201,7 +3177,6 @@
    "O órgão deve promover a anonimização irreversível e definitiva de todos os dados dos candidatos na lista pública e no sistema interno do concurso, de modo que nem mesmo a comissão examinadora consiga vincular a nota do exame ao indivíduo titular."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q39, Arquitetura Q39, Análise de Negócio Q39, Segurança Cibernética Q39, Gestão de Serviços TIC Q39, Inteligência da Informação Q39, Analista de Processamento Q39"
  },
  {
@@ -3218,7 +3193,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q40, Arquitetura Q40, Análise de Negócio Q40, Segurança Cibernética Q40, Gestão de Serviços TIC Q40, Inteligência da Informação Q40, Analista de Processamento Q40"
  },
  {
@@ -3235,7 +3209,6 @@
    "disponibilidade e autenticidade."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q41, Arquitetura Q44, Segurança Cibernética Q43"
  },
  {
@@ -3252,7 +3225,6 @@
    "Os controles necessários ao tratamento dos riscos devem ser comparados com os do Anexo A da ABNT NBR ISO/IEC 27001:2022, a fim de verificar possíveis omissões e subsidiar a Declaração de Aplicabilidade."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q42, Segurança Cibernética Q48"
  },
  {
@@ -3269,7 +3241,6 @@
    "F – V – V."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q43"
  },
  {
@@ -3286,7 +3257,6 @@
    "I, II e III."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q44"
  },
  {
@@ -3303,7 +3273,6 @@
    "SAST analisa código-fonte, *bytecode* ou binários para identificar vulnerabilidades de segurança, geralmente no início do ciclo de vida de desenvolvimento de *software.*"
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q45"
  },
  {
@@ -3320,7 +3289,6 @@
    "A tabela já se encontra na 2FN, dado que a única exigência estrutural desse nível de normalização é a existência de uma chave primária composta bem definida."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q46, Analista de Processamento Q50"
  },
  {
@@ -3337,7 +3305,6 @@
    "Na definição I, a exclusão de um cliente provoca a exclusão dos pedidos que o referenciam; na definição II, a exclusão do cliente é impedida enquanto existirem pedidos que o referenciem."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q47, Gestão de Serviços TIC Q48, Analista de Processamento Q51"
  },
  {
@@ -3354,7 +3321,6 @@
    "técnico; de processo; de negócio."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q48, Gestão de Serviços TIC Q49, Inteligência da Informação Q44, Analista de Processamento Q52"
  },
  {
@@ -3371,7 +3337,6 @@
    "Deve ser criada uma tabela associativa para cada relacionamento entre *FatoVenda* e uma dimensão, contendo as chaves primárias das duas tabelas relacionadas."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q49"
  },
  {
@@ -3388,7 +3353,6 @@
    "Relacional, utilizando uma tabela única para os produtos, com colunas opcionais para acomodar os atributos específicos de cada categoria."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q50"
  },
  {
@@ -3405,7 +3369,6 @@
    "Os 30 veículos que possuem registros na tabela Viagem receberão a sua maior quilometragem, enquanto os 20 veículos restantes receberão automaticamente o valor 0 (zero) na coluna KmAtual, pois MAX() converte o resultado de um conjunto vazio para zero durante uma operação UPDATE."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q51, Análise de Negócio Q42, Gestão de Serviços TIC Q52, Inteligência da Informação Q47, Analista de Processamento Q55"
  },
  {
@@ -3422,7 +3385,6 @@
    "mesclar os atributos das duas entidades em uma única tabela para eliminar a necessidade de relacionamento."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q52, Análise de Negócio Q43, Gestão de Serviços TIC Q53, Inteligência da Informação Q48, Analista de Processamento Q56"
  },
  {
@@ -3439,7 +3401,6 @@
    "O estabelecimento de limites de WIP restringe a quantidade de itens que podem permanecer simultaneamente em determinadas etapas do fluxo, contribuindo para evidenciar gargalos e favorecer a conclusão do trabalho iniciado."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q53"
  },
  {
@@ -3456,7 +3417,6 @@
    "*Validação de requisitos,* destinada a avaliar se os requisitos documentados representam adequadamente o sistema necessário e apresentam qualidade suficiente para fundamentar o desenvolvimento."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q54, Análise de Negócio Q48"
  },
  {
@@ -3473,7 +3433,6 @@
    "*Entrevista aberta,* por permitir que cada atendente apresente livremente suas necessidades e que o entrevistador aprofunde individualmente os temas identificados durante o diálogo."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q55"
  },
  {
@@ -3490,7 +3449,6 @@
    "RESTful."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q56"
  },
  {
@@ -3507,7 +3465,6 @@
    "Apresenta como técnicas características a análise de fluxo de dados (*data flow analysis*) e análise de contaminação (*taint analysis*)."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q57"
  },
  {
@@ -3524,7 +3481,6 @@
    "Os serviços empregam um barramento centralizado para gerenciar a comunicação e a troca de mensagens."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q58"
  },
  {
@@ -3541,7 +3497,6 @@
    "Test — assertEquals — assertThrows"
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q59"
  },
  {
@@ -3558,7 +3513,6 @@
    "JPA define uma especificação padronizada para persistência de dados e mapeamento objeto-relacional em aplicações Java, ao passo que o *Hibernate* é um *framework* que, além de implementar essa especificação, oferece recursos e anotações específicas que vão além do padrão."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q60"
  },
  {
@@ -3575,7 +3529,6 @@
    "O código compila, mas a chamada r.run() provoca uma exceção em tempo de execução, porque o valor de limite foi alterado após a criação da expressão lambda."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q61"
  },
  {
@@ -3592,7 +3545,6 @@
    "4 – 3 – 2 – 1."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q62"
  },
  {
@@ -3609,7 +3561,6 @@
    "171000."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q63, Análise de Negócio Q56, Inteligência da Informação Q49"
  },
  {
@@ -3626,7 +3577,6 @@
    "15% e 80%."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q64, Análise de Negócio Q57"
  },
  {
@@ -3643,7 +3593,6 @@
    "Na notação BPMN (*Business Process Model and Notation*), os *gateways* são utilizados para controlar a divergência e a convergência do fluxo de sequência, enquanto as *lanes* subdividem um *pool*, permitindo organizar as atividades de acordo com funções ou papéis desempenhados no processo."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q65, Análise de Negócio Q60"
  },
  {
@@ -3660,7 +3609,6 @@
    "Um fluxo de mensagem deve ser utilizado para representar caminhos alternativos dentro de um mesmo participante, ainda que não exista troca de mensagens entre participantes distintos."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q66"
  },
  {
@@ -3677,7 +3625,6 @@
    "I, II e III."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q67, Gestão de Serviços TIC Q66, Analista de Processamento Q68"
  },
  {
@@ -3694,7 +3641,6 @@
    "I, II e III."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q68, Análise de Negócio Q66, Gestão de Serviços TIC Q67, Analista de Processamento Q69"
  },
  {
@@ -3711,7 +3657,6 @@
    "Todos os processos de negócio podem ser baseados em boas práticas fornecidas no COBIT, incluindo como serão os fornecimentos de serviço de TI e as vendas de *softwares*."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q69, Análise de Negócio Q67, Gestão de Serviços TIC Q68"
  },
  {
@@ -3728,7 +3673,6 @@
    "I, II e III."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Dev Software Q70, Gestão de Serviços TIC Q69"
  },
  {
@@ -3745,7 +3689,6 @@
    "Aplicação de uma topologia em malha total (*full-mesh*) na LAN, interconectando todos os nós diretamente, destacando-se pela alta disponibilidade e baixo custo, uma vez que a quantidade de cabeamento escala linearmente com a adição de novos nós."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q41"
  },
  {
@@ -3762,7 +3705,6 @@
    "O padrão IEEE 802.1Q opera na camada 3 do modelo OSI e criptografa os pacotes em trânsito entre VLANs distintas, dispensando a criação de sub-redes IP separadas para os departamentos."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q42, Gestão de Serviços TIC Q42, Analista de Processamento Q41"
  },
  {
@@ -3779,7 +3721,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q43, Gestão de Serviços TIC Q45"
  },
  {
@@ -3796,7 +3737,6 @@
    "WPA3."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q45"
  },
  {
@@ -3813,7 +3753,6 @@
    "I, II e III."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q46"
  },
  {
@@ -3830,7 +3769,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q47"
  },
  {
@@ -3847,7 +3785,6 @@
    "A operação não é compatível se o novo certificado apresentar uma data *notAfter* posterior a 15/03/2027, pois CA:FALSE não impede a emissão de certificados enquanto ambos permanecerem dentro do mesmo período de validade."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q48"
  },
  {
@@ -3864,7 +3801,6 @@
    "A anonimização descaracteriza o dado como pessoal sempre que forem removidos os elementos que permitam a identificação direta do titular, ainda que sua identificação por meios indiretos permaneça razoavelmente possível na ocasião do tratamento."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q49"
  },
  {
@@ -3881,7 +3817,6 @@
    "I, II e III."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q50, Gestão de Serviços TIC Q54"
  },
  {
@@ -3898,7 +3833,6 @@
    "SaaS, IaaS e PaaS."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q51"
  },
  {
@@ -3915,7 +3849,6 @@
    "F – V – V."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q52, Segurança Cibernética Q64, Analista de Processamento Q58"
  },
  {
@@ -3932,7 +3865,6 @@
    "I, II e III."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q53, Segurança Cibernética Q65, Analista de Processamento Q59"
  },
  {
@@ -3949,7 +3881,6 @@
    "O gerenciamento de identidades e acessos envolve mecanismos de autenticação e autorização, permitindo verificar identidades e controlar o acesso a recursos e operações, enquanto a utilização de controles oferecidos pelo provedor não elimina as responsabilidades da empresa quanto à proteção dos dados e à observância dos requisitos de privacidade e conformidade aplicáveis."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q54"
  },
  {
@@ -3966,7 +3897,6 @@
    "O *Ansible* é a ferramenta ideal recomendada para automação de provisionamento em ambientes *multicloud* complexos devido à sua capacidade de persistir as dependências físicas dos recursos na API nativa do *Cloud Formation.*"
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q55, Segurança Cibernética Q66, Analista de Processamento Q60"
  },
  {
@@ -3983,7 +3913,6 @@
    "*vMotion, vSphere HA e DRS.*"
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q56, Gestão de Serviços TIC Q56, Analista de Processamento Q61"
  },
  {
@@ -4000,7 +3929,6 @@
    "II e III, apenas."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q57, Análise de Negócio Q50"
  },
  {
@@ -4017,7 +3945,6 @@
    "Visibilidade do *status* do sistema. / Correspondência entre sistema e mundo real."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q58, Análise de Negócio Q51"
  },
  {
@@ -4034,7 +3961,6 @@
    "Apresenta como técnicas características a análise de fluxo de dados (*data flow analysis*) e análise de contaminação (*taint analysis*)."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q59"
  },
  {
@@ -4051,7 +3977,6 @@
    "Usa a semântica dos métodos e dos códigos de status do protocolo HTTP."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q60, Gestão de Serviços TIC Q58"
  },
  {
@@ -4068,7 +3993,6 @@
    "Os serviços empregam um barramento centralizado para gerenciar a comunicação e a troca de mensagens."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q61"
  },
  {
@@ -4085,7 +4009,6 @@
    "utilização e tráfego."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q62"
  },
  {
@@ -4102,7 +4025,6 @@
    "A necessidade de manter compatibilidade com aplicativos escritos para sistemas de 32 bits."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q63"
  },
  {
@@ -4119,7 +4041,6 @@
    "O sistema de arquivos esgotou sua tabela de *inodes*, impedindo a criação de novos arquivos, mesmo havendo blocos de dados livres."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q64"
  },
  {
@@ -4136,7 +4057,6 @@
    "/subsystem=datasources/data-source=PrevDS/:write-attribute(name=max-pool-size,size=75)"
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q65"
  },
  {
@@ -4153,7 +4073,6 @@
    "Adotar o *Kubernetes*, cujos controladores monitoram continuamente o estado dos *pods*, recriando instâncias em caso de falha e mantendo o número de réplicas configurado, além de distribuir o tráfego entre elas por meio de um *Service*."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q66"
  },
  {
@@ -4170,7 +4089,6 @@
    "As duas ferramentas atendem de forma equivalente, pois tanto o *Puppet* quanto o *Ansible* reexecutam automaticamente suas definições em intervalos fixos, sem exigir configuração adicional."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q67"
  },
  {
@@ -4187,7 +4105,6 @@
    "20-3-0"
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q68, Segurança Cibernética Q70"
  },
  {
@@ -4204,7 +4121,6 @@
    "O *Elasticsearch* é uma ferramenta de visualização e exploração de dados usada para *log* e *analytics* de séries temporais, monitoramento de aplicações e casos de uso de inteligência operacional. Ele oferece recursos poderosos e fáceis de usar, como histogramas, gráficos de linhas, gráficos de pizza, mapas de calor e suporte geoespacial integrado."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q69"
  },
  {
@@ -4221,7 +4137,6 @@
    "3 – 2 – 1."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Arquitetura Q70, Análise de Negócio Q58, Gestão de Serviços TIC Q63, Analista de Processamento Q65"
  },
  {
@@ -4238,7 +4153,6 @@
    "Relacional, utilizando uma tabela única para os produtos, com colunas opcionais para acomodar os atributos específicos de cada categoria."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q41, Gestão de Serviços TIC Q51, Analista de Processamento Q54"
  },
  {
@@ -4255,7 +4169,6 @@
    "JAD (*Joint Application Design*), reunindo representantes dos usuários e da equipe de desenvolvimento em sessões estruturadas, conduzidas por um facilitador, para discutir e acordar requisitos."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q44"
  },
  {
@@ -4272,7 +4185,6 @@
    "*Incremental,* pois a divisão do sistema em incrementos funcionais sucessivos estabelece, em cada incremento, uma etapa obrigatória de identificação, análise e mitigação formal dos riscos antes do desenvolvimento."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q45"
  },
  {
@@ -4289,7 +4201,6 @@
    "I e III, apenas."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q46"
  },
  {
@@ -4306,7 +4217,6 @@
    "A existência de um limite de WIP impede a entrada de qualquer nova demanda, enquanto houver ao menos uma atividade ainda não concluída no fluxo."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q47"
  },
  {
@@ -4323,7 +4233,6 @@
    "*Entrevista aberta*, por permitir que cada atendente apresente livremente suas necessidades e que o entrevistador aprofunde individualmente os temas identificados durante o diálogo."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q49"
  },
  {
@@ -4340,7 +4249,6 @@
    "O aplicativo desenhado em papel é um protótipo de baixa fidelidade; a página *web* com o formulário real enviado à população atua como um MVP."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q52"
  },
  {
@@ -4357,7 +4265,6 @@
    "4 – 3 – 2 – 1."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q53, Analista de Processamento Q64"
  },
  {
@@ -4374,7 +4281,6 @@
    "*Dashboard* e *Data Warehouse.*"
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q54"
  },
  {
@@ -4391,7 +4297,6 @@
    "I - estruturado; II, III e IV - não estruturados."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q55"
  },
  {
@@ -4408,7 +4313,6 @@
    "F – V – F."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q59"
  },
  {
@@ -4425,7 +4329,6 @@
    "I, II e III."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q61"
  },
  {
@@ -4442,7 +4345,6 @@
    "Os processos organizacionais podem ser classificados em primários ou finalísticos, de suporte ou apoio, e de gerenciamento ou gerenciais, sendo os processos de suporte considerados hierarquicamente inferiores e de menor relevância para o alcance dos objetivos organizacionais."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q62"
  },
  {
@@ -4459,7 +4361,6 @@
    "F – V – F."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q63"
  },
  {
@@ -4476,7 +4377,6 @@
    "Um *pool* distinto deve ser criado para cada caminho resultante da decisão, pois a BPMN não permite representar fluxos alternativos dentro de um mesmo participante."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q64"
  },
  {
@@ -4493,7 +4393,6 @@
    "A automação de processos tem como objetivo necessariamente substituir atividades humanas por sistemas, sendo a redução do número de profissionais seu principal indicador de sucesso."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q65"
  },
  {
@@ -4510,7 +4409,6 @@
    "I, II e III."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q68, Gestão de Serviços TIC Q70"
  },
  {
@@ -4527,7 +4425,6 @@
    "R$ 88.000,00,devendo manter a aplicação da glosa prevista no contrato, comunicar-se de forma clara e respeitosa, separar as pessoas do problema e fundamentar sua decisão em critérios objetivos."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q69"
  },
  {
@@ -4544,7 +4441,6 @@
    "conflito disfuncional e à comunicação assertiva, mediante a manutenção de uma postura firme e profissional, com observância das regras contratuais e orientação da contratada quanto aos procedimentos formais aplicáveis."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Análise de Negócio Q70"
  },
  {
@@ -4561,7 +4457,6 @@
    "O padrão IEEE 802.3ab, que especifica conexões *Gigabit Ethernet* para redes locais, determina a utilização exclusiva de cabeamento de fibra óptica para garantir a integridade do sinal na taxa de transmissão de 1000 Mbps."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q41"
  },
  {
@@ -4578,7 +4473,6 @@
    "O fato de selecionar e armazenar pacotes de interesse é a função dos grupos *filter* e *capture*, que assim substituem o *polling* da estação gerente pela captura contínua de tráfego na sonda."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q42"
  },
  {
@@ -4595,7 +4489,6 @@
    "*Rootkit* de *Firmware* com ataque de *Man-in-the-Middle.*"
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q44"
  },
  {
@@ -4612,7 +4505,6 @@
    "I, II e III."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q45, Analista de Processamento Q47"
  },
  {
@@ -4629,7 +4521,6 @@
    "F – F – V."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q46"
  },
  {
@@ -4646,7 +4537,6 @@
    "Dispensar a realização de auditorias ou revisões periódicas de conformidade para parceiros que já apresentem declarações prévias de conformidade com padrões de mercado."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q47, Analista de Processamento Q48"
  },
  {
@@ -4663,7 +4553,6 @@
    "A organização deve priorizar primeiro os incidentes que apresentem maior complexidade técnica, ainda que seu impacto potencial seja menor."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q49"
  },
  {
@@ -4680,7 +4569,6 @@
    "Proprietário dos processos de negócios."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q50"
  },
  {
@@ -4697,7 +4585,6 @@
    "*Internet Key Exchange* (IKEv2), operando isoladamente sem uso de AH ou ESP."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q51"
  },
  {
@@ -4714,7 +4601,6 @@
    "Distribuir geograficamente as tecnologias, mantendo-as em diferentes localidades que não sejam afetadas pela mesma disrupção."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q52"
  },
  {
@@ -4731,7 +4617,6 @@
    "Proteger as informações e os dados vitais e assegurar sua recuperação dentro dos períodos de tempo identificados na análise de impacto nos negócios."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q53"
  },
  {
@@ -4748,7 +4633,6 @@
    "3, 1, 2 e 4."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q54"
  },
  {
@@ -4765,7 +4649,6 @@
    "*Security Orchestration, Automation and Response* (SOAR)."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q55"
  },
  {
@@ -4782,7 +4665,6 @@
    "1, 1, 2 e 2."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q56"
  },
  {
@@ -4799,7 +4681,6 @@
    "*Server-Side Request Forgery* (SSRF)."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q57"
  },
  {
@@ -4816,7 +4697,6 @@
    "*Information Disclosure.*"
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q58"
  },
  {
@@ -4833,7 +4713,6 @@
    "1, 2, 4 e 3."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q59"
  },
  {
@@ -4850,7 +4729,6 @@
    "*Weak, Guessable, or Hardcoded Passwords* (I1), porque a existência de uma credencial administrativa inicial constitui a vulnerabilidade determinante, independentemente da política de alteração adotada."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q60"
  },
  {
@@ -4867,7 +4745,6 @@
    "*pseudonimização*, porque a associação dos códigos aos respectivos titulares depende do uso de informação adicional mantida separadamente pelo controlador em ambiente de acesso restrito."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q61"
  },
  {
@@ -4884,7 +4761,6 @@
    "Aplicar um rótulo de sensibilidade apenas para classificação, associado a uma política de DLP, pois a persistência da classificação no arquivo é suficiente para impedir sua abertura após a retirada da identidade corporativa do antigo funcionário."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q62"
  },
  {
@@ -4901,7 +4777,6 @@
    "SaaS, IaaS e PaaS."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q63, Gestão de Serviços TIC Q55, Analista de Processamento Q57"
  },
  {
@@ -4918,7 +4793,6 @@
    "I, II e III."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q67"
  },
  {
@@ -4935,7 +4809,6 @@
    "O estabelecimento de limites de WIP restringe a quantidade de itens que podem permanecer simultaneamente em determinadas etapas do fluxo, contribuindo para evidenciar gargalos e favorecer a conclusão do trabalho iniciado."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q68, Gestão de Serviços TIC Q57"
  },
  {
@@ -4952,7 +4825,6 @@
    "1024."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Segurança Cibernética Q69"
  },
  {
@@ -4969,7 +4841,6 @@
    "Aplicação de uma topologia em malha total (*full-mesh*) na LAN, interconectando todos os nós diretamente, destacando-se pela alta disponibilidade e baixo custo, uma vez que a quantidade de cabeamento escala linearmente com a adição de novos nós."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q41"
  },
  {
@@ -4986,7 +4857,6 @@
    "A camada de Transporte é responsável pela comutação de quadros (frames) com base no endereço físico (MAC), sendo também a camada onde operam nativamente os *switches* não gerenciáveis de rede local para a comutação de *frames*."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q43, Analista de Processamento Q42"
  },
  {
@@ -5003,7 +4873,6 @@
    "O padrão IEEE 802.11ac (Wi-Fi 5) entrega taxas na ordem de gigabits operando exclusivamente na frequência de 2,4 GHz com tecnologia MIMO (*Multiple Input Multiple Output*)."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q44, Analista de Processamento Q43"
  },
  {
@@ -5020,7 +4889,6 @@
    "Chave-Valor, Orientado a Documentos, Família de Colunas Amplas e Orientado a Grafos."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q46"
  },
  {
@@ -5037,7 +4905,6 @@
    "A tabela já se encontra na 2FN, dado que a única exigência estrutural desse nível de normalização é a existência de uma chave primária composta bem definida."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q47"
  },
  {
@@ -5054,7 +4921,6 @@
    "As dimensões devem armazenar as chaves estrangeiras que identificam as ocorrências correspondentes na tabela fato, estabelecendo a associação entre as tabelas."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q50"
  },
  {
@@ -5071,7 +4937,6 @@
    "I, II, III e IV."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q59"
  },
  {
@@ -5088,7 +4953,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q60"
  },
  {
@@ -5105,7 +4969,6 @@
    "Deduplicação."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q61"
  },
  {
@@ -5122,7 +4985,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q62"
  },
  {
@@ -5139,7 +5001,6 @@
    "Na notação BPMN (*Business Process Model and Notation*), os *gateways* são utilizados para controlar a divergência e a convergência do fluxo de sequência, enquanto as *lanes* subdividem uma *pool*, permitindo organizar as atividades de acordo com funções ou papéis desempenhados no processo."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q64"
  },
  {
@@ -5156,7 +5017,6 @@
    "Um fluxo de mensagem deve ser utilizado para representar caminhos alternativos dentro de um mesmo participante, ainda que não exista troca de mensagens entre participantes distintos."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Gestão de Serviços TIC Q65"
  },
  {
@@ -5173,7 +5033,6 @@
    "SQL, MySQL, PostgreSQL e Oracle."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q41"
  },
  {
@@ -5190,7 +5049,6 @@
    "a estrutura viola a 2FN, enquanto a chave composta não for substituída por um identificador sequencial simples."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q42"
  },
  {
@@ -5207,7 +5065,6 @@
    "Na definição I, a exclusão do cliente é permitida apenas quando não houver pedidos associados; na definição II, os pedidos associados são removidos automaticamente."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q43"
  },
  {
@@ -5224,7 +5081,6 @@
    "Os relacionamentos são materializados pelas chaves estrangeiras existentes na tabela fato, que referenciam as chaves das respectivas dimensões."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q45, Analista de Processamento Q53"
  },
  {
@@ -5241,7 +5097,6 @@
    "Relacional, utilizando tabelas normalizadas e relacionamentos entre elas."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q46"
  },
  {
@@ -5258,7 +5113,6 @@
    "15% e 80%."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q50"
  },
  {
@@ -5275,7 +5129,6 @@
    "I, II e III."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q51"
  },
  {
@@ -5292,7 +5145,6 @@
    "5 vezes e 1.500 amostras."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q52"
  },
  {
@@ -5309,7 +5161,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q53"
  },
  {
@@ -5326,7 +5177,6 @@
    "F – F – V."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q54"
  },
  {
@@ -5343,7 +5193,6 @@
    "não supervisionado, baseado em densidade que identifica agrupamentos de formatos arbitrários, ao isolar regiões com K pontos de alta concentração."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q55"
  },
  {
@@ -5360,7 +5209,6 @@
    "II e III, apenas."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q56"
  },
  {
@@ -5377,7 +5225,6 @@
    "O Método do Gradiente Estocástico (SGD) substitui a necessidade da Retropropagação (**Backpropagation**), pois calcula diretamente o erro da camada de saída e ajusta a camada de entrada, sem precisar propagar o sinal de erro pelas camadas ocultas."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q57"
  },
  {
@@ -5394,7 +5241,6 @@
    "Ao aplicar a norma L2, a rede neural gera um modelo com matrizes de pesos esparsas (com muitos valores nulos), o que torna a inferência mais rápida na nuvem, enquanto a norma L1 apenas distribui os pesos igualmente entre todos os neurônios da rede."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q58"
  },
  {
@@ -5411,7 +5257,6 @@
    "As camadas totalmente conectadas (**Fully Connected**) ocorrem no início da arquitetura para extrair as características espaciais da imagem antes que os filtros convolucionais façam a redução de dimensionalidade."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q59"
  },
  {
@@ -5428,7 +5273,6 @@
    "As técnicas de **Word Embeddings** densos, como **Word2Vec** ou **embeddings** de **Transformers**, mapeiam palavras ou tokens em vetores contínuos em um espaço multidimensional, permitindo que palavras semanticamente semelhantes fiquem geometricamente próximas umas das outras."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q60"
  },
  {
@@ -5445,7 +5289,6 @@
    "I, II e III."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q61"
  },
  {
@@ -5462,7 +5305,6 @@
    "I, II e III."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q62"
  },
  {
@@ -5479,7 +5321,6 @@
    "Um **array** estruturado do **NumPy**, que atribui um tipo fixo a cada coluna nomeada, de forma semelhante a uma tabela."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q63"
  },
  {
@@ -5496,7 +5337,6 @@
    "V – F – F."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q64"
  },
  {
@@ -5513,7 +5353,6 @@
    "21."
   ],
   "ans": "A",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q65"
  },
  {
@@ -5530,7 +5369,6 @@
    "a norma L2 de Au é |λi| quando u=vi, para i=1, 2,..., n."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q66"
  },
  {
@@ -5547,7 +5385,6 @@
    "I, II e III."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q67"
  },
  {
@@ -5564,7 +5401,6 @@
    "𝑃(𝐴 ∩ 𝐶) = 5/12."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q68"
  },
  {
@@ -5581,7 +5417,6 @@
    "se o procedimento de amostragem e construção do intervalo fosse repetido muitas vezes, aproximadamente 95% dos intervalos assim obtidos conteriam a verdadeira renda média da população."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q69"
  },
  {
@@ -5598,7 +5433,6 @@
    "o coeficiente de correlação entre a idade de conclusão da alfabetização e a renda familiar média apresentada pertence ao intervalo [-1; 0)."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Inteligência da Informação Q70"
  },
  {
@@ -5615,7 +5449,6 @@
    "200."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q44"
  },
  {
@@ -5632,7 +5465,6 @@
    "47 Mbit/s."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q45"
  },
  {
@@ -5649,7 +5481,6 @@
    "WPA3."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q46"
  },
  {
@@ -5666,7 +5497,6 @@
    "Chave-Valor, Orientado a Documentos, Família de Colunas Amplas e Orientado a Grafos."
   ],
   "ans": "E",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q49"
  },
  {
@@ -5683,7 +5513,6 @@
    "Configurar o *Samba* para sincronizar periodicamente as senhas dos usuários do *Active Directory* em um arquivo *smbpasswd* local."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q62"
  },
  {
@@ -5700,7 +5529,6 @@
    "Há incompatibilidade entre a versão dos pacotes baixados e o *kernel* do servidor; a resolução de dependências só ocorre quando pacote e *kernel* pertencem à mesma versão do sistema operacional."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q63"
  },
  {
@@ -5717,7 +5545,6 @@
    "Um processo de negócio é um conjunto de atividades estruturadas que transforma entradas em saídas, caracterizando-se, obrigatoriamente, pelo retorno financeiro direto gerado para a organização."
   ],
   "ans": "D",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q66"
  },
  {
@@ -5734,7 +5561,6 @@
    "Uma *pool* distinta deve ser criada para cada caminho resultante da decisão, pois a BPMN não permite representar fluxos alternativos dentro de um mesmo participante."
   ],
   "ans": "C",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q67"
  },
  {
@@ -5751,7 +5577,7 @@
    "Todos os processos de negócio podem ser baseados em boas práticas fornecidas no COBIT, incluindo como serão os fornecimentos de serviço de TI e as vendas de *softwares*."
   ],
   "ans": "B",
-  "gab": "preliminar",
   "ref": "FGV 2026 · Analista de Processamento Q70"
  }
 ]
+}

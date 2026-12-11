@@ -8,13 +8,15 @@
     "start": "vite build && electron .",
     "web": "vite",
     "build": "vite build",
-    "importar": "node tools/import-provas.mjs ../provas && electron tools/figuras/main.cjs"
+    "importar": "node tools/importar.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
     "@vitejs/plugin-react": "4.3.4",
     "electron": "33.2.1",
     "pdfjs-dist": "^4.10.38",
@@ -23,5 +25,6 @@
   "allowScripts": {
     "electron@33.2.1": true,
     "esbuild@0.21.5": true
-  }
+  },
+  "type": "module"
 }

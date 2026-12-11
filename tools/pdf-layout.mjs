@@ -1,10 +1,7 @@
 // Extrai as linhas de um caderno de prova da FGV com posição, coluna e estilo de fonte (pdf.js).
 // É a base do importador: a geometria permite reconstruir parágrafos, listas, código e figuras.
 import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-
-const pdfjs = await import(pathToFileURL(path.join(import.meta.dirname, '..', 'node_modules/pdfjs-dist/legacy/build/pdf.mjs')).href);
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 const HEADER_Y = 55; // cabeçalho da página (y < 55)
 const FOOTER_GAP = 48; // rodapé (y > altura - 48)

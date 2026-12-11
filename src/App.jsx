@@ -1,44 +1,33 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadernos, isOfficial } from './bank.js';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadernos, isOfficial, officialKeyLabel } from './bank.js';
 import RichText, { Inline, plainText } from './RichText.jsx';
+import Cgu from './Cgu.jsx';
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-const STATS_KEY = 'dataprev-quiz-stats-v1';
+import {
+  answerKeys, PROGRESS_KEY, SECONDS_PER_QUESTION, completeSimulation, createSession,
+  loadProgress, recordAnswers, remainingSeconds, scopedQuestions, shuffle,
+} from './session.js';
+
 const SOURCE_KEY = 'dataprev-quiz-source';
 const CADERNO_KEY = 'dataprev-quiz-caderno';
-const SECONDS_PER_QUESTION = 180; // ~3 min por questão na prova real (70 questões / 4h, descontando o gabarito)
 
-function loadStats() {
-  try {
-    return JSON.parse(localStorage.getItem(STATS_KEY)) || {};
-  } catch {
-    return {};
-  }
-}
-
-function saveStats(stats) {
-  try {
-    localStorage.setItem(STATS_KEY, JSON.stringify(stats));
-  } catch {
-    /* ignora: estatísticas são apenas conveniência */
-  }
-}
-
-function shuffle(list) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-// Embaralha as alternativas (exceto as numéricas, que ficam em ordem) e remapeia o gabarito
-function shuffleOptions(qq) {
-  if (qq.opts.every((o) => /^\d/.test(o))) return qq;
-  const perm = shuffle([0, 1, 2, 3, 4]);
-  const correctIdx = LETTERS.indexOf(qq.ans);
-  return { ...qq, opts: perm.map((i) => qq.opts[i]), ans: LETTERS[perm.indexOf(correctIdx)] };
+function AnswerNotes({ question }) {
+  return (
+    <>
+      {isOfficial(question) && question.officialKey && (
+        <p>{officialKeyLabel(question.officialKey)}. Letra no caderno original: <b>{question.originalAnswer ?? question.ans}</b>.</p>
+      )}
+      {question.source === 'fgv-cgu' && (
+        <p>Gabarito definitivo da FGV. Letra no caderno original: <b>{question.originalAnswer ?? question.ans}</b>.</p>
+      )}
+      {(question.source === 'cgu-esaf' || question.source === 'cgu-universidade') && (
+        <p>Gabarito definitivo. Letra no caderno original: <b>{question.originalAnswer ?? question.ans}</b>.</p>
+      )}
+      {question.studyComment && <p className="exp"><b>Comentário de estudo</b> · {question.studyComment}</p>}
+      {question.exp && <p className="exp">{question.exp}</p>}
+      {question.ref && <p className="ref">{question.ref}</p>}
+    </>
+  );
 }
 
 // Enunciado: texto-base compartilhado (quando houver) em destaque, depois o enunciado da questão.
@@ -53,6 +42,7 @@ function QuestionBody({ qq }) {
         </section>
       )}
       <RichText text={qq.q} className="stem" />
+      {qq.bookletUrl && <a href={qq.bookletUrl} target="_blank" rel="noreferrer">Consultar a página do caderno original</a>}
     </>
   );
 }
@@ -78,60 +68,154 @@ function fmtTime(s) {
 }
 
 export default function App() {
-  const [stats, setStats] = useState(loadStats);
+  const [progress, setProgress] = useState(() => loadProgress());
+  const latest = useRef(progress);
   const [screen, setScreen] = useState('home');
-  const [session, setSession] = useState(null); // { list, mode, answers, idx, revealed, remaining }
+  const [section, setSection] = useState('dataprev');
+  const [mode, setMode] = useState('treino');
+  const [training, setTraining] = useState(null);
+  const [viewedSimulationId, setViewedSimulationId] = useState(null);
+  const [remaining, setRemaining] = useState(null);
+  const [storageError, setStorageError] = useState(false);
+  const { stats, simulation } = progress;
+  const viewedSimulation = simulation?.id === viewedSimulationId ? simulation : null;
+  const session = mode === 'simulado' ? viewedSimulation : training;
+  const activeScreen = screen === 'quiz' && !session ? 'home' : screen;
 
-  const recordAnswers = useCallback((pairs) => {
-    setStats((prev) => {
-      const next = { ...prev };
-      for (const [qid, ok] of pairs) {
-        const s = next[qid] || { a: 0, c: 0 };
-        next[qid] = { a: s.a + 1, c: s.c + (ok ? 1 : 0), last: ok };
-      }
-      saveStats(next);
-      return next;
-    });
+  const updateProgress = useCallback((update) => {
+    const next = update(latest.current);
+    if (next === latest.current) return;
+    latest.current = next;
+    setProgress(next);
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(next));
+      setStorageError(false);
+    } catch {
+      setStorageError(true);
+    }
   }, []);
 
-  const start = (list, mode) => {
-    setSession({
-      list: list.map(shuffleOptions),
-      mode,
-      answers: {},
-      idx: 0,
-      revealed: {},
-      remaining: mode === 'simulado' ? list.length * SECONDS_PER_QUESTION : null,
-    });
+  useEffect(() => {
+    const sync = (event) => {
+      if (event.key !== PROGRESS_KEY) return;
+      latest.current = loadProgress();
+      setProgress(latest.current);
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
+
+  const closeSimulation = useCallback((id) => {
+    updateProgress((state) => completeSimulation(state, id));
+  }, [updateProgress]);
+
+  const simulationId = simulation?.id;
+  const deadline = simulation?.deadline;
+  const finished = simulation?.finished;
+  useEffect(() => {
+    if (!simulationId || finished) return;
+    const tick = () => {
+      const seconds = remainingSeconds({ deadline });
+      setRemaining(seconds);
+      if (!seconds) closeSimulation(simulationId);
+    };
+    tick();
+    const interval = setInterval(tick, 250);
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', tick);
+      window.removeEventListener('focus', tick);
+    };
+  }, [simulationId, deadline, finished, closeSimulation]);
+
+  const start = (list, nextMode) => {
+    if (!list.length || (nextMode === 'simulado' && latest.current.simulation && !latest.current.simulation.finished)) return;
+    const next = createSession(list, nextMode);
+    setSection(list[0].collection === 'cgu' ? 'cgu' : 'dataprev');
+    if (nextMode === 'simulado') {
+      setViewedSimulationId(next.id);
+      setRemaining(remainingSeconds(next));
+      updateProgress((state) => ({ ...state, simulation: next }));
+    } else {
+      setTraining(next);
+    }
+    setMode(nextMode);
     setScreen('quiz');
   };
 
-  const finish = useCallback(() => {
-    if (session?.mode === 'simulado') {
-      recordAnswers(session.list.map((qq) => [qq.id, session.answers[qq.id] === qq.ans]));
+  const resume = () => {
+    const saved = latest.current.simulation;
+    if (!saved) return;
+    setSection(saved.list[0].collection === 'cgu' ? 'cgu' : 'dataprev');
+    const seconds = remainingSeconds(saved);
+    setRemaining(seconds);
+    if (!seconds) closeSimulation(saved.id);
+    setViewedSimulationId(saved.id);
+    setMode('simulado');
+    setScreen('quiz');
+  };
+
+  const setSession = useCallback((update) => {
+    if (mode === 'treino') {
+      setTraining(update);
+      return;
     }
-    setScreen('result');
-  }, [session, recordAnswers]);
+    updateProgress((state) => {
+      const saved = state.simulation;
+      if (!saved || saved.id !== simulationId || saved.finished) return state;
+      if (!remainingSeconds(saved)) return completeSimulation(state, saved.id);
+      return { ...state, simulation: update(saved) };
+    });
+  }, [mode, simulationId, updateProgress]);
+
+  const recordTrainingAnswer = useCallback((id, correct) => {
+    updateProgress((state) => ({ ...state, stats: recordAnswers(state.stats, [[id, correct]]) }));
+  }, [updateProgress]);
+
+  const finish = useCallback(() => {
+    if (mode === 'simulado') closeSimulation(simulationId);
+    else setScreen('result');
+  }, [mode, simulationId, closeSimulation]);
+
+  const showResult = screen === 'result' || (activeScreen === 'quiz' && mode === 'simulado' && finished);
 
   return (
     <div className="app">
       <header className="topbar">
-        <span className="brand">Revisão DATAPREV 2026</span>
-        <span className="sub">FGV · ATI · Desenvolvimento de Software</span>
-        {screen !== 'home' && (
+        <span className="brand">Study</span>
+        <span className="sub">{section === 'cgu' ? 'CGU · Cebraspe' : 'DATAPREV · FGV'}</span>
+        {activeScreen !== 'home' && (
           <button className="ghost" onClick={() => setScreen('home')}>Início</button>
         )}
       </header>
-      {screen === 'home' && <Home stats={stats} onStart={start} onReset={() => { saveStats({}); setStats({}); }} />}
-      {screen === 'quiz' && session && (
-        <Quiz session={session} setSession={setSession} onFinish={finish} recordAnswers={recordAnswers} />
+      {storageError && <p role="alert" className="hint">O navegador não conseguiu salvar o progresso neste dispositivo.</p>}
+      {activeScreen === 'home' && (
+        <>
+          <nav className="study-nav" aria-label="Concursos">
+            <button type="button" aria-pressed={section === 'dataprev'} onClick={() => setSection('dataprev')}>DATAPREV</button>
+            <button type="button" aria-pressed={section === 'cgu'} onClick={() => setSection('cgu')}>CGU</button>
+          </nav>
+          <div hidden={section !== 'dataprev'}>
+            <Home stats={stats} onStart={start} simulation={simulation} onResume={resume}
+              onDiscard={() => updateProgress((state) => ({ ...state, simulation: null }))}
+              onReset={() => updateProgress((state) => ({ ...state, stats: {} }))} />
+          </div>
+        </>
       )}
-      {screen === 'result' && session && <Result session={session} onRestart={start} />}
+      <div hidden={activeScreen !== 'home' || section !== 'cgu'}>
+        <Cgu onStart={start} stats={stats} simulation={simulation} onResume={resume} />
+      </div>
+      {activeScreen === 'quiz' && session && !showResult && (
+        <Quiz session={session} remaining={remaining} setSession={setSession} onFinish={finish} recordTrainingAnswer={recordTrainingAnswer} />
+      )}
+      {showResult && session && <Result session={session} onRestart={start} />}
     </div>
   );
 }
 
-function Home({ stats, onStart, onReset }) {
+function Home({ stats, onStart, onReset, simulation, onResume, onDiscard }) {
   const [selected, setSelected] = useState(() => new Set(Object.keys(DISCIPLINES)));
   const [count, setCount] = useState(20);
   const [mode, setMode] = useState('treino');
@@ -151,14 +235,18 @@ function Home({ stats, onStart, onReset }) {
   const ofSource = useMemo(() => bySource(source), [source]);
   const provas = useMemo(() => provasOf(ofSource), [ofSource]);
   const activeCaderno = provas.includes(caderno) ? caderno : 'todos';
-  const QUESTIONS = useMemo(
-    () => (activeCaderno === 'todos' ? ofSource : ofSource.filter((qq) => isOfficial(qq) && cadernos(qq).includes(activeCaderno))),
-    [ofSource, activeCaderno],
+  const { scope, pool, wrong, unseen } = useMemo(
+    () => scopedQuestions(ofSource, activeCaderno, selected, stats, cadernos),
+    [ofSource, activeCaderno, selected, stats],
   );
+  const specificBlock = scope.filter((q) => SPECIFIC.has(q.disc));
+  const specificCount = Math.min(30, specificBlock.length);
+  const unseenCount = Math.min(20, unseen.length);
+  const simulationInProgress = simulation && !simulation.finished;
 
   const byDisc = useMemo(() => {
     const m = {};
-    for (const qq of QUESTIONS) {
+    for (const qq of scope) {
       const d = (m[qq.disc] ||= { total: 0, seen: 0, correct: 0, attempts: 0 });
       d.total++;
       const s = stats[qq.id];
@@ -169,11 +257,7 @@ function Home({ stats, onStart, onReset }) {
       }
     }
     return m;
-  }, [stats, QUESTIONS]);
-
-  const wrong = QUESTIONS.filter((qq) => stats[qq.id]?.last === false);
-  const unseen = QUESTIONS.filter((qq) => !stats[qq.id]);
-  const pool = QUESTIONS.filter((qq) => selected.has(qq.disc));
+  }, [stats, scope]);
 
   const toggle = (d) => {
     const s = new Set(selected);
@@ -256,30 +340,42 @@ function Home({ stats, onStart, onReset }) {
         </div>
         <p className="hint">
           {mode === 'treino'
-            ? 'Treino: correção logo após cada resposta (com explicação nas autorais).'
+            ? 'Treino: correção logo após cada resposta e comentários de estudo quando disponíveis.'
             : 'Simulado: cronômetro e correção apenas no final, como na prova.'}
         </p>
-        <button className="primary" disabled={!pool.length} onClick={() => onStart(shuffle(pool).slice(0, count), mode)}>
+        <button className="primary" disabled={!pool.length || (mode === 'simulado' && simulationInProgress)} onClick={() => onStart(shuffle(pool).slice(0, count), mode)}>
           Começar ({Math.min(count, pool.length)} questões)
         </button>
       </section>
 
       <section className="card side">
         <h2>Atalhos</h2>
+        {simulation && (
+          <>
+            <button className="secondary" onClick={onResume}>
+              {simulationInProgress ? 'Retomar simulado' : 'Ver resultado do último simulado'}
+            </button>
+            {simulationInProgress && (
+              <button className="link danger" onClick={() => confirm('Descartar o simulado em andamento?') && onDiscard()}>
+                Descartar simulado
+              </button>
+            )}
+          </>
+        )}
         <button className="secondary" disabled={!wrong.length} onClick={() => onStart(shuffle(wrong), 'treino')}>
           Refazer as que errei ({wrong.length})
         </button>
         <button className="secondary" disabled={!unseen.length} onClick={() => onStart(shuffle(unseen).slice(0, 20), 'treino')}>
-          20 questões inéditas ({unseen.length} restantes)
+          {unseenCount > 0 ? `${unseenCount} questões inéditas` : 'Questões inéditas'} ({unseen.length} restantes)
         </button>
-        <button className="secondary" onClick={() => onStart(shuffle(QUESTIONS.filter((qq) => SPECIFIC.has(qq.disc))).slice(0, 30), 'simulado')}>
-          Simulado: 30 específicas (90 min)
+        <button className="secondary" disabled={!specificCount || simulationInProgress} onClick={() => onStart(shuffle(specificBlock).slice(0, specificCount), 'simulado')}>
+          {specificCount ? `Simulado: ${specificCount} específicas (${specificCount * SECONDS_PER_QUESTION / 60} min)` : 'Simulado de específicas'}
         </button>
         <div className="kbd-help">
           <b>Teclado:</b> <kbd>A</kbd>–<kbd>E</kbd> ou <kbd>1</kbd>–<kbd>5</kbd> respondem · <kbd>Enter</kbd> avança · <kbd>←</kbd> <kbd>→</kbd> navegam
         </div>
         <div className="totals">
-          {QUESTIONS.length} questões no banco · {Object.keys(stats).length} já respondidas
+          {pool.length} questões nos filtros · {pool.length - unseen.length} já respondidas
         </div>
         {Object.keys(stats).length > 0 && (
           <button className="link danger" onClick={() => confirm('Apagar todo o histórico de respostas?') && onReset()}>
@@ -291,9 +387,10 @@ function Home({ stats, onStart, onReset }) {
   );
 }
 
-function Quiz({ session, setSession, onFinish, recordAnswers }) {
-  const { list, idx, answers, revealed, mode, remaining } = session;
+function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }) {
+  const { list, idx, answers, revealed, mode } = session;
   const cur = list[idx];
+  const keys = answerKeys(cur);
   const chosen = answers[cur.id];
   const isRevealed = mode === 'treino' && revealed[cur.id];
   const answeredCount = Object.keys(answers).length;
@@ -303,17 +400,6 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
     window.scrollTo({ top: 0 });
   }, [idx]);
 
-  // Cronômetro do simulado
-  useEffect(() => {
-    if (mode !== 'simulado') return;
-    if (remaining <= 0) {
-      onFinish();
-      return;
-    }
-    const t = setTimeout(() => setSession((s) => ({ ...s, remaining: s.remaining - 1 })), 1000);
-    return () => clearTimeout(t);
-  }, [mode, remaining, onFinish, setSession]);
-
   const choose = useCallback((letter) => {
     if (mode === 'treino' && revealed[cur.id]) return;
     setSession((s) => ({
@@ -321,8 +407,8 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
       answers: { ...s.answers, [cur.id]: letter },
       revealed: mode === 'treino' ? { ...s.revealed, [cur.id]: true } : s.revealed,
     }));
-    if (mode === 'treino') recordAnswers([[cur.id, letter === cur.ans]]);
-  }, [mode, revealed, cur, setSession, recordAnswers]);
+    if (mode === 'treino') recordTrainingAnswer(cur.id, letter === cur.ans);
+  }, [mode, revealed, cur, setSession, recordTrainingAnswer]);
 
   const go = useCallback((delta) => {
     setSession((s) => ({ ...s, idx: Math.min(Math.max(s.idx + delta, 0), s.list.length - 1) }));
@@ -337,23 +423,22 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
     const onKey = (e) => {
       if (e.target.tagName === 'SELECT' || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase();
-      const li = LETTERS.indexOf(k);
-      const ni = ['1', '2', '3', '4', '5'].indexOf(e.key);
-      if (li >= 0) choose(LETTERS[li]);
-      else if (ni >= 0) choose(LETTERS[ni]);
+      const numberKey = keys[['1', '2', '3', '4', '5'].indexOf(e.key)];
+      if (keys.includes(k)) choose(k);
+      else if (numberKey) choose(numberKey);
       else if (e.key === 'Enter' && chosen) next();
       else if (e.key === 'ArrowRight') go(1);
       else if (e.key === 'ArrowLeft') go(-1);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [choose, next, go, chosen]);
+  }, [choose, next, go, chosen, keys]);
 
   return (
     <main className="quiz">
       <div className="quiz-head">
         <span className="badge">{DISCIPLINES[cur.disc]}</span>
-        {isOfficial(cur) && <span className="badge official">{cur.ref.match(/^FGV \d+/)[0]} · {cadernos(cur)[0]}</span>}
+        {isOfficial(cur) && <span className="badge official">{cur.collection === 'cgu' ? cur.ref : `${cur.ref.match(/^FGV \d+/)[0]} · ${cadernos(cur)[0]}`}</span>}
         <span className="progress-text">Questão {idx + 1} de {list.length}</span>
         {mode === 'simulado' && (
           <span className={`timer ${remaining < 300 ? 'low' : ''}`}>⏱ {fmtTime(remaining)}</span>
@@ -365,7 +450,7 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
         <QuestionBody qq={cur} />
         <ol className="opts">
           {cur.opts.map((text, i) => {
-            const L = LETTERS[i];
+            const L = keys[i];
             let cls = 'opt';
             if (chosen === L) cls += ' chosen';
             if (isRevealed) {
@@ -385,15 +470,8 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
 
         {isRevealed && (
           <div className={`feedback ${chosen === cur.ans ? 'ok' : 'ko'}`}>
-            <strong>{chosen === cur.ans ? 'Correto!' : `Errado. Gabarito: ${cur.ans}`}</strong>
-            {cur.exp ? (
-              <p>{cur.exp}</p>
-            ) : cur.gab === 'preliminar' ? (
-              <p>Gabarito oficial <b>preliminar</b> da FGV (13/10/2026). Pode mudar depois do julgamento dos recursos.</p>
-            ) : (
-              <p>Gabarito oficial definitivo da FGV.</p>
-            )}
-            {cur.ref && <p className="ref">{cur.ref}</p>}
+            <strong>{chosen === cur.ans ? 'Correto!' : `Resposta incorreta. Gabarito: ${cur.format === 'certo-errado' ? cur.opts[keys.indexOf(cur.ans)] : cur.ans}`}</strong>
+            <AnswerNotes question={cur} />
           </div>
         )}
       </article>
@@ -429,6 +507,8 @@ function Quiz({ session, setSession, onFinish, recordAnswers }) {
 
 function Result({ session, onRestart }) {
   const { list, answers, mode } = session;
+  const certoErrado = list[0].format === 'certo-errado';
+  const cguWeight = list[0].weight ?? 2;
   const results = list.map((qq) => ({ qq, given: answers[qq.id], ok: answers[qq.id] === qq.ans }));
   const correct = results.filter((r) => r.ok).length;
   const pct = Math.round((100 * correct) / list.length);
@@ -443,15 +523,20 @@ function Result({ session, onRestart }) {
     d.total++;
     if (r.ok) d.ok++;
   }
-  const wrong = results.filter((r) => !r.ok);
+  const wrong = results.filter((r) => r.given && !r.ok);
+  const blanks = results.filter((r) => !r.given).length;
+  const review = mode === 'simulado' ? results : wrong;
 
   return (
     <main className="result">
       <section className="card score">
         <div className={`big ${pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad'}`}>{pct}%</div>
         <div>
-          <p><b>{correct}</b> de {list.length} corretas</p>
-          <p className="muted">Pontos com peso da prova: {pts.toLocaleString('pt-BR')} / {maxPts.toLocaleString('pt-BR')} ({Math.round((100 * pts) / maxPts)}%) · Corte do edital: 50% (57,5/115)</p>
+          <p><b>{correct}</b> de {list.length} corretas{mode === 'simulado' && ` · ${blanks} em branco`}</p>
+          {session.finished === 'prazo' && <p className="muted">Simulado encerrado pelo prazo.</p>}
+          {certoErrado
+            ? <p className="muted">Saldo dos itens específicos: {cguWeight * (correct - wrong.length)} / {cguWeight * list.length} pontos</p>
+            : list[0].collection !== 'cgu' && <p className="muted">Pontos com peso da prova: {pts.toLocaleString('pt-BR')} / {maxPts.toLocaleString('pt-BR')} ({Math.round((100 * pts) / maxPts)}%) · Corte do edital: 50% (57,5/115)</p>}
         </div>
         <div className="actions">
           {wrong.length > 0 && (
@@ -479,10 +564,10 @@ function Result({ session, onRestart }) {
         </div>
       </section>
 
-      {wrong.length > 0 && (
+      {review.length > 0 && (
         <section className="card">
-          <h2>Revisão das erradas</h2>
-          {wrong.map(({ qq, given }) => (
+          <h2>{mode === 'simulado' ? 'Revisão do simulado' : 'Revisão das erradas'}</h2>
+          {review.map(({ qq, given, ok }) => (
             <details key={qq.id} className="review">
               <summary>
                 <span className="badge small">{DISCIPLINES[qq.disc]}</span> {plainText(qq.q).slice(0, 160)}
@@ -490,11 +575,10 @@ function Result({ session, onRestart }) {
               </summary>
               <QuestionBody qq={qq} />
               <p>
-                Sua resposta: <b className="bad">{given ? <>{given}) <Inline text={qq.opts[LETTERS.indexOf(given)]} /></> : 'em branco'}</b>
+                Sua resposta: <b className={ok ? 'good' : given ? 'bad' : 'muted'}>{given ? <>{given}) <Inline text={qq.opts[answerKeys(qq).indexOf(given)]} /></> : 'em branco'}</b>
               </p>
-              <p>Gabarito: <b className="good">{qq.ans}) <Inline text={qq.opts[LETTERS.indexOf(qq.ans)]} /></b></p>
-              {qq.exp && <p className="exp">{qq.exp}</p>}
-              {qq.ref && <p className="ref">{qq.ref}</p>}
+              <p>Gabarito: <b className="good">{qq.ans}) <Inline text={qq.opts[answerKeys(qq).indexOf(qq.ans)]} /></b></p>
+              <AnswerNotes question={qq} />
             </details>
           ))}
         </section>
