@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadernos, isOfficial, officialKeyLabel } from './bank.js';
 import RichText, { Inline, plainText } from './RichText.jsx';
 import Cgu from './Cgu.jsx';
+import { eixos } from './cgu-autorais.js';
 
 import {
   answerKeys, PROGRESS_KEY, SECONDS_PER_QUESTION, completeSimulation, createSession,
@@ -71,7 +72,7 @@ export default function App() {
   const [progress, setProgress] = useState(() => loadProgress());
   const latest = useRef(progress);
   const [screen, setScreen] = useState('home');
-  const [section, setSection] = useState('dataprev');
+  const [section, setSection] = useState(() => window.location.hash === '#cgu' ? 'cgu' : 'dataprev');
   const [mode, setMode] = useState('treino');
   const [training, setTraining] = useState(null);
   const [viewedSimulationId, setViewedSimulationId] = useState(null);
@@ -81,6 +82,14 @@ export default function App() {
   const viewedSimulation = simulation?.id === viewedSimulationId ? simulation : null;
   const session = mode === 'simulado' ? viewedSimulation : training;
   const activeScreen = screen === 'quiz' && !session ? 'home' : screen;
+
+  useEffect(() => {
+    const openSection = () => {
+      if (window.location.hash === '#cgu' && activeScreen === 'home') setSection('cgu');
+    };
+    window.addEventListener('hashchange', openSection);
+    return () => window.removeEventListener('hashchange', openSection);
+  }, [activeScreen]);
 
   const updateProgress = useCallback((update) => {
     const next = update(latest.current);
@@ -437,7 +446,8 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
   return (
     <main className="quiz">
       <div className="quiz-head">
-        <span className="badge">{DISCIPLINES[cur.disc]}</span>
+        <span className="badge">{cur.eixo ? eixos[cur.eixo] : DISCIPLINES[cur.disc]}</span>
+        {cur.eixo && <span className="badge">Autoral · Study</span>}
         {isOfficial(cur) && <span className="badge official">{cur.collection === 'cgu' ? cur.ref : `${cur.ref.match(/^FGV \d+/)[0]} · ${cadernos(cur)[0]}`}</span>}
         <span className="progress-text">Questão {idx + 1} de {list.length}</span>
         {mode === 'simulado' && (
@@ -508,6 +518,7 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
 function Result({ session, onRestart }) {
   const { list, answers, mode } = session;
   const certoErrado = list[0].format === 'certo-errado';
+  const autoralCgu = Boolean(list[0].eixo);
   const cguWeight = list[0].weight ?? 2;
   const results = list.map((qq) => ({ qq, given: answers[qq.id], ok: answers[qq.id] === qq.ans }));
   const correct = results.filter((r) => r.ok).length;
@@ -549,13 +560,13 @@ function Result({ session, onRestart }) {
       </section>
 
       <section className="card">
-        <h2>Por disciplina</h2>
+        <h2>{autoralCgu ? 'Por eixo do edital · Treino autoral' : 'Por disciplina'}</h2>
         <div className="bydisc">
           {Object.entries(byDisc).map(([k, d]) => {
             const p = Math.round((100 * d.ok) / d.total);
             return (
               <div key={k} className="bd-row">
-                <span>{DISCIPLINES[k]}</span>
+                <span>{autoralCgu ? eixos[k] : DISCIPLINES[k]}</span>
                 <div className="bar small"><div className={p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad'} style={{ width: `${p}%` }} /></div>
                 <span className="num">{d.ok}/{d.total}</span>
               </div>
@@ -570,7 +581,7 @@ function Result({ session, onRestart }) {
           {review.map(({ qq, given, ok }) => (
             <details key={qq.id} className="review">
               <summary>
-                <span className="badge small">{DISCIPLINES[qq.disc]}</span> {plainText(qq.q).slice(0, 160)}
+                <span className="badge small">{autoralCgu ? eixos[qq.eixo] : DISCIPLINES[qq.disc]}</span> {plainText(qq.q).slice(0, 160)}
                 {plainText(qq.q).length > 160 && '…'}
               </summary>
               <QuestionBody qq={qq} />

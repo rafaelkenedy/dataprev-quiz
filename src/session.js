@@ -11,7 +11,9 @@ export function loadProgress(storage) {
     storage ??= globalThis.localStorage;
     const stored = JSON.parse(storage.getItem(PROGRESS_KEY));
     if (stored?.stats) {
-      if (stored.simulation?.list[0]?.format === 'certo-errado' && stored.simulation.list[0].source === 'autoral') {
+      // Somente os simulados autorais antigos, sem eixo do edital, foram descontinuados.
+      const first = stored.simulation?.list?.[0];
+      if (first?.format === 'certo-errado' && first.source === 'autoral' && !first.eixo) {
         return { ...stored, simulation: null };
       }
       return stored;

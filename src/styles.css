@@ -89,7 +89,12 @@ h2 { font-size: 16px; margin: 0 0 14px; }
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
-.cgu { display: grid; gap: 24px; }
+.cgu { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.cgu .actions { flex-wrap: wrap; }
+.cgu-autoral { border-top: 3px solid var(--accent); }
+.cgu-autoral .field { margin: 14px 0 10px; }
+.cgu-autoral select { min-width: 0; width: 100%; }
+.cgu-autoral .actions { margin: 14px 0; }
 .cgu h1 { font-size: clamp(1.25rem, 4vw, 1.75rem); margin: 0; }
 .cgu h3 { margin: 0; font-size: 1.05rem; }
 .cgu p { margin: 6px 0; }

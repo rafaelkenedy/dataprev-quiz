@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import exams from './provas-cgu.json';
 import { shuffle } from './session.js';
+import { autorais, eixos, selecionarAutorais } from './cgu-autorais.js';
 import CguDiscursiva from './CguDiscursiva.jsx';
 
 const cgu2026 = 'https://www.cebraspe.org.br/concursos/cgu_26_affc';
@@ -53,6 +54,42 @@ function Links({ items }) {
   );
 }
 
+function TreinoAutoral({ onStart, stats, simulation, onResume }) {
+  const [eixo, setEixo] = useState('todos');
+  const { questions, wrong, unseen } = selecionarAutorais(eixo, stats);
+  const running = simulation && !simulation.finished;
+  const saved = simulation?.list[0]?.eixo;
+  const done = questions.length - unseen.length;
+  return (
+    <section className="card cgu-autoral" aria-labelledby="cgu-autoral">
+      <h2 id="cgu-autoral">Treino autoral · P3 de TI</h2>
+      <p>Questões de certo ou errado criadas pelo Study com base no edital do cargo 4. Cada resposta inclui uma explicação e o subitem do edital.</p>
+      <label className="field">
+        Eixo do edital
+        <select value={eixo} onChange={(event) => setEixo(event.target.value)}>
+          <option value="todos">Todos os eixos ({autorais.length})</option>
+          {Object.entries(eixos).map(([id, name]) => (
+            <option key={id} value={id}>{name} ({autorais.filter(q => q.eixo === id).length})</option>
+          ))}
+        </select>
+      </label>
+      <p className="muted" aria-live="polite">{done} de {questions.length} respondidas · {done - wrong.length} acertos na última tentativa</p>
+      <div className="bar"><div style={{ width: `${100 * done / questions.length}%` }} /></div>
+      <div className="actions">
+        <button className="primary" onClick={() => onStart(questions, 'treino')}>Treinar ({questions.length})</button>
+        <button className="secondary" onClick={() => onStart(shuffle(questions).slice(0, 10), 'treino')}>Treino rápido (10)</button>
+        <button className="secondary" disabled={!unseen.length} onClick={() => onStart(shuffle(unseen), 'treino')}>Inéditas ({unseen.length})</button>
+        <button className="secondary" disabled={!wrong.length} onClick={() => onStart(shuffle(wrong), 'treino')}>Refazer erros ({wrong.length})</button>
+        <button className="secondary" disabled={Boolean(running)} onClick={() => onStart(shuffle(questions), 'simulado')}>Simulado ({questions.length})</button>
+        {saved && <button className="secondary" onClick={onResume}>
+          {running ? 'Retomar simulado autoral' : 'Ver resultado autoral'}
+        </button>}
+      </div>
+      <p className="muted">Simulado com tempo proporcional aos itens selecionados. Acerto +2, erro −2 e em branco 0. Correção ao entregar.</p>
+    </section>
+  );
+}
+
 export default function Cgu({ onStart, stats, simulation, onResume }) {
   const [examId, setExamId] = useState(exams[0].id);
   const exam = exams.find((entry) => entry.id === examId);
@@ -73,6 +110,7 @@ export default function Cgu({ onStart, stats, simulation, onResume }) {
           ['Página do concurso e local de prova', cgu2026],
         ]} />
       </section>
+      <TreinoAutoral {...{ onStart, stats, simulation, onResume }} />
       <section className="card" aria-labelledby="cgu-treino">
         <h2 id="cgu-treino">Questões das provas</h2>
         <label className="field">
@@ -99,7 +137,7 @@ export default function Cgu({ onStart, stats, simulation, onResume }) {
           <button className="secondary" disabled={Boolean(runningSimulation)} onClick={() => onStart(questions, 'simulado')}>
             Simulado
           </button>
-          {(runningSimulation || savedCguSimulation) && (
+          {!simulation?.list[0]?.eixo && (runningSimulation || savedCguSimulation) && (
             <button className="secondary" onClick={onResume}>
               {runningSimulation ? 'Retomar simulado em andamento' : 'Ver último resultado CGU'}
             </button>

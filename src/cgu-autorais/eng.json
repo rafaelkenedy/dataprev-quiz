@@ -1,0 +1,228 @@
+[
+  {
+    "id": "cgu26-eng-001",
+    "eixo": "eng",
+    "item": "1.2",
+    "tema": "Requisitos funcionais",
+    "estilo": "direto",
+    "q": "A exigência de que o sistema registre o autor e o instante de cada alteração cadastral constitui requisito funcional, ainda que decorra de uma necessidade de segurança.",
+    "ans": "C",
+    "exp": "O requisito especifica uma ação que o sistema deve executar diante de um evento. A finalidade de segurança motiva essa função. Uma meta de desempenho para a gravação do registro, por sua vez, seria um requisito não funcional."
+  },
+  {
+    "id": "cgu26-eng-002",
+    "eixo": "eng",
+    "item": "1.3",
+    "tema": "Critérios de aceitação",
+    "estilo": "direto",
+    "q": "Se o critério de aceitação limitar a 20 MB o conjunto de anexos de um requerimento, será equivalente verificar se cada arquivo anexado tem, no máximo, 20 MB.",
+    "ans": "E",
+    "exp": "Dois arquivos de 12 MB cada passariam pela verificação individual, mas somariam 24 MB. O critério se aplica à soma dos tamanhos de todos os anexos do requerimento, que deve ser menor ou igual a 20 MB."
+  },
+  {
+    "id": "cgu26-eng-003",
+    "eixo": "eng",
+    "item": "1.5",
+    "tema": "Processo de trabalho",
+    "estilo": "caso",
+    "ctx": "Um órgão pretende reduzir o tempo entre a solicitação de um benefício e a decisão comunicada ao cidadão. Depois da adoção de um formulário digital, o preenchimento ficou mais rápido, mas a equipe passou a receber mais pedidos incompletos, devolvidos para complementação.",
+    "q": "Para avaliar o alcance do objetivo do órgão, é pertinente incluir no tempo de tramitação de cada pedido os períodos em que se aguardou a complementação de dados pelo requerente.",
+    "ans": "C",
+    "exp": "A meta considera o intervalo que o cidadão vivencia desde a solicitação até a comunicação da decisão. Descontar as devoluções ocultaria parte do efeito do novo formulário. O tempo de trabalho interno pode ser medido à parte para identificar a origem das demoras."
+  },
+  {
+    "id": "cgu26-eng-004",
+    "eixo": "eng",
+    "item": "2.2",
+    "tema": "Sobrecarga e sobrescrita",
+    "estilo": "codigo",
+    "ctx": "Considere o trecho a seguir, executado no corpo de um método em Java 21.\n```\nclass Base {\n    String tipo(Object x) { return \"A\"; }\n}\nclass Filha extends Base {\n    String tipo(Object x) { return \"B\"; }\n    String tipo(String x) { return \"C\"; }\n}\nBase b = new Filha();\nSystem.out.print(b.tipo(\"CGU\"));\n```",
+    "q": "O trecho imprimirá C, pois, entre os métodos da classe do objeto referenciado por b, há uma sobrecarga cujo parâmetro é do tipo String.",
+    "ans": "E",
+    "exp": "O compilador usa o tipo declarado de b, que é Base, para selecionar a assinatura tipo(Object). Em tempo de execução, o objeto da classe Filha fornece a implementação dessa assinatura. A saída é B. A sobrecarga tipo(String) não participa da seleção feita a partir de Base."
+  },
+  {
+    "id": "cgu26-eng-005",
+    "eixo": "eng",
+    "item": "2.3",
+    "tema": "Visão e cópia de lista",
+    "estilo": "codigo",
+    "ctx": "Considere o código em Java 21, com as classes de java.util importadas.\n```\nList<Integer> fila = new ArrayList<>();\nfila.add(7);\nvar a = Collections.unmodifiableList(fila);\nvar b = List.copyOf(fila);\nfila.set(0, 9);\nSystem.out.print(a.get(0) + b.get(0));\n```",
+    "q": "A execução do trecho imprimirá 16, embora tanto a quanto b impeçam que se substitua um elemento por meio de seu método set.",
+    "ans": "C",
+    "exp": "A lista a é uma visão da lista original e passa a exibir 9. A lista b conserva o valor 7 que havia na posição zero no momento da cópia. O método set é chamado na lista original, que admite a substituição. Os dois valores são somados como inteiros."
+  },
+  {
+    "id": "cgu26-eng-006",
+    "eixo": "eng",
+    "item": "2.4",
+    "tema": "Exceções suprimidas",
+    "estilo": "codigo",
+    "ctx": "Considere o código a seguir em Java 21.\n```\ntry (AutoCloseable r = () -> {\n    throw new Exception(\"fechamento\");\n}) {\n    throw new Exception(\"leitura\");\n} catch (Exception e) {\n    System.out.print(e.getMessage());\n}\n```",
+    "q": "Será impressa a palavra leitura. No bloco catch, a chamada e.getSuppressed() retornará um vetor que contém a exceção ocorrida durante o fechamento de r.",
+    "ans": "C",
+    "exp": "O bloco try lança a exceção de mensagem leitura. No fechamento automático, surge outra exceção. Nesse caso, o try com recursos preserva a primeira como principal e acrescenta a de mensagem fechamento à lista de exceções suprimidas da primeira."
+  },
+  {
+    "id": "cgu26-eng-007",
+    "eixo": "eng",
+    "item": "2.5",
+    "tema": "Busca em largura",
+    "estilo": "direto",
+    "q": "Em um grafo conexo com pesos positivos nas arestas, o caminho entre dois vértices obtido pela busca em largura convencional minimiza a soma dos pesos percorridos.",
+    "ans": "E",
+    "exp": "A busca em largura convencional minimiza a quantidade de arestas. Se a ligação direta entre dois vértices custar 8 e um caminho alternativo tiver duas arestas de custo 2 cada, a busca escolherá a ligação direta, embora a alternativa custe 4. Para esses pesos, pode-se usar o algoritmo de Dijkstra."
+  },
+  {
+    "id": "cgu26-eng-008",
+    "eixo": "eng",
+    "item": "2.6",
+    "tema": "Testes de fronteira",
+    "estilo": "direto",
+    "q": "Se forem admitidas quantidades inteiras de 1 a 50, inclusive, testar apenas 49 e 51 deixará passar um defeito que rejeite unicamente o limite superior permitido.",
+    "ans": "C",
+    "exp": "Um programa que aceite de 1 a 49 dará as respostas esperadas para 49 e 51. Testar também 50, com resultado esperado de aceitação, distingue o programa defeituoso daquele que implementa a regra corretamente."
+  },
+  {
+    "id": "cgu26-eng-009",
+    "eixo": "eng",
+    "item": "2.7",
+    "tema": "Custo de preparação e busca",
+    "estilo": "direto",
+    "q": "Ordenar um vetor de n chaves em tempo Θ(n log n) e realizar, em seguida, n buscas binárias nesse vetor tem custo total de pior caso Θ(n² log n).",
+    "ans": "E",
+    "exp": "A ordenação ocorre uma vez. Cada busca exige, no pior caso, tempo logarítmico, de modo que o conjunto das n buscas custa Θ(n log n). Somando-se esse custo ao da ordenação, obtém-se Θ(n log n). O fator adicional n surgiria se a ordenação fosse repetida a cada consulta."
+  },
+  {
+    "id": "cgu26-eng-010",
+    "eixo": "eng",
+    "item": "2.8",
+    "tema": "Padrão Strategy",
+    "estilo": "direto",
+    "q": "O padrão Strategy permite que um serviço de classificação delegue o cálculo de prioridade a algoritmos intercambiáveis, escolhidos em tempo de execução e acessados por uma interface comum.",
+    "ans": "C",
+    "exp": "Cada estratégia encapsula uma forma de calcular a prioridade. O serviço chama a operação definida na interface e pode receber outra implementação quando mudar o critério de classificação. Assim, acrescentar um algoritmo pode preservar o código que usa a estratégia."
+  },
+  {
+    "id": "cgu26-eng-011",
+    "eixo": "eng",
+    "item": "3.1",
+    "tema": "Concorrência e paralelismo",
+    "estilo": "direto",
+    "q": "Uma única thread pode conduzir requisições concorrentes ao alternar o atendimento delas durante esperas por operações de entrada e saída assíncronas, sem executar dois trechos de código em paralelo.",
+    "ans": "C",
+    "exp": "Uma requisição pode permanecer pendente enquanto a thread processa outra. Quando a operação de entrada e saída termina, a primeira pode prosseguir. Os períodos de atendimento se sobrepõem, embora a thread execute um trecho de código de cada vez."
+  },
+  {
+    "id": "cgu26-eng-012",
+    "eixo": "eng",
+    "item": "3.2",
+    "tema": "Visibilidade e atomicidade",
+    "estilo": "direto",
+    "q": "Em Java 21, se duas threads executarem uma vez cada a instrução total++ sobre o mesmo campo volatile int total, inicialmente zero, o valor final será necessariamente 2.",
+    "ans": "E",
+    "exp": "O modificador volatile garante visibilidade e ordenação de acessos, mas o incremento envolve leitura, cálculo e escrita. Ambas as threads podem ler zero antes de qualquer gravação e, em seguida, gravar 1. Para tornar o incremento atômico, pode-se usar incrementAndGet de AtomicInteger."
+  },
+  {
+    "id": "cgu26-eng-013",
+    "eixo": "eng",
+    "item": "3.3",
+    "tema": "Espera circular",
+    "estilo": "direto",
+    "q": "Se todas as threads adquirirem bloqueios exclusivos distintos em ordem estritamente crescente segundo uma mesma numeração global, ficará impedida a formação de espera circular entre esses bloqueios.",
+    "ans": "C",
+    "exp": "Em uma cadeia de espera, cada bloqueio solicitado teria número maior que o do bloqueio já retido. Fechar o ciclo exigiria retornar ao número inicial por uma sequência estritamente crescente, o que é impossível. Essa regra não garante que todas as threads serão atendidas em tempo limitado."
+  },
+  {
+    "id": "cgu26-eng-014",
+    "eixo": "eng",
+    "item": "3.4",
+    "tema": "Vazão sob contenção",
+    "estilo": "direto",
+    "q": "Em regime contínuo, um serviço com quatro threads de atendimento pode concluir 200 requisições por segundo se cada uma delas exigir a posse do mesmo bloqueio exclusivo durante 20 ms.",
+    "ans": "E",
+    "exp": "O bloqueio comum permite a uma única requisição de cada vez executar essa etapa. Em um segundo, cabem no máximo 1.000 divididos por 20, ou seja, 50 passagens pela seção crítica. As demais threads podem realizar outras tarefas, mas não multiplicam a capacidade dessa etapa."
+  },
+  {
+    "id": "cgu26-eng-015",
+    "eixo": "eng",
+    "item": "4.4",
+    "tema": "Validação com usuários",
+    "estilo": "direto",
+    "q": "Contabilizar como êxito autônomo a conclusão de uma tarefa após o moderador indicar o comando correto compromete a medição da autonomia do participante no teste de usabilidade.",
+    "ans": "C",
+    "exp": "A intervenção pode ter resolvido justamente a dificuldade que o teste pretendia detectar. Registrar separadamente conclusões com ajuda e sem ajuda preserva a informação sobre a capacidade dos participantes de localizar o comando por conta própria."
+  },
+  {
+    "id": "cgu26-eng-016",
+    "eixo": "eng",
+    "item": "4.2",
+    "tema": "Uso da cor",
+    "estilo": "norma",
+    "q": "Segundo o critério 1.4.1 das WCAG 2.2, é suficiente distinguir campos obrigatórios de opcionais apenas pela diferença de matiz entre rótulos de mesma luminância, se ambos contrastarem adequadamente com o fundo.",
+    "ans": "E",
+    "exp": "O critério 1.4.1 exige outra indicação visual quando a cor é o único meio de transmitir uma informação. O contraste com o fundo pode favorecer a leitura dos rótulos, mas não informa a quem não distingue os matizes quais campos são obrigatórios. Pode-se incluir a palavra obrigatório no rótulo."
+  },
+  {
+    "id": "cgu26-eng-017",
+    "eixo": "eng",
+    "item": "4.5",
+    "tema": "Execução assíncrona em JavaScript",
+    "estilo": "codigo",
+    "ctx": "Considere o seguinte código JavaScript (ECMAScript 2024), executado em um navegador.\n```\nconst etapas = [];\nasync function enviar() {\n  etapas.push(1);\n  await Promise.resolve();\n  etapas.push(2);\n}\nenviar().then(() => console.log(etapas.join('')));\netapas.push(3);\n```",
+    "q": "A mensagem exibida no console será 132, ainda que a promessa fornecida à expressão await já esteja cumprida.",
+    "ans": "C",
+    "exp": "A chamada a enviar insere 1 antes da suspensão. O await adia a continuação da função, mesmo com uma promessa já cumprida. O código síncrono insere 3 e, na retomada, a função insere 2. Só então o manipulador registrado por then imprime os valores concatenados."
+  },
+  {
+    "id": "cgu26-eng-018",
+    "eixo": "eng",
+    "item": "4.5",
+    "tema": "Reatividade no Vue",
+    "estilo": "codigo",
+    "ctx": "Considere este trecho JavaScript de um componente Vue.js 3, com reactive e computed importadas de vue.\n```\nconst estado = reactive({ total: 2 });\nconst { total } = estado;\nconst dobro = computed(() => total * 2);\nestado.total = 5;\nconsole.log(dobro.value);\n```",
+    "q": "O console exibirá 10, uma vez que a desestruturação de estado fará com que a propriedade calculada acompanhe as mudanças de estado.total.",
+    "ans": "E",
+    "exp": "A desestruturação copia o valor numérico 2 para a constante local total. Ao executar o cálculo, a função lê essa constante e o resultado é 4. Para acompanhar a mudança, a função passada a computed deve, por exemplo, calcular estado.total * 2, acessando diretamente a propriedade reativa."
+  },
+  {
+    "id": "cgu26-eng-019",
+    "eixo": "eng",
+    "item": "5.1",
+    "tema": "Acoplamento entre módulos",
+    "estilo": "direto",
+    "q": "Se dois módulos modificam diretamente as estruturas internas um do outro, centralizar as declarações dessas estruturas em uma biblioteca compartilhada elimina a dependência de sua representação interna.",
+    "ans": "E",
+    "exp": "Centralizar definições pode eliminar duplicação de código, mas a dependência da representação interna permanece. Se o formato de um estado mudar, o outro módulo ainda poderá exigir adaptações. Uma forma de reduzir esse acoplamento é encapsular as alterações atrás de operações públicas estáveis."
+  },
+  {
+    "id": "cgu26-eng-020",
+    "eixo": "eng",
+    "item": "5.2",
+    "tema": "Testes de caracterização",
+    "estilo": "direto",
+    "q": "Na modernização de um sistema legado sem especificação completa, testes de caracterização podem registrar comportamentos observados cuja conformidade com as regras de negócio ainda esteja em análise.",
+    "ans": "C",
+    "exp": "Esses testes documentam o que o sistema faz para determinadas entradas e revelam alterações durante a modernização. O comportamento registrado pode até reproduzir um defeito. A decisão de preservá-lo ou corrigi-lo depende da validação da regra de negócio."
+  },
+  {
+    "id": "cgu26-eng-021",
+    "eixo": "eng",
+    "item": "5.3",
+    "tema": "Compatibilidade de formatos",
+    "estilo": "direto",
+    "q": "Em arquivo de registros de largura fixa, ampliar em duas posições o primeiro campo e encurtar o último em duas preserva a compatibilidade com leitores que extraem os campos pelas posições originais.",
+    "ans": "E",
+    "exp": "A largura total do registro permanece igual, mas o início dos campos seguintes se desloca duas posições. O leitor antigo pode incorporar ao segundo campo parte do primeiro. Para preservar a leitura, é preciso manter as posições esperadas ou converter os registros para o leiaute anterior."
+  },
+  {
+    "id": "cgu26-eng-022",
+    "eixo": "eng",
+    "item": "5.4",
+    "tema": "Impacto de falhas",
+    "estilo": "direto",
+    "q": "Em um serviço com duas instâncias redundantes que dependem do mesmo servidor de licenças para aceitar cada solicitação, a falha desse servidor fica restrita a uma das instâncias.",
+    "ans": "E",
+    "exp": "O servidor de licenças é um ponto único de falha. Sua indisponibilidade impede ambas as instâncias de aceitar solicitações, mesmo que os processos continuem em execução. A análise de continuidade precisa incluir as dependências obrigatórias compartilhadas pelas réplicas."
+  }
+]

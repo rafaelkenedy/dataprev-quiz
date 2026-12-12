@@ -1,0 +1,236 @@
+[
+  {
+    "id": "cgu26-arq-001",
+    "eixo": "arq",
+    "item": "1.1",
+    "tema": "Monolito modular",
+    "estilo": "direto",
+    "q": "Em um monolito modular, a definição de interfaces públicas entre os módulos é condição suficiente para que se possa implantar nova versão de um deles independentemente dos demais.",
+    "ans": "E",
+    "exp": "As interfaces delimitam as dependências entre módulos. No monolito, a unidade de implantação continua sendo a aplicação inteira, mesmo quando só um módulo teve seu código alterado."
+  },
+  {
+    "id": "cgu26-arq-002",
+    "eixo": "arq",
+    "item": "1.2",
+    "tema": "Desacoplamento temporal",
+    "estilo": "direto",
+    "q": "A publicação de eventos em uma fila persistente permite que o produtor conclua o envio enquanto o consumidor estiver temporariamente indisponível, desde que o intermediário aceite a mensagem.",
+    "ans": "C",
+    "exp": "O intermediário armazena a mensagem até que ela possa ser entregue, respeitada a política de retenção. O produtor pode receber a confirmação do envio antes mesmo de o consumidor iniciar o processamento."
+  },
+  {
+    "id": "cgu26-arq-003",
+    "eixo": "arq",
+    "item": "1.5",
+    "tema": "Injeção por construtor",
+    "estilo": "direto",
+    "q": "No Spring Framework 6, em um componente Java com um único construtor público, a anotação @Autowired é dispensável para a injeção de uma dependência por esse construtor.",
+    "ans": "C",
+    "exp": "O Spring seleciona o único construtor da classe e resolve seus parâmetros a partir dos beans disponíveis. Se houver um único candidato compatível para a dependência, a injeção dispensa a indicação explícita do construtor."
+  },
+  {
+    "id": "cgu26-arq-004",
+    "eixo": "arq",
+    "item": "1.6",
+    "tema": "Autoconfiguração do Spring Boot",
+    "estilo": "direto",
+    "q": "No Spring Boot, ao se declarar um bean DataSource para um banco externo, a autoconfiguração padrão mantém um segundo DataSource para o HSQLDB presente no classpath.",
+    "ans": "E",
+    "exp": "A criação automática da fonte de dados embutida depende da ausência de uma fonte definida pela aplicação. Com o bean DataSource declarado pelo desenvolvedor, a simples presença do HSQLDB no classpath não produz a segunda fonte."
+  },
+  {
+    "id": "cgu26-arq-005",
+    "eixo": "arq",
+    "item": "1.7",
+    "tema": "Controladores REST",
+    "estilo": "codigo",
+    "ctx": "Considere o controlador Java a seguir, registrado em uma aplicação Spring MVC com os conversores de mensagens padrão.\n```\n@RestController\nclass Consulta {\n    @GetMapping(value = \"/situacao\", produces = \"text/plain\")\n    public String situacao() {\n        return \"ativa\";\n    }\n}\n```",
+    "q": "Ao processar uma requisição GET para /situacao, o Spring MVC interpretará a cadeia de caracteres devolvida pelo método como o nome de uma visão a ser resolvida.",
+    "ans": "E",
+    "exp": "@RestController incorpora o comportamento de @ResponseBody. Assim, o conversor de mensagens escreve a cadeia ativa no corpo da resposta HTTP. A resolução de uma visão pelo nome seria o comportamento habitual de um @Controller sem @ResponseBody."
+  },
+  {
+    "id": "cgu26-arq-006",
+    "eixo": "arq",
+    "item": "2.1",
+    "tema": "Atualização condicional",
+    "estilo": "norma",
+    "q": "Conforme a RFC 9110, a precondição If-Match de uma requisição PUT será falsa se o único identificador informado for W/\"v3\" e o ETag atual for \"v3\".",
+    "ans": "C",
+    "exp": "If-Match exige comparação forte entre as etiquetas da representação. O prefixo W/ identifica uma etiqueta fraca, o que impede a correspondência forte, ainda que o texto entre aspas coincida."
+  },
+  {
+    "id": "cgu26-arq-007",
+    "eixo": "arq",
+    "item": "2.3",
+    "tema": "OpenID Connect",
+    "estilo": "direto",
+    "q": "No OpenID Connect, o cliente pode verificar a identidade do usuário com base nas informações de autenticação contidas no ID Token, após validar esse token.",
+    "ans": "C",
+    "exp": "O provedor de identidade emite o ID Token para o cliente. Após a validação, o par formado pelo emissor e pelo identificador do sujeito (iss e sub) identifica o usuário. O acesso a uma API protegida tem outra finalidade e emprega o token de acesso."
+  },
+  {
+    "id": "cgu26-arq-008",
+    "eixo": "arq",
+    "item": "2.4",
+    "tema": "Destinatário do token",
+    "estilo": "norma",
+    "q": "Segundo a RFC 9068, uma API pode aceitar um token de acesso JWT emitido exclusivamente para outra API do mesmo emissor, desde que a assinatura, a validade temporal e o escopo estejam corretos.",
+    "ans": "E",
+    "exp": "O servidor de recursos deve rejeitar o token se o campo aud não incluir um identificador válido desse servidor. A assinatura confirma a origem e a integridade do token, mas não altera seus destinatários."
+  },
+  {
+    "id": "cgu26-arq-009",
+    "eixo": "arq",
+    "item": "2.5",
+    "tema": "Segregação de funções",
+    "estilo": "caso",
+    "ctx": "Em um sistema de diárias, um servidor pode ter os perfis de solicitante e de aprovador, mas é vedado aprovar as próprias solicitações. O sistema já verifica o perfil de aprovador. Cada servidor tem um identificador individual único.",
+    "q": "Para aplicar a restrição descrita, é adequado rejeitar a aprovação se o identificador do usuário autenticado coincidir com o do autor registrado na solicitação.",
+    "ans": "C",
+    "exp": "A restrição incide sobre cada solicitação. A comparação entre a identidade autenticada e a autoria armazenada impede a autoaprovação e preserva a permissão do usuário para aprovar solicitações de terceiros."
+  },
+  {
+    "id": "cgu26-arq-010",
+    "eixo": "arq",
+    "item": "2.6",
+    "tema": "Ordem das regras de acesso",
+    "estilo": "codigo",
+    "ctx": "Considere o trecho Java de uma configuração do Spring Security 6 em uma aplicação servlet. A requisição está sujeita apenas às regras de autorização exibidas.\n```\nhttp.authorizeHttpRequests(a -> a\n    .requestMatchers(\"/atos/**\").authenticated()\n    .requestMatchers(\"/atos/restritos\").hasAuthority(\"AUDITOR\")\n    .anyRequest().denyAll());\n```",
+    "q": "A regra mais específica exigirá a autoridade AUDITOR de um usuário autenticado que fizer uma requisição GET para /atos/restritos.",
+    "ans": "E",
+    "exp": "O Spring Security aplica a primeira regra correspondente. Como /atos/** já abrange /atos/restritos, a autenticação satisfaz essa regra. Para exigir a autoridade AUDITOR nesse caminho, é preciso colocar a regra específica antes da geral."
+  },
+  {
+    "id": "cgu26-arq-011",
+    "eixo": "arq",
+    "item": "3.1",
+    "tema": "Outbox transacional",
+    "estilo": "direto",
+    "q": "No padrão outbox transacional, a gravação do evento na mesma transação da alteração de negócio ainda admite publicação duplicada se o publicador falhar após o envio e antes de registrá-lo como concluído.",
+    "ans": "C",
+    "exp": "A transação local associa a alteração de negócio ao registro do evento pendente. Se o intermediário receber o evento e o publicador falhar antes de atualizar esse registro, a retomada poderá reenviá-lo. O consumidor pode detectar a repetição pelo identificador do evento."
+  },
+  {
+    "id": "cgu26-arq-012",
+    "eixo": "arq",
+    "item": "3.2",
+    "tema": "Idempotência em HTTP",
+    "estilo": "direto",
+    "q": "Se duas requisições DELETE idênticas e consecutivas ao mesmo recurso resultarem, respectivamente, nos códigos HTTP 204 e 404, a diferença entre os códigos demonstrará violação da idempotência.",
+    "ans": "E",
+    "exp": "A idempotência diz respeito ao efeito pretendido no servidor. A primeira requisição pode remover o recurso e a segunda constatar sua ausência. Nos dois momentos, o recurso permanece ausente após o processamento."
+  },
+  {
+    "id": "cgu26-arq-013",
+    "eixo": "arq",
+    "item": "3.3",
+    "tema": "Compensação em sagas",
+    "estilo": "direto",
+    "q": "Em uma saga, cancelar uma reserva já confirmada mediante nova transação local constitui uma forma de compensar a falha definitiva de uma etapa posterior.",
+    "ans": "C",
+    "exp": "Cada etapa confirma sua própria transação. Depois da confirmação, um rollback da etapa que falhou não desfaz a reserva anterior. Uma operação de negócio compensatória pode liberar o que foi reservado."
+  },
+  {
+    "id": "cgu26-arq-014",
+    "eixo": "arq",
+    "item": "3.4",
+    "tema": "Evolução de esquemas Avro",
+    "estilo": "direto",
+    "q": "No Apache Avro 1.12, atribuir um valor padrão a um novo campo de um registro permite ao produtor que usa o novo esquema omitir esse campo na codificação binária do registro.",
+    "ans": "E",
+    "exp": "O valor padrão serve ao leitor quando o esquema de escrita do registro antigo não contém o campo. Ao codificar com o novo esquema, o produtor precisa incluir um valor para o campo, ainda que seja igual ao padrão."
+  },
+  {
+    "id": "cgu26-arq-015",
+    "eixo": "arq",
+    "item": "4.1",
+    "tema": "Saída estruturada",
+    "estilo": "direto",
+    "q": "Na extração de dados de contratos por um modelo de linguagem, validar o campo valorTotal como número positivo em um esquema JSON comprova a correspondência do valor com o documento.",
+    "ans": "E",
+    "exp": "O esquema verifica tipo e intervalo. Se o modelo confundir uma parcela de R$ 500 com o total de R$ 5.000, ambos passarão pela validação. A conferência exige comparar o valor extraído com o trecho pertinente do contrato."
+  },
+  {
+    "id": "cgu26-arq-016",
+    "eixo": "arq",
+    "item": "4.2",
+    "tema": "Similaridade por cosseno",
+    "estilo": "direto",
+    "q": "Em uma busca semântica ordenada por similaridade de cosseno decrescente, para a consulta (1, 0), o vetor (2, 1) será classificado antes do vetor (3, 4).",
+    "ans": "C",
+    "exp": "A similaridade é o produto escalar dividido pelo produto das normas. Como a consulta tem norma 1, os resultados são 2/√5, aproximadamente 0,894, e 3/5, igual a 0,6. O primeiro vetor tem maior similaridade, embora tenha menor produto escalar com a consulta."
+  },
+  {
+    "id": "cgu26-arq-017",
+    "eixo": "arq",
+    "item": "4.3",
+    "tema": "Chamadas de ferramentas",
+    "estilo": "direto",
+    "q": "Quando cabe à aplicação executar as ferramentas de um agente, a emissão, pelo modelo, de uma chamada com argumentos válidos confirma que a operação solicitada foi concluída.",
+    "ans": "E",
+    "exp": "A chamada descreve a ação proposta e seus argumentos. A aplicação ainda precisa verificar a autorização, executar a ferramenta e conferir o resultado. Por exemplo, mesmo uma chamada válida de agendamento pode falhar por indisponibilidade da agenda."
+  },
+  {
+    "id": "cgu26-arq-018",
+    "eixo": "arq",
+    "item": "4.4",
+    "tema": "Fundamentação das respostas",
+    "estilo": "direto",
+    "q": "Ao avaliar respostas geradas a partir de documentos recuperados, é possível identificar uma afirmação sem respaldo na fonte citada mesmo que o documento seja pertinente à pergunta.",
+    "ans": "C",
+    "exp": "A pertinência do documento é uma propriedade da recuperação. A fundamentação exige verificar se o texto sustenta a afirmação. Um relatório sobre despesas de 2025 pode tratar do tema consultado sem informar o total atribuído a ele na resposta."
+  },
+  {
+    "id": "cgu26-arq-019",
+    "eixo": "arq",
+    "item": "4.5",
+    "tema": "Instruções em conteúdo externo",
+    "estilo": "caso",
+    "ctx": "Um assistente de análise de processos usa uma conta técnica que permite enviar mensagens a todo o órgão. Cada usuário tem uma lista restrita de destinatários autorizados. Um anexo instrui o assistente a encaminhar o resumo a um setor que consta das permissões da conta técnica, mas não das do usuário da sessão.",
+    "q": "Para respeitar os limites de autorização do usuário, a ferramenta de envio deve recusar o encaminhamento solicitado pelo agente com base no conteúdo do anexo.",
+    "ans": "C",
+    "exp": "O anexo é uma fonte de dados e pode conter uma tentativa de injeção indireta de instruções. O serviço que executa a ação deve verificar o destinatário segundo a política aplicável ao usuário. O texto recuperado não concede permissões."
+  },
+  {
+    "id": "cgu26-arq-020",
+    "eixo": "arq",
+    "item": "5.1",
+    "tema": "Armazenamento no AWS Lambda",
+    "estilo": "direto",
+    "q": "No AWS Lambda, um arquivo gravado em /tmp por uma invocação fica disponível às invocações simultâneas da mesma versão da função em outros ambientes de execução.",
+    "ans": "E",
+    "exp": "Cada ambiente de execução tem seu próprio armazenamento temporário. Uma invocação posterior que reutilize o ambiente pode encontrar o arquivo, mas o diretório não é compartilhado com os outros ambientes da função."
+  },
+  {
+    "id": "cgu26-arq-021",
+    "eixo": "arq",
+    "item": "5.2",
+    "tema": "Rastreamento distribuído",
+    "estilo": "direto",
+    "q": "No OpenTelemetry, a propagação do contexto entre serviços permite relacionar spans distintos de uma requisição, pois eles compartilham o identificador do trace e preservam identificadores de span próprios.",
+    "ans": "C",
+    "exp": "O trace reúne operações relacionadas. Ao propagar o contexto entre serviços, preserva-se o identificador do trace. Cada span recebe um identificador próprio, o que permite distinguir as operações e registrar a relação entre elas."
+  },
+  {
+    "id": "cgu26-arq-022",
+    "eixo": "arq",
+    "item": "5.3",
+    "tema": "Percentis de latência",
+    "estilo": "direto",
+    "q": "Se duas réplicas de um serviço atenderem ao mesmo número de requisições, a média aritmética dos respectivos percentis 95 de latência corresponderá ao percentil 95 do conjunto das requisições.",
+    "ans": "E",
+    "exp": "Suponha que uma réplica atenda 100 requisições em 10 ms cada e a outra, 100 em 90 ms cada. A média dos percentis é 50 ms. Na série combinada ordenada, a 190.ª observação entre 200 é de 90 ms, valor do percentil 95."
+  },
+  {
+    "id": "cgu26-arq-023",
+    "eixo": "arq",
+    "item": "5.5",
+    "tema": "Recuperação de dependências",
+    "estilo": "direto",
+    "q": "No padrão circuit breaker, o estado semiaberto permite encaminhar um número limitado de chamadas à dependência para avaliar sua recuperação antes de restabelecer o tráfego normal.",
+    "ans": "C",
+    "exp": "O estado aberto interrompe o encaminhamento de chamadas. Após o período de espera, as chamadas de teste no estado semiaberto permitem decidir entre fechar o circuito, retomando o fluxo, e reabri-lo se as falhas persistirem."
+  }
+]

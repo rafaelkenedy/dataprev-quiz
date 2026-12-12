@@ -1,0 +1,226 @@
+[
+  {
+    "id": "cgu26-dados-001",
+    "eixo": "dados",
+    "item": "1.1",
+    "tema": "Segunda forma normal",
+    "estilo": "direto",
+    "q": "Em uma relação cuja única chave candidata é o par (contrato, parcela), a dependência funcional de nome_do_fornecedor em relação apenas a contrato viola a segunda forma normal.",
+    "ans": "C",
+    "exp": "O nome do fornecedor é um atributo não primo, pois não integra nenhuma chave candidata. Como parte da chave já determina esse nome, há dependência parcial. Uma solução é guardar o nome em outra relação, associada ao contrato."
+  },
+  {
+    "id": "cgu26-dados-002",
+    "eixo": "dados",
+    "item": "1.3",
+    "tema": "Invalidação de cache",
+    "estilo": "direto",
+    "q": "No padrão cache-aside, invalidar uma entrada imediatamente antes de atualizar o banco impede que uma leitura concorrente volte a preencher o cache com o valor anterior.",
+    "ans": "E",
+    "exp": "Entre a invalidação e a confirmação da escrita, outro leitor pode encontrar o cache vazio, consultar a versão antiga no banco e recolocá-la no cache. Confirmar a atualização antes de invalidar a entrada evita essa sequência específica."
+  },
+  {
+    "id": "cgu26-dados-003",
+    "eixo": "dados",
+    "item": "1.5",
+    "tema": "Isolamento de transações",
+    "estilo": "direto",
+    "q": "No PostgreSQL, no nível READ COMMITTED, dois comandos SELECT idênticos de uma mesma transação podem retornar valores distintos para a mesma linha se outra transação confirmar uma atualização entre as consultas.",
+    "ans": "C",
+    "exp": "Cada SELECT comum usa a visão dos dados do início daquele comando. Se outra transação confirmar uma alteração entre as duas consultas, a segunda poderá enxergá-la. Esse fenômeno é a leitura não repetível."
+  },
+  {
+    "id": "cgu26-dados-004",
+    "eixo": "dados",
+    "item": "1.6",
+    "tema": "Ciclo de vida de entidades",
+    "estilo": "direto",
+    "q": "Na JPA, ao receber uma entidade destacada, o método merge do EntityManager torna gerenciada a própria instância recebida, de modo que alterações posteriores nessa referência sejam rastreadas pelo contexto de persistência.",
+    "ans": "E",
+    "exp": "O método copia o estado da entidade destacada para uma instância gerenciada e a devolve. O objeto passado como argumento continua destacado. Para que novas alterações sejam acompanhadas pelo contexto, deve-se usar a referência retornada."
+  },
+  {
+    "id": "cgu26-dados-005",
+    "eixo": "dados",
+    "item": "1.7",
+    "tema": "Carregamento de associações",
+    "estilo": "direto",
+    "q": "Em Jakarta Persistence 3.2, o provedor pode carregar uma associação ManyToOne junto com a entidade que a referencia, mesmo quando o mapeamento especifica FetchType.LAZY.",
+    "ans": "C",
+    "exp": "A estratégia LAZY indica preferência pelo carregamento sob demanda. A especificação permite a antecipação dessa leitura. Por isso, a anotação, por si só, não determina o momento exato de acesso ao banco."
+  },
+  {
+    "id": "cgu26-dados-006",
+    "eixo": "dados",
+    "item": "1.8",
+    "tema": "Paginação no Spring Data JPA",
+    "estilo": "direto",
+    "q": "No Spring Data JPA, o retorno de uma consulta como Slice permite indicar a existência de uma próxima fatia sem apurar o total de registros que satisfazem o filtro.",
+    "ans": "C",
+    "exp": "Para uma fatia de tamanho 20, a consulta pode buscar até 21 registros. O registro adicional revela se há continuação. Já a interface Page também oferece a quantidade total de elementos e de páginas, o que pode exigir uma consulta de contagem."
+  },
+  {
+    "id": "cgu26-dados-007",
+    "eixo": "dados",
+    "item": "2.1",
+    "tema": "Pontos de salvamento",
+    "estilo": "codigo",
+    "ctx": "No PostgreSQL, a tabela lote contém apenas a coluna inteira id, chave primária, e está vazia. Considere a execução bem-sucedida do seguinte script SQL, sem acessos concorrentes.\n```\nBEGIN;\nINSERT INTO lote VALUES (10);\nSAVEPOINT p;\nINSERT INTO lote VALUES (20);\nROLLBACK TO SAVEPOINT p;\nINSERT INTO lote VALUES (30);\nCOMMIT;\n```",
+    "q": "Ao final da execução, a tabela lote conterá exclusivamente o registro de identificador 30.",
+    "ans": "E",
+    "exp": "O retorno ao ponto p desfaz a inclusão de 20 e preserva a de 10, anterior ao ponto de salvamento. A transação continua ativa, aceita a inclusão de 30 e confirma os registros 10 e 30."
+  },
+  {
+    "id": "cgu26-dados-008",
+    "eixo": "dados",
+    "item": "2.2",
+    "tema": "Junção externa e contagem",
+    "estilo": "codigo",
+    "ctx": "Considere a seguinte consulta SQL.\n```\nWITH unidade(id) AS (VALUES (1), (2)),\ndespesa(id, unidade_id, paga) AS (\n  VALUES (10, 1, 'S'), (20, 2, 'N')\n)\nSELECT u.id, COUNT(*) AS linhas, COUNT(d.id) AS pagas\nFROM unidade u LEFT JOIN despesa d\n  ON d.unidade_id = u.id AND d.paga = 'S'\nGROUP BY u.id;\n```",
+    "q": "Para a unidade 2, os valores das colunas linhas e pagas serão, respectivamente, 1 e 0.",
+    "ans": "C",
+    "exp": "A condição de pagamento faz parte da junção. Como não há despesa paga da unidade 2, o LEFT JOIN conserva a unidade em uma linha com valores nulos no lado das despesas. COUNT(*) inclui essa linha e COUNT(d.id) ignora o identificador nulo."
+  },
+  {
+    "id": "cgu26-dados-009",
+    "eixo": "dados",
+    "item": "2.3",
+    "tema": "Nulos em subconsultas",
+    "estilo": "codigo",
+    "ctx": "Considere a consulta SQL a seguir.\n```\nWITH pedido(id) AS (VALUES (4), (7)),\nbloqueio(id) AS (VALUES (4), (NULL))\nSELECT id FROM pedido\nWHERE id NOT IN (SELECT id FROM bloqueio);\n```",
+    "q": "Por não constar entre os números da tabela bloqueio, o identificador 7 poderá ser retornado pela consulta apresentada.",
+    "ans": "E",
+    "exp": "Para 4, existe uma correspondência, e NOT IN resulta em falso. Para 7, a comparação com NULL torna o resultado desconhecido. O filtro aceita apenas condições verdadeiras, de modo que nenhuma linha é retornada. Excluir os nulos na subconsulta faria a consulta retornar 7."
+  },
+  {
+    "id": "cgu26-dados-010",
+    "eixo": "dados",
+    "item": "2.3",
+    "tema": "Índices compostos",
+    "estilo": "direto",
+    "q": "No PostgreSQL, um índice B-tree sobre (unidade, data_pagamento) permite delimitar a faixa de chaves a percorrer quando se fixa uma unidade e se restringe a data a um intervalo.",
+    "ans": "C",
+    "exp": "As chaves de uma mesma unidade ficam agrupadas e, dentro desse grupo, ordenadas por data. A igualdade na primeira coluna e os limites na segunda restringem o trecho de interesse. A escolha efetiva do índice ainda depende dos custos estimados."
+  },
+  {
+    "id": "cgu26-dados-011",
+    "eixo": "dados",
+    "item": "2.4",
+    "tema": "Plano de execução",
+    "estilo": "direto",
+    "q": "No PostgreSQL, o comando EXPLAIN ANALYZE aplicado a um UPDATE mede o tempo real de execução e desfaz automaticamente as alterações feitas nas linhas ao concluir a medição.",
+    "ans": "E",
+    "exp": "A opção ANALYZE executa o comando para coletar os tempos e as contagens reais. Para descartar as alterações nas linhas, pode-se iniciar uma transação antes da medição e executar ROLLBACK depois dela."
+  },
+  {
+    "id": "cgu26-dados-012",
+    "eixo": "dados",
+    "item": "3.2",
+    "tema": "ETL e ELT",
+    "estilo": "direto",
+    "q": "Caracteriza-se como ETL o fluxo que carrega os dados brutos no armazém de destino e, somente então, utiliza o mecanismo de consulta desse armazém para transformá-los.",
+    "ans": "E",
+    "exp": "A sequência descrita é a de ELT, em que se extraem e carregam os dados antes da transformação no destino. No modelo ETL, a transformação ocorre antes da carga no armazém de destino."
+  },
+  {
+    "id": "cgu26-dados-013",
+    "eixo": "dados",
+    "item": "3.4",
+    "tema": "Registros em CSV",
+    "estilo": "norma",
+    "q": "Segundo o formato CSV descrito na RFC 4180, uma quebra de linha encerra o registro mesmo quando ocorre no interior de um campo delimitado por aspas duplas.",
+    "ans": "E",
+    "exp": "Uma quebra de linha dentro de um campo entre aspas pode integrar o conteúdo do campo. Um leitor que tratar cada linha física como registro independente poderá, por exemplo, dividir uma observação de várias linhas em registros distintos."
+  },
+  {
+    "id": "cgu26-dados-014",
+    "eixo": "dados",
+    "item": "3.3",
+    "tema": "Carga incremental",
+    "estilo": "caso",
+    "ctx": "Uma equipe de auditoria importa transferências em lotes de até 100 registros, ordenados por data e hora de inclusão, em ordem crescente. A cada lote, a rotina guarda a data e a hora do último registro lido. A busca seguinte seleciona apenas registros com data e hora posteriores ao valor guardado. As 105 primeiras transferências da origem têm a mesma data e hora de inclusão.",
+    "q": "Mesmo que nenhuma transferência seja alterada durante a extração, cinco registros do grupo inicial ficarão de fora se a primeira leitura trouxer 100 transferências.",
+    "ans": "C",
+    "exp": "O primeiro lote termina após 100 das 105 transferências com o mesmo instante de inclusão. O filtro estrito elimina as cinco restantes. Com os dados estáveis, pode-se desempatar a ordenação por identificador único e retomar a leitura após o último par (instante, identificador) processado."
+  },
+  {
+    "id": "cgu26-dados-015",
+    "eixo": "dados",
+    "item": "3.6",
+    "tema": "Identidade de um job",
+    "estilo": "direto",
+    "q": "No Spring Batch, alterar um parâmetro não identificador, mantendo o nome do job e os parâmetros identificadores, cria outra JobInstance na tentativa seguinte à falha.",
+    "ans": "E",
+    "exp": "A instância lógica é determinada pelo nome do job e pelos parâmetros identificadores. Após a falha de um job reiniciável, uma nova tentativa com a mesma identidade gera outra JobExecution vinculada à mesma JobInstance."
+  },
+  {
+    "id": "cgu26-dados-016",
+    "eixo": "dados",
+    "item": "3.7",
+    "tema": "Filtragem de itens",
+    "estilo": "direto",
+    "q": "No processamento em blocos do Spring Batch, o retorno de null pelo ItemProcessor permite excluir da escrita um registro válido que não atenda ao critério de seleção.",
+    "ans": "C",
+    "exp": "O item filtrado fica fora do conjunto enviado ao ItemWriter, e o processamento dos demais itens pode continuar. É o retorno de null pelo método read do ItemReader que sinaliza o fim da entrada."
+  },
+  {
+    "id": "cgu26-dados-017",
+    "eixo": "dados",
+    "item": "3.8",
+    "tema": "Reinício de etapas",
+    "estilo": "direto",
+    "q": "No Spring Batch, ao se reiniciar uma instância de job que falhou na segunda etapa, a primeira etapa, já concluída com status COMPLETED, é ignorada por padrão.",
+    "ans": "C",
+    "exp": "O repositório conserva o histórico das etapas. Por padrão, o reinício aproveita a conclusão registrada da primeira etapa. Se uma verificação inicial precisar ocorrer novamente, pode-se configurar essa etapa com allowStartIfComplete(true)."
+  },
+  {
+    "id": "cgu26-dados-018",
+    "eixo": "dados",
+    "item": "3.9",
+    "tema": "Reprocessamento de lotes",
+    "estilo": "direto",
+    "q": "Quando a escrita dos dados e o registro do progresso no Spring Batch usam transações independentes, uma falha após a confirmação da escrita pode levar ao reprocessamento de um lote já gravado.",
+    "ans": "C",
+    "exp": "Uma falha entre as duas confirmações deixa os dados gravados e o progresso desatualizado. O reinício pode repetir o lote. Uma escrita idempotente baseada em identificador estável do registro evita que a repetição crie outra cópia."
+  },
+  {
+    "id": "cgu26-dados-019",
+    "eixo": "dados",
+    "item": "4.1",
+    "tema": "Princípio da necessidade",
+    "estilo": "norma",
+    "q": "À luz da LGPD, restringir a coleta aos dados pessoais pertinentes e proporcionais à finalidade do tratamento constitui aplicação do princípio da necessidade.",
+    "ans": "C",
+    "exp": "O art. 6.º, inciso III, da LGPD limita o tratamento ao mínimo necessário para a finalidade pretendida. Por exemplo, se basta conhecer a faixa etária, coletar também a data de nascimento completa exige justificar a necessidade desse detalhe."
+  },
+  {
+    "id": "cgu26-dados-020",
+    "eixo": "dados",
+    "item": "4.2",
+    "tema": "Criptografia em trânsito",
+    "estilo": "direto",
+    "q": "Ao se usar TLS entre a aplicação e o banco de dados, os valores retornados por uma consulta permanecem protegidos pela cifra da sessão nos arquivos de log gerados pela aplicação após a leitura.",
+    "ans": "E",
+    "exp": "O TLS protege os dados enquanto trafegam entre os dois pontos da conexão. Ao registrar os valores já decifrados, a aplicação cria outra cópia, cuja proteção depende de medidas próprias, como omissão de campos sensíveis e criptografia dos arquivos."
+  },
+  {
+    "id": "cgu26-dados-021",
+    "eixo": "dados",
+    "item": "4.3",
+    "tema": "Risco de reidentificação",
+    "estilo": "direto",
+    "q": "A substituição de números de CPF por códigos aleatórios caracteriza anonimização para o próprio controlador, desde que a tabela que lhe permite recuperar cada CPF seja mantida separadamente e com acesso restrito.",
+    "ans": "E",
+    "exp": "O controlador ainda consegue relacionar os códigos aos titulares por meio da tabela auxiliar. O procedimento descrito é de pseudonimização. A separação das informações reduz a exposição, mas preserva a possibilidade de reidentificação."
+  },
+  {
+    "id": "cgu26-dados-022",
+    "eixo": "dados",
+    "item": "4.6",
+    "tema": "Proteção desde a concepção",
+    "estilo": "norma",
+    "q": "De acordo com a LGPD, a definição de medidas de segurança para proteger dados pessoais deve integrar a concepção do serviço, ainda que o tratamento efetivo dos dados só se inicie na operação.",
+    "ans": "C",
+    "exp": "O art. 46, § 2.º, da LGPD exige que as medidas de segurança sejam observadas desde a concepção do produto ou serviço até a execução. Projetar as permissões de acesso antes da entrada em operação é uma aplicação dessa regra."
+  }
+]

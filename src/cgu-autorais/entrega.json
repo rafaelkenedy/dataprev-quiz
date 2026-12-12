@@ -1,0 +1,234 @@
+[
+  {
+    "id": "cgu26-entrega-001",
+    "eixo": "entrega",
+    "item": "1.2",
+    "tema": "Autorização por recurso",
+    "estilo": "direto",
+    "q": "Ao atender uma consulta de processo por identificador, o serviço deve verificar a permissão do solicitante sobre aquele processo, ainda que a interface liste apenas os processos autorizados.",
+    "ans": "C",
+    "exp": "O filtro da interface restringe a exibição. Como o pedido pode chegar ao serviço por outros clientes, a política de acesso ao recurso também precisa ser aplicada no servidor."
+  },
+  {
+    "id": "cgu26-entrega-002",
+    "eixo": "entrega",
+    "item": "1.3",
+    "tema": "Proteção de segredos",
+    "estilo": "direto",
+    "q": "A equipe que removeu uma credencial exposta do histórico do repositório pode mantê-la ativa, pois a reescrita desse histórico invalida as cópias existentes em clones anteriores.",
+    "ans": "E",
+    "exp": "Alterar o histórico não revoga uma credencial e tampouco apaga clones já feitos. A equipe deve revogar ou substituir o segredo no serviço emissor e verificar o uso ocorrido durante a exposição."
+  },
+  {
+    "id": "cgu26-entrega-003",
+    "eixo": "entrega",
+    "item": "1.6",
+    "tema": "Evidências e privacidade",
+    "estilo": "direto",
+    "q": "Para correlacionar as chamadas feitas por um assistente de IA aos serviços de um órgão, o registro de auditoria deve conservar o token de acesso integral de cada requisição.",
+    "ans": "E",
+    "exp": "A correlação pode usar identificadores de requisição, agente e operação, com horário e decisão de acesso. Registrar um token reutilizável em claro cria outra via de exposição e é desnecessário para essa finalidade."
+  },
+  {
+    "id": "cgu26-entrega-004",
+    "eixo": "entrega",
+    "item": "1.4",
+    "tema": "Escopo de testes",
+    "estilo": "direto",
+    "q": "A reprodução de um defeito de segurança em ambiente de homologação pode exigir nova autorização para testes em produção, mesmo quando os dois ambientes executam o mesmo artefato.",
+    "ans": "C",
+    "exp": "A autorização define ambientes, limites e condições de execução. Uma versão idêntica do programa não estende a autorização aos dados, usuários e serviços de produção."
+  },
+  {
+    "id": "cgu26-entrega-005",
+    "eixo": "entrega",
+    "item": "2.4",
+    "tema": "Cobertura de código",
+    "estilo": "direto",
+    "q": "Se todos os comandos de um método foram executados nos testes, então cada condição de uma expressão booleana composta foi avaliada tanto como verdadeira quanto como falsa.",
+    "ans": "E",
+    "exp": "Cobertura de instruções mede os comandos executados. Em uma condição A ou B, o curto-circuito pode dispensar a avaliação de B se A for verdadeiro, mesmo com todas as instruções visitadas."
+  },
+  {
+    "id": "cgu26-entrega-006",
+    "eixo": "entrega",
+    "item": "2.1",
+    "tema": "Testes de contrato",
+    "estilo": "direto",
+    "q": "Um teste de contrato detecta a ausência de um campo obrigatório quando verifica o esquema da resposta, ainda que o produtor devolva o código HTTP 200.",
+    "ans": "C",
+    "exp": "O status informa o resultado da requisição no protocolo. O contrato também pode impor campos, tipos e outras condições aplicáveis ao conteúdo recebido."
+  },
+  {
+    "id": "cgu26-entrega-007",
+    "eixo": "entrega",
+    "item": "2.5",
+    "tema": "Teste de aceitação",
+    "estilo": "caso",
+    "ctx": "Um portal exige que pelo menos 95% das consultas terminem em até dois segundos. Em uma medição com 200 consultas, 12 ultrapassaram esse limite. O tempo médio foi de 1,4 segundo.",
+    "q": "O critério de aceitação foi violado na medição apresentada, embora a latência média das requisições tenha sido inferior a dois segundos.",
+    "ans": "C",
+    "exp": "O critério admite até 5% das respostas acima de dois segundos. Houve 12 em 200, ou 6%. A média de 1,4 segundo não altera esse percentual."
+  },
+  {
+    "id": "cgu26-entrega-008",
+    "eixo": "entrega",
+    "item": "2.3",
+    "tema": "Isolamento dos testes",
+    "estilo": "direto",
+    "q": "A execução sequencial de testes que alteram o mesmo cadastro assegura a independência entre eles, desde que a ferramenta mantenha fixa a ordem de execução a cada rodada.",
+    "ans": "E",
+    "exp": "Uma ordem fixa pode ocultar a dependência do estado deixado pelo teste anterior. Cada teste deve preparar suas próprias condições iniciais ou restaurar o estado conhecido do cadastro."
+  },
+  {
+    "id": "cgu26-entrega-009",
+    "eixo": "entrega",
+    "item": "3.1",
+    "tema": "Histórico de versões",
+    "estilo": "direto",
+    "q": "Em um ramo compartilhado, git revert preserva o registro do commit original quando desfaz suas alterações, pois grava uma nova alteração inversa no histórico por padrão.",
+    "ans": "C",
+    "exp": "O comando registra uma mudança inversa no histórico. A alteração anterior permanece acessível, o que permite rastrear a decisão de desfazê-la."
+  },
+  {
+    "id": "cgu26-entrega-010",
+    "eixo": "entrega",
+    "item": "3.2",
+    "tema": "Dependências de software",
+    "estilo": "direto",
+    "q": "Em uma aplicação com dependências transitivas, verificar somente as bibliotecas declaradas diretamente no projeto é suficiente para identificar todas as versões de componentes incorporadas ao pacote final.",
+    "ans": "E",
+    "exp": "Uma biblioteca pode trazer outras dependências. O inventário deve considerar as versões efetivamente resolvidas e o conteúdo entregue, inclusive componentes indiretos."
+  },
+  {
+    "id": "cgu26-entrega-011",
+    "eixo": "entrega",
+    "item": "3.3",
+    "tema": "Promoção de artefatos",
+    "estilo": "direto",
+    "q": "Promover o mesmo artefato imutável da homologação para a produção reduz o risco de uma nova compilação introduzir diferenças em relação ao binário efetivamente testado.",
+    "ans": "C",
+    "exp": "A promoção pelo identificador de conteúdo conserva os mesmos bytes. As configurações externas e as diferenças entre ambientes ainda exigem verificação."
+  },
+  {
+    "id": "cgu26-entrega-012",
+    "eixo": "entrega",
+    "item": "3.5",
+    "tema": "Reversão de implantação",
+    "estilo": "direto",
+    "q": "Após uma migração que removeu a coluna consultada pela versão anterior da aplicação, restaurar a imagem anterior do contêiner também recompõe a estrutura original do banco externo.",
+    "ans": "E",
+    "exp": "A imagem contém a aplicação. O esquema do banco externo tem ciclo próprio. Uma reversão segura exige compatibilidade entre versões ou um procedimento específico para restaurar os dados e o esquema."
+  },
+  {
+    "id": "cgu26-entrega-013",
+    "eixo": "entrega",
+    "item": "4.2",
+    "tema": "Scrum",
+    "estilo": "direto",
+    "q": "No Scrum, cabe ao Product Owner definir as estimativas de tamanho dos itens do Product Backlog, uma vez que ele responde pela ordenação desses itens segundo o valor do produto.",
+    "ans": "E",
+    "exp": "O Scrum Guide de 2020 atribui o dimensionamento aos Developers que executarão o trabalho. O Product Owner ordena o backlog e pode ajudar a esclarecer escolhas que influenciam as estimativas."
+  },
+  {
+    "id": "cgu26-entrega-014",
+    "eixo": "entrega",
+    "item": "4.2",
+    "tema": "Kanban",
+    "estilo": "direto",
+    "q": "No cálculo do trabalho em progresso de um fluxo Kanban, um item iniciado que aguarda análise externa continua sendo contado enquanto não atingir o ponto de término definido.",
+    "ans": "C",
+    "exp": "O WIP inclui o trabalho iniciado e ainda não finalizado. Um bloqueio interrompe a atividade sobre o item, mas não o retira do fluxo."
+  },
+  {
+    "id": "cgu26-entrega-015",
+    "eixo": "entrega",
+    "item": "4.3",
+    "tema": "Indicadores de produto",
+    "estilo": "direto",
+    "q": "Se o objetivo de um serviço digital for reduzir o abandono de solicitações, a proporção de solicitações concluídas entre as iniciadas mede o resultado mais diretamente que a quantidade de versões publicadas.",
+    "ans": "C",
+    "exp": "Concluir a solicitação é o comportamento que o órgão quer favorecer. Contar publicações mede a atividade da equipe, sem revelar se os usuários conseguiram terminar o processo."
+  },
+  {
+    "id": "cgu26-entrega-016",
+    "eixo": "entrega",
+    "item": "4.4",
+    "tema": "Planejamento de TIC",
+    "estilo": "direto",
+    "q": "A priorização de uma base de dados no Plano de Dados Abertos equivale à aprovação, no PDTIC, dos recursos de infraestrutura necessários à publicação dessa base.",
+    "ans": "E",
+    "exp": "O Plano de Dados Abertos organiza a abertura das bases. O planejamento das necessidades e dos recursos de TIC tem escopo próprio. A inclusão da base no primeiro plano não implica aprovação no segundo."
+  },
+  {
+    "id": "cgu26-entrega-017",
+    "eixo": "entrega",
+    "item": "4.5",
+    "tema": "Efetividade de controles",
+    "estilo": "direto",
+    "q": "Confrontar registros de revisão de acessos com as permissões mantidas após a saída dos servidores da unidade fornece evidência sobre a efetividade do controle.",
+    "ans": "C",
+    "exp": "O confronto mostra se a revisão teve o efeito esperado sobre os acessos. A existência de uma política escrita, isoladamente, evidencia o desenho do controle."
+  },
+  {
+    "id": "cgu26-entrega-018",
+    "eixo": "entrega",
+    "item": "5.3",
+    "tema": "Custo de propriedade",
+    "estilo": "caso",
+    "ctx": "Na comparação de duas soluções, o órgão estimou custo inicial de R$ 50 mil para A e R$ 90 mil para B. O suporte anual custa R$ 30 mil para A e R$ 10 mil para B. Desconsidere descontos financeiros.",
+    "q": "Considerado o horizonte de três anos e apenas os custos informados, a contratação da solução A proporcionaria economia de R$ 10 mil em relação à solução B.",
+    "ans": "E",
+    "exp": "A custa 50 + 3 × 30 = 140 mil reais. B custa 90 + 3 × 10 = 120 mil reais. A custa 20 mil reais a mais, apesar do desembolso inicial menor."
+  },
+  {
+    "id": "cgu26-entrega-019",
+    "eixo": "entrega",
+    "item": "5.1",
+    "tema": "Estudo técnico preliminar",
+    "estilo": "norma",
+    "q": "Segundo a IN SGD/ME nº 94/2022, uma solução de TIC considerada inviável na análise de alternativas deve ser registrada no estudo técnico preliminar, embora se dispense o cálculo de seu custo total de propriedade.",
+    "ans": "C",
+    "exp": "O art. 11, § 1º, distingue o registro da alternativa inviável do cálculo de seu custo de propriedade. Preservar a justificativa da exclusão permite rever a análise feita pela equipe."
+  },
+  {
+    "id": "cgu26-entrega-020",
+    "eixo": "entrega",
+    "item": "5.4",
+    "tema": "Critérios de aceitação",
+    "estilo": "norma",
+    "q": "Em contratação regida pela IN SGD/ME nº 94/2022, a expressão “desempenho satisfatório”, sem parâmetros adicionais de aferição, pode ser usada como único critério objetivo de aceitação do serviço.",
+    "ans": "E",
+    "exp": "O art. 2º, XXIII, exige parâmetros objetivos e mensuráveis. Uma especificação verificável pode fixar um limiar de tempo de resposta, as condições de carga e a forma de medição."
+  },
+  {
+    "id": "cgu26-entrega-021",
+    "eixo": "entrega",
+    "item": "5.2",
+    "tema": "Alternativas de solução",
+    "estilo": "direto",
+    "q": "Ao comparar o compartilhamento de uma solução pública com o desenvolvimento próprio, é pertinente incluir os custos de integração e de sustentação mesmo quando inexiste cobrança de licença.",
+    "ans": "C",
+    "exp": "O licenciamento é uma parcela do custo. Adaptação de interfaces, operação, suporte e capacitação podem mudar a viabilidade econômica do compartilhamento."
+  },
+  {
+    "id": "cgu26-entrega-022",
+    "eixo": "entrega",
+    "item": "5.6",
+    "tema": "Portabilidade e saída",
+    "estilo": "direto",
+    "q": "A entrega do código-fonte ao órgão assegura a portabilidade operacional de uma solução cujo funcionamento depende de um serviço proprietário externo, pois o acesso ao código transfere a disponibilidade desse serviço.",
+    "ans": "E",
+    "exp": "O acesso ao código não garante o fornecimento de serviços de terceiros. O plano de saída deve considerar dependências, exportação dos dados e alternativas para manter as funções críticas."
+  },
+  {
+    "id": "cgu26-entrega-023",
+    "eixo": "entrega",
+    "item": "5.5",
+    "tema": "Fiscalização e pagamento",
+    "estilo": "direto",
+    "q": "Na fiscalização de serviços de TI remunerados por resultados, a conferência das entregas aceitas e dos níveis de serviço pactuados pode fundamentar ajustes no pagamento previstos no contrato.",
+    "ans": "C",
+    "exp": "O fiscal deve documentar a medição e confrontá-la com os critérios pactuados. Quando cabível, o ajuste segue a fórmula e o procedimento contratuais, preservando a rastreabilidade do cálculo."
+  }
+]
