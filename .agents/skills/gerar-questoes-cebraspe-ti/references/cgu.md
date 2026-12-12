@@ -13,7 +13,21 @@ Criar um array JSON por eixo em src/cgu-autorais. Cada objeto deve ter apenas os
 
 - id estável como `cgu26-eng-001` (três algarismos, usar o código do eixo)
 - eixo (eng, arq, dados ou entrega), item (string com um subitem, por exemplo "2.3"), tema (nome curto)
+- assunto (classificação da pesquisa em [assuntos.json](assuntos.json), um valor por questão nos novos lotes, omitido no primeiro lote)
 - estilo (direto, codigo, caso ou norma), q (asserção), ans (C ou E), exp (explicação autossuficiente, sem marcação)
 - ctx opcional para texto-base. Para código, usar ctx com bloco entre três crases em linhas próprias, sem nome da linguagem após as crases. Indicar a linguagem no texto. Manter exemplos compactos.
 
 Não inserir alternativas, origem ou links de cadernos oficiais no JSON. O adaptador do Study enriquece os itens. Em novos lotes nunca renumerar itens antigos.
+
+## Lotes sucessivos
+
+Manter os arquivos do lote 1 na raiz de src/cgu-autorais. Para a bateria 2, usar a subpasta v2 com os mesmos nomes de arquivo e IDs cgu26-eng-101, cgu26-eng-102 e assim por diante em cada eixo. Reservar outra faixa livre para cada novo lote. O estilo norma exige lei ou ato institucional identificado. Caso exige ctx. Usar uma referência primária por item. Com 90 itens não é possível cobrir diretamente os 111 subitens em uma única bateria.
+
+Na segunda bateria, as lacunas prioritárias do primeiro lote são as seguintes.
+
+- eng — 1.1, 1.4, 2.1, 4.1, 4.3
+- arq — 1.3, 1.4, 2.2, 2.7, 2.8, 5.4
+- dados — 1.2, 1.4, 1.9, 3.1, 3.5, 4.4, 4.5
+- entrega — 1.1, 1.5, 2.2, 3.4, 3.6, 4.1
+
+Para validar só a nova P3, passar o diretório v2. Para avaliar a cobertura acumulada, passar os diretórios dos dois lotes juntos. Conferir a lacuna também pelo significado do enunciado.

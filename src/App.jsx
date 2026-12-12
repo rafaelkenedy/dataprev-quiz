@@ -447,7 +447,7 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
     <main className="quiz">
       <div className="quiz-head">
         <span className="badge">{cur.eixo ? eixos[cur.eixo] : DISCIPLINES[cur.disc]}</span>
-        {cur.eixo && <span className="badge">Autoral · Study</span>}
+        {cur.eixo && <span className="badge">Autoral · Study · Bateria {cur.lote ?? 1}</span>}
         {isOfficial(cur) && <span className="badge official">{cur.collection === 'cgu' ? cur.ref : `${cur.ref.match(/^FGV \d+/)[0]} · ${cadernos(cur)[0]}`}</span>}
         <span className="progress-text">Questão {idx + 1} de {list.length}</span>
         {mode === 'simulado' && (
