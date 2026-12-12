@@ -116,6 +116,7 @@ export default function Cgu({ onStart, stats, simulation, onResume }) {
         <h1 id="cgu-title">CGU 2026 · Desenvolvimento de Sistemas</h1>
         <p className="muted">Auditor Federal de Finanças e Controle · Cargo 4 · Cebraspe</p>
         <p>Prova marcada para 13/12/2026, com 170 itens de certo ou errado e duas questões discursivas.</p>
+        <a href="#cgu-situacao-problema">Ir ao treino de situação-problema · P4</a>
         <Links items={[
           ['Edital atualizado', 'https://cdn.cebraspe.org.br/concursos/CGU_26_AFFC/arquivos/41192B02866ED9B1554EDD62CD891996C8B532B2F5F37C8EC30B391371C7F8BF.pdf'],
           ['Horários e instruções', 'https://cdn.cebraspe.org.br/concursos/CGU_26_AFFC/arquivos/8F5DACF3155199D4EF02DD128723D764F9A3CD68C561832A14AEE524827B27CF.pdf'],

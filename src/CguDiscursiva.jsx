@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import { additionalCases, tcuRubric } from './cgu-discursivas.js';
 import { modelAnswers } from './cgu-respostas-modelo.js';
 import { thematicCases } from './cgu-temas-discursiva.js';
+import { desafios } from './cgu-desafios.js';
+import { PesquisaDiscursiva, Autoavaliacao } from './CguPesquisaDiscursiva.jsx';
 
 const STORAGE_PREFIX = 'study-cgu-discursiva-v1:';
 const MODEL_CHARACTERS_PER_LINE = 60;
 
 const cases = [
+  ...desafios,
   ...thematicCases,
   {
     id: 'tcu26-scrum',
@@ -64,7 +67,7 @@ function Exercise({ exercise }) {
   const lines = draft ? draft.split('\n').length : 0;
   const tooLong = lines > maxLines;
   const canReview = Boolean(draft.trim()) && !tooLong;
-  const modelAnswer = modelAnswers[exercise.id];
+  const modelAnswer = exercise.resposta ?? modelAnswers[exercise.id];
   const modelLines = modelAnswer.reduce(
     (total, paragraph) => total + Math.ceil(paragraph.length / MODEL_CHARACTERS_PER_LINE),
     0,
@@ -86,10 +89,16 @@ function Exercise({ exercise }) {
 
   return (
     <>
-      <p className="muted">
+      {!exercise.grade && <p className="muted">
         {origin[0]} · {exercise.kind ?? 'Situação-problema'} · {origin[1]}
-      </p>
+      </p>}
       {exercise.booklet && <a href={exercise.booklet} target="_blank" rel="noreferrer">Abrir enunciado original</a>}
+      {exercise.grade && <div className="p4-ficha">
+        <h3>{exercise.title}</h3>
+        <p>Desafio autoral · Até 60 linhas · 70 pontos</p>
+        <p>{exercise.mapa}</p>
+        <p className="muted">O Study sugere 66 pontos nos quesitos e 4 para apresentação e estrutura.</p>
+      </div>}
       <p>{exercise.summary}</p>
       {!exercise.rubric && <p>Considerando a situação apresentada, redija um texto dissertativo que atenda aos itens a seguir.</p>}
       <ol>
@@ -118,12 +127,12 @@ function Exercise({ exercise }) {
         {reviewing ? 'Ocultar critérios' : 'Revisar minha resposta'}
       </button>
       <div id="cgu-discursiva-review" hidden={!reviewing}>
-        <fieldset>
+        {exercise.grade ? <Autoavaliacao grade={exercise.grade} armadilha={exercise.armadilha} /> : <fieldset>
           <legend>Conferência da resposta</legend>
           {exercise.criteria.map((criterion) => (
             <label key={criterion}><input type="checkbox" /> {criterion}</label>
           ))}
-        </fieldset>
+        </fieldset>}
         {exercise.rubric && (
           <a href={exercise.rubric} target="_blank" rel="noreferrer">
             {exercise.preliminary ? 'Ver padrão preliminar do Cebraspe' : 'Ver padrão definitivo do Cebraspe'}
@@ -147,6 +156,7 @@ function Exercise({ exercise }) {
         <summary>Resposta-modelo · cerca de {modelLines} linhas</summary>
         <p className="muted">Exemplo autoral para prática rápida. A estimativa usa {MODEL_CHARACTERS_PER_LINE} caracteres por linha e varia com a letra e o espaço da folha.</p>
         {modelAnswer.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {exercise.grade && <p><strong>Ponto de atenção.</strong> {exercise.armadilha}</p>}
       </details>
     </>
   );
@@ -158,6 +168,8 @@ export default function CguDiscursiva() {
   return (
     <section className="card cgu-discursiva" aria-labelledby="cgu-situacao-problema">
       <h2 id="cgu-situacao-problema">Treino de situação-problema</h2>
+      <p>{desafios.length} novos desafios autorais com resposta-modelo e autoavaliação. Escreva para revisar pelos critérios ou abra a resposta diretamente para uma leitura rápida.</p>
+      <PesquisaDiscursiva />
       <details>
         <summary>Método de rascunho de um aprovado da CGU</summary>
         <p>Pedro Henrique Ton Tiussi ficou em 1º lugar em Auditor de TI (DF) na CGU 2022, organizada pela FGV. A nota oficial da discursiva foi de <strong>54,50 pontos</strong> (36 na dissertação e 18,50 na questão).</p>

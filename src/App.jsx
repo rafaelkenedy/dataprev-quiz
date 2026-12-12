@@ -68,11 +68,14 @@ function fmtTime(s) {
   return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
+const hashDiscursiva = '#cgu-situacao-problema';
+const hashDaCgu = () => ['#cgu', hashDiscursiva].includes(window.location.hash);
+
 export default function App() {
   const [progress, setProgress] = useState(() => loadProgress());
   const latest = useRef(progress);
   const [screen, setScreen] = useState('home');
-  const [section, setSection] = useState(() => window.location.hash === '#cgu' ? 'cgu' : 'dataprev');
+  const [section, setSection] = useState(() => hashDaCgu() ? 'cgu' : 'dataprev');
   const [mode, setMode] = useState('treino');
   const [training, setTraining] = useState(null);
   const [viewedSimulationId, setViewedSimulationId] = useState(null);
@@ -85,11 +88,17 @@ export default function App() {
 
   useEffect(() => {
     const openSection = () => {
-      if (window.location.hash === '#cgu' && activeScreen === 'home') setSection('cgu');
+      if (hashDaCgu() && activeScreen === 'home') setSection('cgu');
     };
     window.addEventListener('hashchange', openSection);
     return () => window.removeEventListener('hashchange', openSection);
   }, [activeScreen]);
+
+  useEffect(() => {
+    if (section === 'cgu' && window.location.hash === hashDiscursiva) {
+      document.getElementById('cgu-situacao-problema')?.scrollIntoView();
+    }
+  }, [section]);
 
   const updateProgress = useCallback((update) => {
     const next = update(latest.current);

@@ -1,0 +1,347 @@
+[
+  {
+    "id": "p4-cgu-repasses",
+    "title": "Repasses sem vínculo após a migração",
+    "base": "Infra S.A. · Sistemas · Q2",
+    "mapa": "Dados · 1.1, 1.5 e 3.5",
+    "summary": "Um órgão migrou prestações de contas de várias unidades para uma base central. O número do instrumento é único apenas dentro de cada unidade. A nova rotina procura o instrumento só pelo número. Antes da carga, a equipe removeu as restrições de integridade e manteve os pagamentos mesmo quando o instrumento foi excluído. Na amostra da auditoria, 34 pagamentos não têm instrumento correspondente e outros 18 estão associados à unidade errada. A soma dos pagamentos coincide com a da base de origem. Novas ordens de pagamento serão emitidas amanhã.",
+    "itens": [
+      [
+        26,
+        "Explique os dois tipos de inconsistência e especifique as chaves e a regra de exclusão necessárias para preveni-los.",
+        [
+          "Distingui vínculo inexistente de associação com outra unidade.",
+          "Defini a chave composta no instrumento e a referência obrigatória com o mesmo par no pagamento.",
+          "Impedi a exclusão de instrumento com pagamentos vinculados e preservei o histórico."
+        ]
+      ],
+      [
+        18,
+        "Avalie o alcance da conferência financeira realizada e apresente uma consequência operacional e outra financeira das falhas.",
+        [
+          "Mostrei como vínculos trocados preservam a soma global.",
+          "Indiquei um efeito na fiscalização e um risco financeiro específico."
+        ]
+      ],
+      [
+        22,
+        "Proponha um procedimento de saneamento e defina evidências para autorizar a retomada da emissão de ordens.",
+        [
+          "Contive a emissão afetada, preservei os originais e expliquei a correção a partir de fonte confiável.",
+          "Exigi conciliação individual, validação das restrições e teste negativo antes da retomada."
+        ]
+      ]
+    ],
+    "armadilha": "Uma chave estrangeira válida também pode apontar para o instrumento errado. A conferência da identidade na origem continua necessária.",
+    "resposta": [
+      "Os 34 pagamentos sem instrumento são registros órfãos. Nos outros 18 há um vínculo aparentemente válido, mas o número usado na pesquisa identifica instrumentos de unidades diferentes. A pesquisa deve usar o par formado pela unidade e pelo número do instrumento. Esse par será a chave primária de instrumento e uma chave estrangeira de preenchimento obrigatório em pagamento. Cada pagamento terá ainda seu próprio identificador. A exclusão de um instrumento com pagamentos vinculados deve ser recusada. Se a vigência terminar, registra-se o encerramento sem apagar o histórico.",
+      "A troca de unidade desloca a despesa de um instrumento para outro, preservando o total desembolsado. A igualdade entre as somas, portanto, não comprova a destinação correta. O fiscal pode deixar de localizar os comprovantes de uma despesa. Além disso, um saldo artificialmente elevado na unidade de origem pode levar à autorização de um repasse acima do limite disponível.",
+      "Antes da emissão, suspenderia as ordens afetadas e preservaria uma cópia da carga e dos registros de origem. Em área separada, confrontaria cada identificador de pagamento com o instrumento, a unidade e o valor originais. Corrigiria as correspondências comprovadas e encaminharia as ambíguas ao gestor, sem criar instrumentos fictícios para satisfazer a restrição.",
+      "Após corrigir a rotina, validaria as chaves sobre os dados existentes. Testaria a rejeição de um pagamento órfão e a associação correta de dois instrumentos de mesmo número em unidades distintas. A liberação dependeria da conciliação por pagamento, dos saldos por unidade e do registro de aprovação das correções, sem divergências pendentes no conjunto liberado."
+    ]
+  },
+  {
+    "id": "p4-cgu-assistente",
+    "title": "Documentos restritos nas respostas de um assistente",
+    "base": "TCU · TI · Q2",
+    "mapa": "Arquitetura · 4.2, 4.4 e 4.5 | Entrega · 1.5 e 1.6",
+    "summary": "Um assistente ajuda auditores a consultar relatórios. Todos os documentos alimentam um índice vetorial. O serviço de busca usa uma conta com leitura de todo o acervo e envia ao modelo os cinco trechos mais similares. A aplicação retira da lista de fontes os links que o solicitante não pode abrir. Para reduzir a latência, guarda a resposta pronta por uma hora, com a pergunta normalizada como única chave. Uma servidora de outra unidade recebeu um resumo de processo restrito ao repetir a pergunta de um auditor. A equipe propôs acrescentar ao modelo a instrução de respeitar o sigilo.",
+    "itens": [
+      [
+        30,
+        "Identifique duas vias independentes de divulgação indevida e avalie a suficiência das medidas já adotadas e da proposta da equipe.",
+        [
+          "Expliquei o acesso amplo na recuperação e a exposição antes de filtrar as fontes.",
+          "Mostrei como a reutilização da resposta atravessa fronteiras de permissão, mesmo com a busca corrigida.",
+          "Justifiquei por que o modelo e a interface não substituem a decisão de acesso."
+        ]
+      ],
+      [
+        36,
+        "Para cada via, proponha uma correção na aplicação e um teste com resultado esperado. Considere uma autorização revogada durante a validade da resposta armazenada.",
+        [
+          "Vinculei a consulta ao usuário e às permissões atuais antes de enviar trechos.",
+          "Tratei a revogação no reaproveitamento das respostas.",
+          "Testei contextos de usuários distintos e inspecionei o material enviado ao modelo.",
+          "Testei revogação com cache preenchido e indiquei evidência sem copiar conteúdo sigiloso."
+        ]
+      ]
+    ],
+    "armadilha": "Ocultar a referência depois da geração deixa o corpo da resposta exposto. Teste também o caminho que devolve o resultado sem executar nova busca.",
+    "resposta": [
+      "A primeira via de exposição está na recuperação. A conta do serviço alcança todo o acervo, e a ordenação por similaridade mede pertinência temática. Um trecho pertinente pode pertencer a processo cujo acesso é vedado à servidora. Quando a interface oculta o link, o texto já chegou ao modelo e pode ter sido incorporado ao resumo. Uma instrução em linguagem natural não assegura a aplicação das permissões definidas pelo órgão.",
+      "A segunda via é o reaproveitamento de respostas. A mesma pergunta produz a mesma chave para pessoas com direitos diferentes. Mesmo após corrigir a recuperação, uma consulta atendida pelo cache poderia devolver o resumo produzido para o auditor sem passar pelo novo controle.",
+      "Na busca, o serviço deve identificar o solicitante e restringir os candidatos aos documentos que a política vigente lhe permite consultar. Antes de montar o contexto, deve conferir a autorização sobre os trechos selecionados. Em teste com documentos fictícios, faria a mesma consulta com duas contas. Verificaria que o identificador do processo restrito aparece apenas no contexto autorizado e que a resposta da outra conta omite a informação protegida.",
+      "Para respostas restritas, suspenderia o cache compartilhado e descartaria as entradas existentes. Se o armazenamento fosse necessário, separaria os resultados por identidade e escopo e revalidaria as permissões sobre as fontes a cada leitura. Preencheria o cache com um usuário autorizado, revogaria seu acesso e repetiria a consulta antes de uma hora. A entrada anterior deveria ser recusada e a resposta recalculada. Registraria a decisão e os identificadores de correlação, sem gravar o teor do documento."
+    ]
+  },
+
+  {
+    "id": "p4-cgu-fila",
+    "title": "Fila de declarações no fechamento do prazo",
+    "base": "ANM · TI, Governança e Inovação",
+    "mapa": "Arquitetura · 5.2 a 5.5 | Entrega · 3.6",
+    "summary": "No último dia de envio de declarações, o portal aceita 150 arquivos por minuto durante 20 minutos. A fila começa vazia e os trabalhadores concluem 90 arquivos por minuto. Depois do pico, chegam 50 arquivos por minuto. As taxas são constantes, não há perdas nem repetições e a fila segue a ordem de chegada. O portal informa “processado” logo após colocar o arquivo na fila. O atendimento recebe reclamações de cidadãos cujo extrato ainda não foi atualizado. A capacidade do banco limita o ganho obtido com mais trabalhadores.",
+    "itens": [
+      [
+        22,
+        "Calcule o acúmulo ao fim do pico, o tempo adicional para zerar a fila e a capacidade mínima para eliminá-la em 15 minutos após o pico. Mantenha a capacidade inicial durante o pico.",
+        [
+          "Usei as taxas líquidas e encontrei o estoque e o tempo de escoamento.",
+          "Determinei a capacidade necessária depois do pico incluindo as novas entradas."
+        ]
+      ],
+      [
+        22,
+        "Diferencie recebimento de conclusão e proponha medidas de atendimento ao incidente que preservem a rastreabilidade das declarações.",
+        [
+          "Condicionei o protocolo à gravação durável, com estados consultáveis.",
+          "Propus contenção e recuperação verificável sem induzir reenvios."
+        ]
+      ],
+      [
+        22,
+        "Especifique dois sinais de monitoramento, as decisões que orientam e um teste de capacidade que contemple o banco de dados.",
+        [
+          "Relacionei dois indicadores a decisões operacionais concretas.",
+          "Descrevi carga, gargalo observado e critério de êxito do teste."
+        ]
+      ]
+    ],
+    "armadilha": "Dividir 1.200 por 90 ignora as 50 declarações que continuam chegando a cada minuto. Tempo de escoamento da fila e espera individual são grandezas diferentes.",
+    "resposta": [
+      "Durante o pico, a cada minuto entram 60 arquivos a mais do que saem. Ao término dos 20 minutos, restam 1.200 arquivos. Com a demanda reduzida, a capacidade disponível para diminuir o estoque é de 40 arquivos por minuto, pois 50 das 90 conclusões compensam novas entradas. A fila leva mais 30 minutos para esvaziar. Para zerá-la em 15 minutos, é preciso retirar 80 arquivos líquidos por minuto. Somadas as novas entradas, a capacidade sustentada deve alcançar pelo menos 130 conclusões por minuto.",
+      "A aceitação na fila comprova o recebimento quando há persistência durável. A atualização do extrato ainda está pendente. O portal deve fornecer um protocolo com horário de recepção, permitir a consulta dos estados de processamento e indicar a conclusão após a confirmação da gravação no banco. Diante do incidente, comunicaria o atraso e orientaria o cidadão a consultar o protocolo antes de fazer novo envio. A equipe conciliaria os protocolos recebidos com os registros concluídos e retomaria os pendentes sem duplicar seus efeitos.",
+      "Monitoraria a idade do arquivo mais antigo para acionar o atendimento antes de exceder o prazo do serviço. A diferença entre entradas e conclusões indicaria se o estoque cresce e se é preciso acrescentar capacidade. Reproduziria o pico e a queda de demanda com arquivos representativos, variando a quantidade de trabalhadores enquanto observo espera por conexões e bloqueios no banco. A configuração seria aceita se eliminasse o estoque em até 15 minutos após o pico, sem perda ou duplicação de declarações."
+    ]
+  },
+  {
+    "id": "p4-cgu-parecer",
+    "title": "Regra de alçada aplicada só na tela",
+    "base": "TCU · TI · Q3",
+    "mapa": "Engenharia · 1.3, 2.8 e 4.5 | Entrega · 2.1 e 4.2",
+    "summary": "O órgão exige que pedidos acima de R$ 50.000 recebam dois pareceres favoráveis de servidores distintos. Até esse valor, basta um parecer favorável. A interface em Vue bloqueia a aprovação quando faltam pareceres, mas a rotina Java que importa pedidos em lote atribui o estado “aprovado” ao receber o primeiro parecer favorável. O Scrum Master decide sozinho a ordem do backlog. O Product Owner atua exclusivamente na remoção de impedimentos. A equipe afirma usar TDD porque grava testes de tela após cada entrega.",
+    "itens": [
+      [
+        28,
+        "Avalie a divisão de responsabilidades no Scrum e explique como a divergência entre os canais deve ser tratada no planejamento e no aceite da correção.",
+        [
+          "Relacionei o Product Owner à gestão e à ordenação do backlog.",
+          "Relacionei o Scrum Master à efetividade da equipe e à remoção de impedimentos.",
+          "Converti a regra de alçada em critério de aceitação comum.",
+          "Diferenciei a decisão de prioridade da escolha técnica de implementação."
+        ]
+      ],
+      [
+        38,
+        "Avalie a alegação de uso de TDD e proponha uma solução orientada ao domínio. Especifique três testes com entradas e resultados, incluindo o limite monetário e a identidade dos pareceristas.",
+        [
+          "Demonstrei o ciclo de teste que falha, implementação e refatoração.",
+          "Centralizei a regra no domínio e expliquei sua aplicação nos dois canais.",
+          "Cobri o valor exato, o valor superior com parecer repetido e a aprovação com pessoas distintas."
+        ]
+      ]
+    ],
+    "armadilha": "A regra fala em valor superior ao limite. Exigir dois pareceres para exatamente R$ 50.000 mudaria a regra de negócio.",
+    "resposta": [
+      "A distribuição de atribuições compromete a gestão do produto. O Product Owner responde pela maximização do valor e pela gestão eficaz do backlog, inclusive pela ordem dos itens. Cabe-lhe considerar o risco de uma aprovação irregular ao priorizar a correção. O Scrum Master promove a efetividade da equipe e atua para que os impedimentos sejam removidos. Os desenvolvedores definem como executar o trabalho. Como critério de aceitação, o mesmo pedido com os mesmos pareceres deve produzir a mesma decisão no portal e no lote.",
+      "Os testes de tela posteriores podem detectar regressões, mas essa sequência não caracteriza TDD. Começaria com um teste da regra que reproduzisse uma aprovação indevida. Depois de observar a falha pelo motivo esperado, implementaria a menor alteração capaz de satisfazer o teste e refatoraria mantendo a suíte aprovada.",
+      "Com os responsáveis pelo processo, definiria os significados de parecer favorável, parecerista e aprovação. Uma política de domínio em Java compararia o valor em representação decimal exata e contaria as identidades distintas com parecer favorável. Tanto o serviço chamado pela interface Vue quanto o importador consultariam essa política antes da mudança de estado. A tela poderia antecipar a orientação ao usuário.",
+      "Um pedido de R$ 50.000 com um parecer favorável deve ser aprovado. Para R$ 50.000,01, a repetição do parecer pelo mesmo servidor deve manter o pedido pendente. Nesse último valor, dois servidores distintos com parecer favorável devem permitir a aprovação. Executaria os três casos pelos dois canais, conferindo também o estado persistido."
+    ]
+  },
+
+  {
+    "id": "p4-cgu-saida",
+    "title": "Custo e saída de uma plataforma contratada",
+    "base": "Infra S.A. · Sistemas · Q1",
+    "mapa": "Entrega · 5.1 a 5.4 e 5.6",
+    "legal": true,
+    "summary": "Um órgão do SISP, sujeito à IN SGD/ME nº 94/2022, vai contratar uma plataforma por 36 meses. A alternativa A custa R$ 80 mil na implantação, R$ 20 mil por mês e R$ 100 mil na saída. A B custa R$ 170 mil na implantação, R$ 19 mil por mês e R$ 20 mil na saída. Considere esses os únicos custos diferenciais e desconsidere atualização monetária. A equipe selecionou A pelo menor custo inicial, sem testar a exportação integral dos dados, requisito obrigatório. A minuta prevê que os módulos desenvolvidos sob encomenda ficarão com a contratada, sem justificativa. O encerramento se limita à entrega de um arquivo sem documentação.",
+    "itens": [
+      [
+        16,
+        "Explique a ordem de análise das alternativas no estudo técnico preliminar e a consequência de eventual reprovação no teste de exportação.",
+        [
+          "Diferenciei viabilidade técnica e funcional de comparação econômica.",
+          "Registrei a razão da exclusão da alternativa inviável.",
+          "Defini uma evidência de que a exportação atende à necessidade."
+        ]
+      ],
+      [
+        16,
+        "Supondo que ambas sejam viáveis, compare os custos no período e avalie a justificativa da equipe.",
+        [
+          "Calculei o custo total de A.",
+          "Calculei o custo total de B.",
+          "Quantifiquei a diferença e examinei a escolha pelo desembolso inicial."
+        ]
+      ],
+      [
+        16,
+        "Avalie a cláusula sobre os módulos sob encomenda, distinguindo-os dos componentes preexistentes de terceiros.",
+        [
+          "Abordei a previsão de direitos da Administração sobre artefatos encomendados.",
+          "Tratei a necessidade de justificar a exceção.",
+          "Considerei licenças e dependências de terceiros."
+        ]
+      ],
+      [
+        18,
+        "Especifique entregas de transição e um teste objetivo de aceite que reduza a dependência do fornecedor.",
+        [
+          "Exigi dados, documentação, versões e transferência de conhecimento.",
+          "Testei a reconstrução por outra equipe e reconciliei registros.",
+          "Tratei continuidade, devolução de recursos e revogação de acessos."
+        ]
+      ]
+    ],
+    "armadilha": "O custo menor não recupera uma solução que descumpre requisito obrigatório. A comparação numérica foi solicitada sob a hipótese de viabilidade de ambas.",
+    "resposta": [
+      "No estudo técnico preliminar, a equipe deve explicitar a necessidade de portabilidade e verificar a viabilidade técnica e funcional de cada alternativa. Para demonstrar a exportação, exigiria a recuperação dos dados e relacionamentos em ambiente independente. Se a alternativa A falhar em requisito obrigatório, sua inviabilidade deve ser registrada com o motivo. O art. 11 da IN SGD/ME nº 94/2022 restringe a comparação de custos às soluções viáveis e dispensa o cálculo do custo total das inviáveis.",
+      "Na hipótese de aprovação das duas, em milhares de reais, A custa 80 de implantação, 720 de mensalidades e 100 de saída, totalizando 900. B custa 170 de implantação, 684 de mensalidades e 20 de saída, totalizando 874. B economiza R$ 26 mil no período. A escolha pelo menor desembolso inicial ignora despesas que invertem a vantagem financeira.",
+      "Para os módulos criados sob encomenda, a contratação deve prever os direitos da Administração sobre os artefatos produzidos, abrangendo código e documentação. Uma exceção requer justificativa, ausente da minuta. É preciso inventariar bibliotecas e componentes preexistentes, verificar suas licenças e garantir condições de uso e manutenção compatíveis com a continuidade do serviço.",
+      "Na transição, exigiria as versões finais, o esquema de dados, o roteiro de instalação e a transferência de conhecimento. Uma equipe independente deveria restaurar a base, conferir identificadores, vínculos e totais e executar operações essenciais. A aceitação dependeria do registro dos resultados e da solução das divergências. A Administração manteria os recursos necessários à continuidade e, ao encerrar o vínculo, verificaria a devolução dos recursos e a revogação dos acessos da contratada."
+    ]
+  },
+  {
+    "id": "p4-cgu-latencia",
+    "title": "O painel verde e as consultas fora do prazo",
+    "base": "TCE-MS · TI · Q3",
+    "mapa": "Arquitetura · 5.2 a 5.4 | Dados · 2.3 e 2.4 | Entrega · 5.4",
+    "summary": "O contrato exige que, em cada mês, pelo menos 95% das consultas terminem em até dois segundos. O painel exibe apenas a média mensal de 1,6 segundo. Das 8.000 consultas em dias úteis, 7.840 ficaram no prazo. Das 2.000 consultas nos fins de semana, 1.600 ficaram no prazo. Nos sábados, o atraso coincide com uma carga de dados que atualiza a tabela consultada. A equipe reinicia os servidores e considera encerrado o problema. Uma mudança recente alterou o filtro da consulta e o horário da carga, sem registrar qual versão entrou em cada ambiente.",
+    "itens": [
+      [
+        20,
+        "Apure o indicador contratual e quantifique a distância até a meta. Explique por que o painel pode induzir a uma conclusão incorreta.",
+        [
+          "Usei os volumes conjuntos e o limite inclusivo de dois segundos.",
+          "Expressei a diferença em pontos percentuais e consultas.",
+          "Distingui a média de duração da fração dentro do prazo."
+        ]
+      ],
+      [
+        24,
+        "Diferencie o restabelecimento do serviço da investigação da causa. Formule duas hipóteses e indique como distingui-las com evidências.",
+        [
+          "Distingui mitigação do incidente e remoção da causa recorrente.",
+          "Relacionei a carga à espera por bloqueios ou recursos e indiquei uma medição.",
+          "Relacionei a alteração do filtro ao plano de execução e propus comparação controlada."
+        ]
+      ],
+      [
+        22,
+        "Proponha controle das configurações e um procedimento para validar a correção e acompanhar o cumprimento do acordo.",
+        [
+          "Vinculei versões, configuração e janelas de execução a cada ambiente.",
+          "Reproduzi a condição de pico e defini a comprovação mensal com o denominador contratual."
+        ]
+      ]
+    ],
+    "armadilha": "A média simples das taxas de 98% e 80% daria 89%. Como os volumes diferem, ela não representa o mês.",
+    "resposta": [
+      "Foram concluídas no prazo 7.840 consultas em dias úteis e 1.600 nos fins de semana. A soma de 9.440 em 10.000 corresponde a 94,4%. A meta exigia 9.500 consultas em até dois segundos. Faltaram 60 consultas, ou 0,6 ponto percentual. A duração média de 1,6 segundo pode resultar de muitas respostas rápidas que compensam as demoradas. Ela não revela quantas ultrapassaram o limite.",
+      "Reiniciar servidores pode restabelecer o atendimento e encerrar o incidente imediato. A recorrência aos sábados exige investigar o problema subjacente. Uma hipótese é que a carga mantenha bloqueios incompatíveis com a consulta. Para verificá-la, cruzaria os horários das requisições lentas com registros de espera e identificação das transações bloqueadoras. A coincidência de horários, isoladamente, não comprova essa hipótese.",
+      "Outra hipótese é que o filtro novo tenha aumentado a quantidade de linhas examinadas. Compararia os planos de execução, as linhas lidas e os tempos das duas versões sobre dados equivalentes, primeiro sem a carga e depois durante sua execução. Variar um fator de cada vez ajuda a identificar se os efeitos se acumulam.",
+      "Manteria por ambiente o identificador da versão, a consulta implantada, os índices e a programação da carga, vinculados à mudança aprovada. Repetiria o teste com o volume de sábado e confrontaria os resultados com a referência anterior. O painel passaria a preservar os totais mensais de consultas e de respostas dentro do prazo, com recortes por horário para diagnóstico. O cumprimento seria apurado sobre o conjunto mensal previsto no contrato."
+    ]
+  },
+
+  {
+    "id": "p4-cgu-elt",
+    "title": "Reconstrução de indicadores após mudança de regra",
+    "base": "TCE-MA · TI · Q1",
+    "mapa": "Dados · 3.1 a 3.5 e 3.9 | Arquitetura · 4.4",
+    "summary": "A CGU recebe arquivos mensais de despesas em CSV e retificações em JSON. A fonte conserva cada arquivo por apenas 30 dias, mas o órgão tem autorização e necessidade de manter cópia controlada por dois anos. Uma mudança na classificação das despesas exige recalcular os últimos doze meses. O ambiente de destino dispõe de processamento escalável. Cada despesa tem identificador estável e versão crescente. Os arquivos podem chegar fora de ordem. Ao repetir uma carga interrompida, a equipe observou duplicidade de valores. O painel publicado deve continuar disponível enquanto se prepara a correção.",
+    "itens": [
+      [
+        18,
+        "Compare ETL e ELT e justifique a arquitetura de ingestão escolhida, consideradas a retenção e a capacidade de processamento.",
+        [
+          "Distingui a posição da transformação nos dois fluxos.",
+          "Relacionei a opção à reprodução histórica, ao destino e à proteção dos originais."
+        ]
+      ],
+      [
+        26,
+        "Descreva como ingerir, validar e consolidar os registros sob retificações fora de ordem e repetição de arquivos. Trate conflitos de versão.",
+        [
+          "Registrei origem, integridade do arquivo e execução.",
+          "Normalizei os formatos e validei campos antes da consolidação.",
+          "Distingui repetição, versão antiga e conflito na mesma versão.",
+          "Garanti a unicidade com transação e controle da versão vigente."
+        ]
+      ],
+      [
+        22,
+        "Especifique como reconstruir e publicar o indicador sem interromper o painel, incluindo conciliação, rastreabilidade e reversão.",
+        [
+          "Versionei a regra e vinculei resultados a dados de entrada.",
+          "Calculei em separado sem afetar a versão publicada.",
+          "Conciliei por período e justifiquei divergências legítimas.",
+          "Previ troca controlada e retorno à versão anterior."
+        ]
+      ]
+    ],
+    "armadilha": "Uma regra nova pode mudar os totais por categoria. O objetivo é explicar cada diferença e conservar o total que deveria permanecer invariável.",
+    "resposta": [
+      "Em ETL, os dados são transformados antes da carga no destino analítico. Em ELT, são carregados primeiro e transformados no próprio destino. Adotaria ELT porque o ambiente suporta o processamento e a fonte deixa de oferecer os arquivos depois de 30 dias. Preservaria os originais em área restrita, com controle de acesso e descarte ao fim do período autorizado. Assim, a equipe pode recalcular a série mesmo após a mudança da regra.",
+      "Cada recebimento teria origem, data, resumo criptográfico e identificador de execução. Uma etapa intermediária converteria CSV e JSON para um esquema comum e validaria identificadores, versões, datas e valores. Registros inválidos seriam separados para análise. No histórico, uma restrição de unicidade sobre identificador e versão impediria a gravação repetida da mesma ocorrência.",
+      "Uma repetição com conteúdo idêntico seria ignorada. Conteúdos diferentes sob a mesma chave e versão exigiriam conciliação com a fonte. Em transação, a atualização da visão corrente só substituiria a despesa se a versão recebida fosse superior à vigente. Uma retificação antiga poderia compor o histórico sem sobrescrever a nova.",
+      "Reprocessaria os doze meses em uma base paralela, identificando a versão da regra e os arquivos de cada resultado. Conferiria a quantidade de despesas distintas e os valores totais por mês. Para cada mudança de categoria, manteria a relação das despesas reclassificadas. Aprovada a conciliação, redirecionaria a consulta do painel para a nova versão em uma única troca. Manteria a versão anterior disponível para reversão caso a verificação posterior apontasse divergência."
+    ]
+  },
+  {
+    "id": "p4-cgu-achados",
+    "title": "Modelo de dados para achados e recomendações",
+    "base": "PCDF · Banco de Dados",
+    "mapa": "Dados · 1.1, 1.6 e 2.2 | Engenharia · 1.3",
+    "summary": "Cada auditoria tem código único e numera seus achados a partir de 1. Uma recomendação tem identificador global e pode atender a vários achados, inclusive de auditorias diferentes. Cada achado pode receber várias recomendações ou ficar temporariamente sem nenhuma. O prazo de atendimento é definido para cada par de achado e recomendação. O protótipo guarda uma lista de recomendações no campo de texto do achado e um único prazo no cadastro da recomendação. No painel, achados sem recomendação desapareceram e recomendações compartilhadas foram contabilizadas várias vezes no total geral.",
+    "itens": [
+      [
+        14,
+        "Identifique as cardinalidades e explique duas limitações do protótipo com base nas regras apresentadas.",
+        [
+          "Identifiquei a relação entre auditoria e achado.",
+          "Descrevi a relação muitos para muitos e a participação opcional do achado.",
+          "Relacionei a lista textual à dificuldade de controlar referências e repetições.",
+          "Expliquei por que um único prazo não atende a vínculos distintos."
+        ]
+      ],
+      [
+        20,
+        "Proponha as relações necessárias, indicando chaves primárias, estrangeiras e a localização do prazo.",
+        [
+          "Defini as identidades da auditoria e do achado.",
+          "Defini a recomendação pelo identificador global.",
+          "Modelei a associação com chave completa, referências e prazo."
+        ]
+      ],
+      [
+        16,
+        "Explique como representar a associação em JPA e como impedir que duas gravações concorrentes criem o mesmo vínculo.",
+        [
+          "Tratei o vínculo como entidade com atributo próprio.",
+          "Expliquei as referências e a identificação composta.",
+          "Impus unicidade no banco e tratei a tentativa concorrente."
+        ]
+      ],
+      [
+        16,
+        "Oriente a produção dos dois indicadores do painel e proponha um conjunto mínimo de teste com resultados esperados.",
+        [
+          "Preservei achados sem vínculo e contei uma coluna não nula da associação.",
+          "Contei identificadores distintos no total de recomendações vinculadas.",
+          "Demonstrei os dois indicadores em um exemplo com compartilhamento e ausência de vínculo."
+        ]
+      ]
+    ],
+    "armadilha": "Na junção externa, contar todas as linhas atribui uma unidade ao achado sem recomendação. Conte o identificador da recomendação vinculada.",
+    "resposta": [
+      "Uma auditoria pode reunir vários achados, e cada achado pertence a uma auditoria. Entre achados e recomendações há uma relação de muitos para muitos, com participação opcional do achado. A lista textual dificulta validar cada referência e evitar repetições. O prazo global impede representar datas diferentes para uma mesma recomendação aplicada a dois achados.",
+      "A relação Auditoria terá o código como chave primária. Em Achado, a chave será composta pelo código da auditoria e pelo número local, com o código referenciando Auditoria. Recomendação terá como chave o identificador global. A relação Atendimento reunirá as duas colunas da chave de Achado e o identificador da recomendação. As três colunas formarão sua chave primária e comporão as referências às entidades relacionadas. O prazo ficará em Atendimento, pois depende do vínculo completo.",
+      "Em JPA, mapearia Atendimento como entidade com chave composta e duas associações de muitos para um, respectivamente com Achado e Recomendação. O prazo seria um atributo dessa entidade. A chave primária no banco impediria duas inserções simultâneas do mesmo vínculo. Se uma transação falhasse por duplicidade, a aplicação deveria desfazê-la e conferir o registro existente antes de aceitar a operação como repetida.",
+      "Para contar recomendações por achado, partiria de Achado com junção externa à esquerda sobre Atendimento, agrupando pela chave completa e contando o identificador da recomendação. No total geral, contaria identificadores distintos em Atendimento. Se os achados A1 e B1 compartilham a recomendação R e A2 está sem vínculo, os totais individuais são um, um e zero. O total de recomendações vinculadas é um."
+    ]
+  }
+]

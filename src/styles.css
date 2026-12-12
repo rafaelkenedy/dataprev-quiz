@@ -100,6 +100,32 @@ h2 { font-size: 16px; margin: 0 0 14px; }
 .cgu p { margin: 6px 0; }
 .cgu-provas { display: grid; gap: 12px; }
 .cgu-discursiva .field { margin: 10px 0; }
+#cgu-situacao-problema { scroll-margin-top: 80px; }
+.cgu-discursiva select { min-width: 0; width: 100%; text-overflow: ellipsis; }
+.p4-pesquisa, .p4-ficha {
+  margin: 12px 0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--ctx-bg);
+}
+.p4-pesquisa summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.p4-pesquisa h3, .p4-pesquisa details { margin-top: 14px; }
+.p4-pesquisa table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.p4-pesquisa caption { text-align: left; padding: 10px 0; font-weight: 600; }
+.p4-pesquisa td, .p4-pesquisa th { padding: 7px 4px; text-align: left; border-bottom: 1px solid var(--border); }
+.p4-pesquisa td { font-variant-numeric: tabular-nums; }
+.p4-nota fieldset label { display: flex; gap: 8px; align-items: flex-start; }
+.p4-nota input[type=checkbox] { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+.p4-campos { display: flex; gap: 12px; flex-wrap: wrap; }
+.p4-campos input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--text);
+  font-size: 16px;
+  width: 145px;
+}
 .cgu-discursiva textarea {
   width: 100%;
   resize: vertical;
