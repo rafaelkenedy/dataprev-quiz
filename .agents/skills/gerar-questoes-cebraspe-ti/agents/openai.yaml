@@ -1,0 +1,4 @@
+interface:
+  display_name: "Questões Cebraspe de TI"
+  short_description: "Crie questões de TI comentadas para o Study"
+  default_prompt: "Use $gerar-questoes-cebraspe-ti para montar um bloco autoral de certo ou errado de TI conforme o edital da CGU."
