@@ -1,13 +1,22 @@
 import React,{useState} from 'react';
-import {banks,fullExam,mapped,p1Topics} from './cgu-full.js';
+import {titles} from './cgu-temas-mapa.js';
+import {banks,fullExam,mapped,p1Topics,reinforcement} from './cgu-full.js';
 import {shuffle} from './session.js';
 import {dayNumber} from './journey.js';
 
 const realTopics = Object.entries(Object.groupBy([...banks.RealP1, ...banks.RealP2], q=>q.disc));
-const topics=Object.entries(Object.groupBy(mapped,q=>q.disc+' · '+q.item));
+const topics = Object.entries(Object.groupBy(mapped,q=>q.disc)).flatMap(([disc,items])=>{
+ const labels=titles[disc.slice(5)]?.split('|');
+ return Object.entries(Object.groupBy(items,q=>q.item))
+   .sort(([a],[b])=>a.localeCompare(b,'pt',{numeric:true}))
+   .map(([code,qs],i)=>[disc+' · '+code+' · '+(labels?.[i]??qs.find(q=>q.tema)?.tema??qs[0].ctx),qs]);
+});
 export default function CguFull({onStart,stats,game,simulation}){
  const [key,setKey]=useState('P1');
  const pool=banks[key], today=dayNumber();
+ const active=key==='Oficiais'?'P3':key.replace('Real','');
+ const selected=topics.filter(([,qs])=>qs[0].block===active);
+ const latest=reinforcement.filter(q=>q.block===active);
  const pending=pool.filter(q=>!stats[q.id]);
  return <section className="card">
   <h2>Simulado completo · Cargo 4</h2>
@@ -49,14 +58,15 @@ export default function CguFull({onStart,stats,game,simulation}){
     ))}
    </div>
   </details>
-  <details><summary>Mapa do edital · Banco autoral</summary>
+  <button className="secondary" onClick={()=>onStart(shuffle(latest),'treino')}>Novos itens autorais · {active} ({latest.length})</button>
+  <details><summary>Mapa do edital · {active} · {selected.filter(([,qs])=>qs.some(q=>stats[q.id])).length}/{selected.length} subitens praticados</summary>
    <p>Mostrando {key==='Oficiais'?'P3':key.replace('Real','')}. Altere o banco acima para mudar de prova.</p>
-   <p>Última resposta de cada item. P1 e P2 agrupadas por tema, P3 por subitem. O saldo considera apenas itens respondidos.</p>
-   {topics.filter(([,qs])=>qs[0].block===(key==='Oficiais'?'P3':key.replace('Real',''))).map(([name,qs])=>{
+   <p>Última resposta de cada item. Banco autoral por subitem. Cada cenário pode reunir várias afirmações. O saldo considera apenas itens respondidos.</p>
+   {selected.map(([name,qs])=>{
      const answered=qs.filter(q=>stats[q.id]), n=answered.length;
      const ok=answered.filter(q=>stats[q.id].last).length;
      const due=qs.filter(q=>game?.cards?.[q.id]?.due<=today);
-     return <details key={name}><summary>{name} · {n}/{qs.length}</summary>
+     return <details key={name}><summary>{name} · {n}/{qs.length} · {new Set(qs.map(q=>q.ctx||q.id)).size} cenários</summary>
       <p>{n?Math.round(100*ok/n)+'% de acertos · saldo '+(2*ok-n)*qs[0].weight:'Ainda sem respostas'} · {due.length} revisões</p>
       <button className="secondary" onClick={()=>onStart(shuffle(due.length?due:qs),'treino')}>{due.length?'Revisar':'Treinar tema'}</button>
      </details>;

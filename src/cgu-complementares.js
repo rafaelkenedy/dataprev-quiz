@@ -16,8 +16,80 @@ const casos = [
 ['Integração das funções da CGU','Ouvidoria, auditoria e corregedoria recebem relatos sobre o mesmo contrato e trabalham isoladamente.','A fragmentação pode duplicar esforços e ocultar padrões. O relato inicial orienta a análise de risco sem antecipar responsabilidade.','A ouvidoria protege e encaminha informações. A auditoria confronta evidências e a corregedoria examina a admissibilidade dos elementos disciplinares.','Defina fluxos com acesso por finalidade e trilha de encaminhamentos. Devolva resultados protegidos à gestão para aperfeiçoar controles e prevenir recorrência.'],
 ['Transparência de indicadores','Um painel divulga apenas a quantidade de punições e classifica o órgão com mais sanções como o mais corrupto.','Sanções dependem de detecção, capacidade de apuração e tempo de tramitação. A contagem bruta mistura esses fatores com a ocorrência subjacente.','Compare populações expostas, períodos de referência e estoques processuais. Confronte as taxas com auditorias independentes e pesquisas de experiência.','Publique metodologia e limites junto aos dados. Diferencie ocorrência estimada, relatos, apurações e decisões para evitar classificação enganosa.']
 ];
-export const complementares=casos.map(([title,summary,...resposta],i)=>({
- id:'p4-ref-'+i,title,summary,resposta,maxLines:30,group:'Novos desafios · P4 complementar · 30 linhas',
+const novos = [
+  [
+    "Suspeição na comissão",
+    "Um membro da comissão federal mantém amizade íntima com o interessado. Outro tem participação financeira direta no resultado. A chefia quer tratar os dois casos como simples divergências.",
+    "O interesse financeiro direto configura impedimento. A amizade íntima com o interessado fundamenta arguição de suspeição. A distinção orienta a resposta institucional e protege a imparcialidade.",
+    "O impedido deve comunicar a circunstância e abster-se de atuar. A arguição de suspeição exige decisão motivada. Segundo a Lei 9.784/1999, o recurso contra seu indeferimento não tem efeito suspensivo.",
+    "Registrem-se os vínculos e a tramitação dos incidentes, com substituição quando cabível e exame de eventual prejuízo aos atos já praticados. A chefia deve verificar a regularidade da composição antes da decisão final."
+  ],
+  [
+    "Crítica ou desinformação",
+    "Um coletivo considera injusta a distribuição de bolsas. Uma postagem distinta atribui ao programa uma taxa de fraude calculada com denominador inadequado. O órgão quer remover ambas.",
+    "A avaliação sobre justiça distributiva é opinião sujeita ao debate democrático. A taxa divulgada contém uma afirmação verificável e exige análise do cálculo antes de qualquer resposta institucional.",
+    "A equipe deve reconstruir numerador, população de referência e período. Comparar alertas com fraudes confirmadas evita classificar suspeitas como fatos provados. Uma inexatidão isolada não demonstra intenção de enganar.",
+    "Publique-se a série corrigida com memória de cálculo, incertezas e histórico de versões. A resposta deve preservar o espaço de crítica e monitorar se a retificação alcançou os públicos afetados."
+  ],
+  [
+    "Captura e acesso à agenda",
+    "A mesma associação redige minutas, define os convidados das audiências e controla os dados usados em uma decisão regulatória.",
+    "A defesa de interesses privados é legítima, mas o domínio da agenda e das fontes cria risco de captura. A assimetria restringe a capacidade do regulador de contrastar alternativas.",
+    "Compare-se o histórico de reuniões com as versões das minutas. Verifiquem-se critérios de convite, origem dos dados e tratamento de contribuições divergentes. Coincidência de posições isolada é insuficiente para atribuir ilícito.",
+    "Diversifique-se a representação e obtenham-se dados independentes. A publicação das razões de acolhimento ou rejeição das propostas deve permitir acompanhar a concentração de influência nas decisões seguintes."
+  ],
+  [
+    "Patronagem ou clientelismo",
+    "Uma denúncia associa indicações para cargos a apoio partidário e relata distribuição de atendimentos prioritários em troca de votos.",
+    "A patronagem envolve distribuir posições públicas em função de apoio político. O clientelismo traduz uma troca particularista de benefícios por lealdade. As duas práticas podem coexistir, com efeitos sobre a impessoalidade.",
+    "É preciso separar indicações regulares de favorecimento. Confrontem-se requisitos dos cargos, vínculos, mensagens e critérios de atendimento, protegendo fontes e dando oportunidade de manifestação quando cabível.",
+    "Adotem-se critérios verificáveis de seleção e registro das exceções à fila. Os elementos de possíveis ilícitos devem seguir às autoridades competentes, com monitoramento das desigualdades de acesso."
+  ],
+  [
+    "Denúncias e subnotificação",
+    "Um órgão com 500 empregados recebeu dez relatos. Outro com dois mil recebeu vinte. No segundo, o canal exige identificação perante a chefia.",
+    "O segundo órgão tem mais registros absolutos, mas a taxa é de dez por mil, ante vinte por mil no primeiro. Essas taxas descrevem relatos e não medem diretamente a frequência de irregularidades.",
+    "A identificação perante a chefia cria risco de subnotificação. Devem ser examinados o conhecimento do canal, a confiança na proteção, a comparabilidade dos períodos e resultados de pesquisas confidenciais.",
+    "Recomenda-se canal protegido e acessível, com segregação dos dados de identidade. O acompanhamento deve combinar alcance, prazo, retaliações e achados independentes, evitando premiar a simples redução de registros."
+  ],
+  [
+    "Recorte interseccional",
+    "Uma auditoria encontrou boa cobertura média de benefícios, mas baixa conclusão entre mulheres negras com deficiência em áreas rurais.",
+    "A média esconde barreiras combinadas de raça, gênero, deficiência e território. A interseccionalidade orienta examinar como essas dimensões interagem na experiência concreta de acesso.",
+    "Calculem-se taxas de ingresso e conclusão por grupo com denominadores adequados. Entrevistas acessíveis ajudam a localizar falhas de conectividade e atendimento. Grupos pequenos demandam proteção contra reidentificação.",
+    "Ofereçam-se canais assistidos e formulários acessíveis. Compare-se a diferença de conclusão antes e depois das medidas, registrando mudanças na composição dos grupos e os limites da atribuição causal."
+  ],
+  [
+    "Indicadores e incentivos",
+    "Uma contratada recebe por chamado encerrado. Os encerramentos cresceram, assim como as reaberturas, e a administração só recebe os números consolidados.",
+    "A relação principal-agente apresenta assimetria de informação. A contratada observa o esforço real e responde ao incentivo por volume, que pode favorecer fechamento prematuro sem resolução.",
+    "Vinculem-se chamados reabertos aos registros originais e confiram-se amostras com os usuários. A análise deve controlar complexidade e identificar se houve mudança de classificação ou de perfil da demanda.",
+    "Recomenda-se ajustar os indicadores à resolução sustentada e à qualidade, estabelecer acesso verificável aos registros e acompanhar prazo e reincidência em conjunto. Eventuais mudanças devem observar o contrato."
+  ],
+  [
+    "Sustentabilidade de serviço digital",
+    "Um repasse temporário custeia o lançamento de portal nacional. O orçamento não identifica recursos para manutenção, suporte ou acessibilidade no próximo exercício.",
+    "O investimento inicial cria despesas recorrentes e riscos de interrupção. A sustentabilidade depende de estimar o ciclo de vida do serviço, inclusive a assistência aos usuários com barreiras digitais.",
+    "Confronte-se o projeto com os objetivos do PPA, as prioridades e orientações da LDO e as dotações da LOA. Devem ser simulados custos de manutenção e cenários de encerramento do financiamento inicial.",
+    "A implantação gradual deve priorizar funcionalidades essenciais e prever responsáveis pelo custeio. Acompanhem-se execução financeira, indisponibilidade e abandono por grupo, com revisão periódica do plano."
+  ],
+  [
+    "Auditoria e três linhas",
+    "A direção pretende que a auditoria aprove pagamentos de alto risco, treine o setor operacional e ateste depois a eficácia do controle.",
+    "A autorização operacional pertence à gestão. Atribuí-la à auditoria cria ameaça de autorrevisão, pois a mesma equipe passaria a avaliar atos que praticou.",
+    "A primeira linha executa e gerencia riscos. A segunda oferece apoio e monitoramento especializado. A terceira presta avaliação independente e pode orientar sem assumir decisões de gestão.",
+    "Formalizem-se responsabilidades e limites do treinamento. A aprovação deve voltar à gestão e uma equipe independente deve examinar o controle, comunicando eventuais limitações e acompanhando recomendações."
+  ],
+  [
+    "Da evidência ao acordo de leniência",
+    "Uma empresa oferece documentos sobre pagamentos suspeitos e pede que uma equipe de auditoria prometa imunidade imediata em troca de colaboração.",
+    "O oferecimento de documentos é uma oportunidade de obtenção de evidência. A equipe de auditoria não deve antecipar benefícios cuja negociação e concessão dependam de competência e requisitos próprios.",
+    "Preservem-se origem, integridade e cadeia de acesso aos documentos. O cruzamento com contratos, notas fiscais e pagamentos deve distinguir fatos corroborados de declarações interessadas e separar condutas individuais das empresariais.",
+    "Encaminhe-se a proposta ao canal competente, observando a confidencialidade. A apuração e a eventual negociação devem seguir seus regimes próprios. A gestão deve corrigir vulnerabilidades e acompanhar a reparação de prejuízos."
+  ]
+];
+export const complementares=[...casos,...novos].map(([title,summary,...resposta],i)=>({
+ id:'p4-ref-'+i,title,summary,resposta,maxLines:30,group:i>=casos.length?'Reforço do edital · P4 · 30 linhas':'Novos desafios · P4 complementar · 30 linhas',
  kind:'Conhecimentos complementares',
  prompts:['Analise o problema central do caso e suas consequências para a atuação pública.',
  'Indique evidências ou verificações necessárias e justifique sua escolha.',

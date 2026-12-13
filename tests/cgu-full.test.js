@@ -4,11 +4,11 @@ import {banks,fullExam,score,mapped,p1Topics} from '../src/cgu-full.js';
 import {createSession} from '../src/session.js';
 import {complementares} from '../src/cgu-complementares.js';
 test('Cargo 4 · banco, origens e respostas',()=>{
- assert.deepEqual(Object.values(banks).map(x=>x.length),[160,160,184,5,48,33]);
- assert.equal(new Set(mapped.map(q=>q.id)).size,684);
+ assert.deepEqual(Object.values(banks).map(x=>x.length),[240,240,289,5,48,33]);
+ assert.equal(new Set(mapped.map(q=>q.id)).size,949);
  for(const q of Object.values(banks).flat())assert.ok(q.exp&&q.q&&['C','E'].includes(q.ans));
  assert.ok(banks.Oficiais.every(q=>q.keyUrl.startsWith('https://cdn.cebraspe.org.br/')&&q.bookletUrl));
- assert.equal(complementares.length,16);
+ assert.equal(complementares.length,26);
  assert.ok(complementares.every(x=>x.maxLines===30&&x.resposta.length===3));
 });
 test('Cargo 4 · duração, composição e notas',()=>{
@@ -39,7 +39,7 @@ test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
 });
 test('Reforço mantém justificativas e evita pistas textuais predominantes',()=>{
  const qs=[...banks.P1,...banks.P2,...banks.P3];
- assert.equal(new Set(qs.map(q=>q.exp)).size,126);
+ assert.equal(new Set(qs.map(q=>q.exp)).size,201);
  for(const marker of [/\b(pode|podem|ajuda|permite|favorece)\b/i,/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i]){
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
@@ -50,4 +50,30 @@ test('P1 · atalhos mantêm os itens oficiais do CPNU sem duplicações',()=>{
  assert.deepEqual(Object.values(p1Topics).map(x=>x.length),[3,7,2,19]);
  assert.equal(new Set(qs.map(x=>x.id)).size,31);
  assert.ok(qs.every(q=>q.source==='fgv-cgu' && q.opts.length===5));
+});
+import {titles} from '../src/cgu-temas-mapa.js';
+import {reinforcement} from '../src/cgu-full.js';
+test('O mapa inclui os códigos do edital por disciplina e preserva questões únicas',()=>{
+ const codes=[
+  [1,1,1,1,1,2,2,3,4],[1,1,1,1,1],[1,2,2,2,1],[1,1,1,1,1],
+  [1,2,2,2,3],[2,2,3,4,3],[2,2,4,2,1],[2,2,2,3,3],[4,3,2,2,2],
+  [5,8,4,5,4],[7,8,4,5,5],[9,4,9,6],[6,5,6,5,6]
+ ];
+ const groups=Object.groupBy(mapped,q=>q.disc);
+ assert.equal(Object.keys(groups).length,13);
+ const axes=['Engenharia de software e programação','Arquitetura e integração de sistemas','Persistência, integração e proteção de dados','Desenvolvimento seguro, qualidade e gestão da entrega'];
+ [...Object.keys(titles),...axes].forEach((name,i)=>{
+  const qs=groups[(i<4?'P1':i<9?'P2':'P3')+' · '+name];
+  const expected=codes[i].flatMap((n,k)=>Array.from({length:n},(_,j)=>(k+1)+'.'+(j+1)));
+  if(i===5)expected.push('4.2.1','5.3.1');
+  assert.deepEqual(new Set(qs.map(q=>q.item)),new Set(expected));
+  if(i<9)assert.equal(titles[name].split('|').length,expected.length);
+  else assert.ok(expected.every(code=>qs.filter(q=>q.item===code).length>=2));
+ });
+ assert.equal(new Set(reinforcement.map(q=>q.q)).size,265);
+ for(let i=0;i<20;i++){
+   const qs=fullExam();
+   assert.deepEqual(['P1','P2','P3'].map(b=>qs.filter(q=>q.block===b).length),[40,40,90]);
+   assert.equal(new Set(qs.map(q=>q.id)).size,170);
+ }
 });
