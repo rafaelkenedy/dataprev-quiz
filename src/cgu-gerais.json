@@ -1,0 +1,648 @@
+[
+  {
+    "id": "cgu-gerais-T31",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Suponha que a equipe de auditoria tenha optado por apresentar em seu relatório suas conclusões finais de maneira concisa, sem expor a linha argumentativa que levou a tais conclusões. Nesse caso, tal prática atende ao critério de comunicação eficiente de argumentos, desde que tais conclusões estejam tecnicamente corretas.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A concisão precisa preservar o caminho da evidência à conclusão para que o leitor avalie a inferência.",
+    "ref": "Cebraspe · TCU 2026 · Item 31",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T32",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Constitui um exemplo de argumento apelativo a afirmação: “Todos os órgãos públicos relevantes já utilizam esse modelo de contratação, logo essa é a escolha mais adequada.”.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O argumento troca a demonstração de adequação pela adesão de terceiros. Trata-se de apelo à popularidade.",
+    "ref": "Cebraspe · TCU 2026 · Item 32",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T33",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A utilização de terminologia técnica precisa na análise do auditor garante a comunicação eficiente de seus argumentos.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Vocabulário preciso ajuda, mas a força do argumento também depende das premissas, do encadeamento e do público.",
+    "ref": "Cebraspe · TCU 2026 · Item 33",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T34",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Ao aplicar o senso crítico na análise da justificativa \"esse modelo é o mais moderno disponível no mercado\", o auditor deve reconhecer que a alegação é insuficiente por ela não demonstrar a relação entre modernidade e adequação às necessidades da contratação.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Modernidade é uma característica da solução. Falta mostrar como ela atende aos requisitos e às restrições da contratação.",
+    "ref": "Cebraspe · TCU 2026 · Item 34",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T35",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Ao rejeitar a relevância das falhas de planejamento sob o argumento de que \"o desempenho da solução tecnológica supera amplamente qualquer risco residual\", a administração utiliza um argumento logicamente válido, pois desloca o foco da análise para critérios de eficiência, em conformidade com o papel institucional de gestão pública.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O desempenho não refuta a existência de falhas no planejamento. Seria preciso examinar os riscos e os controles correspondentes.",
+    "ref": "Cebraspe · TCU 2026 · Item 35",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T36",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Uma justificativa segundo a qual determinada ação administrativa “é a melhor alternativa possível por que não foram identificadas outras opções viáveis”, sem a apresentação do processo analítico que fundamentou a exclusão das demais alternativas, pode configurar uma falácia.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A ausência de opções identificadas pode refletir uma busca insuficiente. É preciso apresentar critérios de comparação e exclusão.",
+    "ref": "Cebraspe · TCU 2026 · Item 36",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T37",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "A criação de comissões parlamentares de inquérito (CPI) no Congresso Nacional para a apuração de fato determinado, por prazo certo, é uma ferramenta de controle político que depende da aprovação da maioria absoluta dos membros da casa onde ficará instalada a CPI.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O art. 58, § 3º, da Constituição prevê requerimento de um terço dos membros, com fato determinado e prazo certo.",
+    "ref": "Cebraspe · TCU 2026 · Item 37",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T39",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "O controle de legalidade incide sobre a oportunidade e a conveniência do ato administrativo, sendo reservado, em regra, à própria administração pública, que o exerce por meio da prerrogativa da revogação.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Conveniência e oportunidade pertencem ao mérito administrativo. O exame de legalidade identifica vícios que dão ensejo à anulação.",
+    "ref": "Cebraspe · TCU 2026 · Item 39",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T52",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Segundo a teoria clássica da administração, a estrutura de uma organização é sustentada por seis funções essenciais: técnicas, comerciais, financeiras, de segurança, contábeis e administrativas, sendo as administrativas responsáveis pela coordenação e sincronização das demais no nível de cúpula.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Na classificação de Fayol, a função administrativa articula as demais por meio de planejamento, organização, comando, coordenação e controle.",
+    "ref": "Cebraspe · TCU 2026 · Item 52",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T53",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "A modernização da gestão pública brasileira é caracterizada pelo aumento do controle regulatório para o combate do custo Brasil, o que resulta na priorização da legalidade e da gestão de riscos em detrimento da inovação tecnológica e da melhoria da experiência do usuário.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A modernização inclui simplificação de processos e serviços digitais centrados no usuário. A gestão de riscos é compatível com inovação.",
+    "ref": "Cebraspe · TCU 2026 · Item 53",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T54",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Organização é a função administrativa que se concentra na definição de objetivos e metas de longo prazo, estabelecendo a direção futura e as decisões estratégicas a serem tomadas pelas organizações.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Estabelecer objetivos é função de planejamento. Organizar envolve distribuir recursos, atribuições e responsabilidades.",
+    "ref": "Cebraspe · TCU 2026 · Item 54",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T55",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "A liderança deve promover um clima de segurança psicológica baseado na confiança e catalisar eventual conflito de ideias em favor do comprometimento e da responsabilidade recíproca, alinhando as necessidades individuais ao foco em resultados estratégicos.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Segurança psicológica favorece a exposição de divergências sem medo de retaliação. A liderança orienta esse debate aos objetivos comuns.",
+    "ref": "Cebraspe · TCU 2026 · Item 55",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T56",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Instabilidade, imprevisibilidade e transformações são fatores característicos da era da informação que desafiam a gestão de pessoas na implementação de estratégias voltadas para a inovação, a excelência, a competitividade e a sustentabilidade organizacional.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Mudanças rápidas exigem aprendizagem e adaptação de competências, com reflexos no planejamento de pessoal.",
+    "ref": "Cebraspe · TCU 2026 · Item 56",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T72",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "A pluralidade consorciada e coordenada de mais de uma ordem jurídica incidente sobre um mesmo território estatal é um elemento nuclear qualificador do Estado federal.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A federação reúne ordens jurídicas de diferentes entes sob uma Constituição comum que distribui competências.",
+    "ref": "Cebraspe · TCU 2026 · Item 72",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T73",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Na forma federativa de Estado, as unidades federadas são dotadas de autonomia e de capacidade de auto-organização, autolegislação, autogoverno e autoadministração.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Os entes se organizam e governam dentro dos limites constitucionais. A soberania pertence à República Federativa do Brasil.",
+    "ref": "Cebraspe · TCU 2026 · Item 73",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T83",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A administração pública pode anular os próprios atos administrativos por motivos de conveniência e oportunidade, desde que respeitado o interesse público primário.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Pelo art. 53 da Lei 9.784/1999, ilegalidade enseja anulação. Conveniência e oportunidade fundamentam revogação, respeitados os direitos adquiridos.",
+    "ref": "Cebraspe · TCU 2026 · Item 83",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T89",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A auditoria governamental conduzida pelo TCU pode abarcar tanto a avaliação dos controles internos da entidade auditada quanto a efetividade das políticas públicas executadas, com base em metodologia estruturada e com foco no interesse público.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A auditoria governamental alcança processos de controle e resultados entregues à sociedade, além do exame de regularidade.",
+    "ref": "Cebraspe · TCU 2026 · Item 89",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T90",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Na auditoria operacional, a ausência de normativos legais específicos impossibilita o estabelecimento de critérios válidos para a avaliação da efetividade das ações governamentais.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Metas pactuadas, referências técnicas e boas práticas podem fornecer critérios pertinentes e verificáveis para avaliar resultados.",
+    "ref": "Cebraspe · TCU 2026 · Item 90",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T92",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A NBASP-100 estabelece que a atuação das instituições superiores de controle deve ser pautada pelos princípios de independência, transparência, responsabilidade e integridade.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A independência sustenta a objetividade do controle, enquanto transparência e prestação de contas permitem examinar a atuação da própria instituição.",
+    "ref": "Cebraspe · TCU 2026 · Item 92",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T93",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A auditoria de conformidade tem como objetivo principal avaliar se as atividades, transações e informações estão de acordo com os princípios de economicidade, eficiência e efetividade.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O parâmetro de conformidade é a norma aplicável. Economicidade, eficiência e efetividade são centrais na auditoria operacional.",
+    "ref": "Cebraspe · TCU 2026 · Item 93",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T94",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A matriz de planejamento é uma ferramenta estruturante da elaboração da auditoria, utilizada para organizar os objetivos, os critérios, as perguntas de auditoria, os procedimentos e os riscos identificados, de modo a permitir o encadeamento lógico do trabalho.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A matriz associa cada pergunta a critérios e procedimentos para obter evidência suficiente e organizar o planejamento.",
+    "ref": "Cebraspe · TCU 2026 · Item 94",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T95",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A revisão analítica é uma técnica cuja utilização é condicionada ao encerramento da auditoria, não podendo ser aplicada como procedimento de avaliação preliminar de riscos.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Comparações de séries e razões já no planejamento ajudam a localizar variações atípicas e orientar testes posteriores.",
+    "ref": "Cebraspe · TCU 2026 · Item 95",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T96",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A técnica da circularização é útil para a obtenção de evidência de terceiros quanto a saldos ou informações declaradas pela entidade auditada, agregando confiabilidade à auditoria.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A circularização confronta dados internos com confirmação externa, como o saldo informado diretamente por um banco.",
+    "ref": "Cebraspe · TCU 2026 · Item 96",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T97",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A definição dos critérios de materialidade e de risco no planejamento da auditoria permite ao auditor focar sua atuação nos aspectos mais relevantes da entidade auditada, otimizando recursos e aumentando a eficácia da auditoria.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A materialidade orienta a relevância e o risco indica onde desvios podem comprometer objetivos. Ambos orientam a alocação de esforço.",
+    "ref": "Cebraspe · TCU 2026 · Item 97",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T98",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "Achados de auditoria podem ser fundamentados em evidências circunstanciais, desde que devidamente qualificadas quanto às suas limitações e corroboradas por outros elementos.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Indícios convergentes podem sustentar uma inferência quando o relatório explicita limites e confronta fontes independentes.",
+    "ref": "Cebraspe · TCU 2026 · Item 98",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T99",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A inexistência de dano financeiro direto impede a caracterização de achado de auditoria.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "Deficiências de controle ou de desempenho podem produzir riscos ou efeitos não financeiros e fundamentar achados.",
+    "ref": "Cebraspe · TCU 2026 · Item 99",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T100",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCU",
+    "q": "A ausência de ilegalidade ou irregularidade inviabiliza a formulação de recomendações em relatório de auditoria.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A auditoria operacional pode identificar oportunidades de melhoria mesmo em processos formalmente regulares.",
+    "ref": "Cebraspe · TCU 2026 · Item 100",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=6",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-R47",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCE-RS",
+    "q": "Os tribunais de contas exercem função jurisdicional, razão pela qual suas decisões não podem ser revistas pelo Poder Judiciário.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "As decisões das cortes de contas estão sujeitas a controle judicial de legalidade, inclusive quanto ao devido processo.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 47",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R65",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Compete exclusivamente ao Congresso Nacional fiscalizar e controlar, diretamente ou por qualquer de suas casas, os atos do Poder Executivo, incluídos os da administração indireta.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O art. 49, X, da Constituição inclui os atos da administração indireta no alcance do controle parlamentar.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 65",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R70",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "A publicidade dos atos, dos programas, das obras, dos serviços e das campanhas dos órgãos públicos pode incluir nomes e imagens de autoridades, ainda que isso caracterize promoção pessoal.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O art. 37, § 1º, da Constituição veda promoção pessoal na publicidade institucional, destinada à educação, informação ou orientação social.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 70",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R75",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCE-RS",
+    "q": "No julgamento do recurso administrativo interposto, é vedado à administração pública agravar a penalidade imposta, ainda que o recorrente seja previamente cientificado.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "No recurso administrativo federal, o art. 64 da Lei 9.784/1999 prevê oportunidade de manifestação diante de possível gravame. A revisão sancionadora do art. 65 segue regra diferente.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 75",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R76",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCE-RS",
+    "q": "Caso um ato lícito do Estado cause dano anormal e específico a determinado indivíduo, o dever de indenizar se fundamenta no princípio da isonomia, e não no princípio da legalidade.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O fundamento é a repartição igualitária dos encargos públicos quando uma atividade lícita impõe sacrifício específico e anormal.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 76",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R77",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCE-RS",
+    "q": "Como regra geral, adota-se a teoria do risco integral como fundamento para a responsabilidade civil objetiva do Estado, que somente é afastada em caso de comprovação de culpa exclusiva da vítima ou de terceiro, ou em caso de força maior.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O risco administrativo admite causas de exclusão do nexo causal. O item atribui essa característica ao risco integral e ainda o trata como regra.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 77",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R79",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · TCE-RS",
+    "q": "A avocação de competência no âmbito da administração pública, quando exercida com fundamento no poder hierárquico, é admitida apenas de forma excepcional, sendo vedada nos casos em que implique reexame de decisão final já proferida por autoridade competente no processo administrativo.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A avocação é excepcional, temporária e motivada. Assumir competência para decidir difere de reabrir decisão final por essa via.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 79",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  }
+]

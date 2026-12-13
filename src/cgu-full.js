@@ -1,20 +1,22 @@
 import rows from './cgu-reforco.json' with {type:'json'};
+import gerais from './cgu-gerais.json' with {type:'json'};
 import official from './cgu-selecao.json' with {type:'json'};
 import {lotes,eixos} from './cgu-autorais.js';
 import {shuffle} from './session.js';
 
 export const extras = rows.flatMap(([section,item,context,...claims],i)=>{
+  const exp=claims.pop();
   const block=section.slice(0,2);
   const disc=block+' · '+(eixos[section.slice(3)] ?? section.slice(3));
   return claims.map((claim,j)=>({
     id:'affc-ref-'+i+'-'+j, block, disc, item, collection:'cgu', source:'autoral',
     format:'certo-errado', weight:block==='P3'?2:1, opts:['Certo','Errado'],
     ctx:context+'.', q:claim+'.', ans:j<2?'C':'E',
-    exp:claims[j===0?1:0]+'. '+claims[j===0?0:1]+'.',
+    exp,
     ref:'Study · Autoral · '+disc+' · '+item,
   }));
 });
-export const banks={P1:[],P2:[],P3:[],Oficiais:official};
+export const banks={P1:[],P2:[],P3:[],Oficiais:official,RealP1:gerais.filter(q=>q.block==="P1"),RealP2:gerais.filter(q=>q.block==="P2")};
 for(const q of extras) banks[q.block].push(q);
 const prior=[...lotes.v1,...lotes.v2].map(q=>({...q,block:'P3',disc:'P3 · '+eixos[q.eixo]}));
 export const mapped=[...extras,...prior];

@@ -13,9 +13,10 @@ export default function CguFull({onStart,stats,game,simulation}){
   <p>170 itens autorais em 5 horas · P1 e P2 com 40 itens cada (±1) · P3 com 90 (±2). Em branco vale zero.</p>
   <button className="primary" disabled={simulation && !simulation.finished} onClick={()=>onStart(fullExam(),'simulado')}>Iniciar simulado completo</button>
   <h3>Reforço por prova</h3>
+  {key.startsWith("Real") && <p>Itens reais com gabarito definitivo. A classificação por prova da CGU é do Study. O simulado completo continua autoral.</p>}
   <label className="field">Banco
    <select value={key} onChange={e=>setKey(e.target.value)}>
-    {['P1 · Básicos','P2 · Complementares','P3 · TI','Oficiais · STM, TCE-RN e Fapeal'].map((label,i)=>{
+    {['P1 · Básicos','P2 · Complementares','P3 · TI','P3 · STM, TCE-RN e Fapeal','P1 · Cebraspe · TCU e TCE-RS','P2 · Cebraspe · TCU e TCE-RS'].map((label,i)=>{
       const k=Object.keys(banks)[i];
       return <option key={k} value={k}>{label} · {banks[k].length} {i<3?'autorais':'reais'}</option>;
     })}
@@ -26,9 +27,9 @@ export default function CguFull({onStart,stats,game,simulation}){
    <button className="secondary" disabled={!pending.length} onClick={()=>onStart(shuffle(pending).slice(0,10),'treino')}>Até 10 inéditas · {pending.length} disponíveis</button>
   </div>
   <details><summary>Mapa do edital · Banco autoral</summary>
-   <p>Mostrando {key==='Oficiais'?'P3':key}. Altere o banco acima para mudar de prova.</p>
+   <p>Mostrando {key==='Oficiais'?'P3':key.replace('Real','')}. Altere o banco acima para mudar de prova.</p>
    <p>Última resposta de cada item. P1 e P2 agrupadas por tema, P3 por subitem. O saldo considera apenas itens respondidos.</p>
-   {topics.filter(([,qs])=>qs[0].block===(key==='Oficiais'?'P3':key)).map(([name,qs])=>{
+   {topics.filter(([,qs])=>qs[0].block===(key==='Oficiais'?'P3':key.replace('Real',''))).map(([name,qs])=>{
      const answered=qs.filter(q=>stats[q.id]), n=answered.length;
      const ok=answered.filter(q=>stats[q.id].last).length;
      const due=qs.filter(q=>game?.cards?.[q.id]?.due<=today);
