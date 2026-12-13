@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {titles} from './cgu-temas-mapa.js';
-import {banks,fullExam,mapped,p1Topics,reinforcement} from './cgu-full.js';
+import {banks,fullExam,mapped,p1Topics,reinforcement,applied} from './cgu-full.js';
 import {shuffle} from './session.js';
 import {dayNumber} from './journey.js';
 
@@ -16,6 +16,7 @@ export default function CguFull({onStart,stats,game,simulation}){
  const pool=banks[key], today=dayNumber();
  const active=key==='Oficiais'?'P3':key.replace('Real','');
  const selected=topics.filter(([,qs])=>qs[0].block===active);
+ const cases=applied.filter(q=>q.block===active);
  const latest=reinforcement.filter(q=>q.block===active);
  const pending=pool.filter(q=>!stats[q.id]);
  return <section className="card">
@@ -58,7 +59,10 @@ export default function CguFull({onStart,stats,game,simulation}){
     ))}
    </div>
   </details>
-  <button className="secondary" onClick={()=>onStart(shuffle(latest),'treino')}>Novos itens autorais · {active} ({latest.length})</button>
+  <button className="secondary" onClick={()=>onStart(shuffle(latest),'treino')}>Reforço autoral · {active} ({latest.length})</button>
+  {!!cases.length && <div className="actions">
+   <button className="secondary" onClick={()=>onStart(shuffle(cases),'treino')}>Casos aplicados · {active} · Autorais ({cases.length})</button>
+  </div>}
   <details><summary>Mapa do edital · {active} · {selected.filter(([,qs])=>qs.some(q=>stats[q.id])).length}/{selected.length} subitens praticados</summary>
    <p>Mostrando {key==='Oficiais'?'P3':key.replace('Real','')}. Altere o banco acima para mudar de prova.</p>
    <p>Última resposta de cada item. Banco autoral por subitem. Cada cenário pode reunir várias afirmações. O saldo considera apenas itens respondidos.</p>

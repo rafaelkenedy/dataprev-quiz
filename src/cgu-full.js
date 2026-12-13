@@ -1,4 +1,5 @@
 import exams from './provas-cgu.json' with {type:'json'};
+import cases from './cgu-aplicadas.json' with {type:'json'};
 import gaps from './cgu-lacunas.json' with {type:'json'};
 import rows from './cgu-reforco.json' with {type:'json'};
 import gerais from './cgu-gerais.json' with {type:'json'};
@@ -43,10 +44,15 @@ export const reinforcement = gaps.flatMap(({area,item,ctx,claims,exp,answers},i)
       ctx:ctx+'.',q:q+'.',ans:answers[j],exp,ref:'Study · Reforço · '+disc+' · '+code};
   });
 });
+export const applied = cases.map(row=>({
+  ...row, id:'affc-caso-'+row.disc+'-'+row.item, block:row.disc.slice(0,2),
+  collection:'cgu', source:'autoral', format:'certo-errado', weight:1,
+  opts:['Certo','Errado'], ref:'Study · Caso aplicado · '+row.disc+' · '+row.item,
+}));
 export const banks={P1:[],P2:[],P3:[],Oficiais:official,RealP1:gerais.filter(q=>q.block==="P1"),RealP2:gerais.filter(q=>q.block==="P2")};
-for(const q of [...extras,...reinforcement]) banks[q.block].push(q);
+for(const q of [...extras,...reinforcement,...applied]) banks[q.block].push(q);
 const prior=[...lotes.v1,...lotes.v2].map(q=>({...q,block:'P3',disc:'P3 · '+eixos[q.eixo]}));
-export const mapped=[...extras,...reinforcement,...prior];
+export const mapped=[...extras,...reinforcement,...applied,...prior];
 function draw(pool){
   return shuffle(Object.values(Object.groupBy(pool,q=>q.ctx||q.id)).map(group=>shuffle(group)[0]));
 }

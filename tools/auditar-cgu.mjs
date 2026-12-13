@@ -1,5 +1,5 @@
 // Executar com node tools/auditar-cgu.mjs na raiz do quiz-app.
-import {mapped, reinforcement, banks} from '../src/cgu-full.js';
+import {mapped, reinforcement, banks, applied} from '../src/cgu-full.js';
 import exams from '../src/provas-cgu.json' with { type: 'json' };
 
 const official = [...exams.flatMap(e=>e.questions).filter(q=>q.source==='cebraspe'),
@@ -15,7 +15,7 @@ function profile(name, bank) {
       absolutos:avg(q=>/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i.test(q.q)?100:0)+'%'};
   });
 }
-console.table([...profile('Cebraspe',official),...profile('Autorais',mapped),...profile('Novas',reinforcement)]);
+console.table([...profile('Cebraspe',official),...profile('Autorais',mapped),...profile('Reforço',reinforcement),...profile('Aplicadas',applied)]);
 for(const block of ['P1','P2','P3']){
   const rows=mapped.filter(q=>q.block===block);
   const sets=Object.values(Object.groupBy(rows,q=>q.disc+'/'+q.item));
