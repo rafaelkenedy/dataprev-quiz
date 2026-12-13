@@ -211,7 +211,7 @@
     "estilo": "direto",
     "q": "A substituição de números de CPF por códigos aleatórios caracteriza anonimização para o próprio controlador, desde que a tabela que lhe permite recuperar cada CPF seja mantida separadamente e com acesso restrito.",
     "ans": "E",
-    "exp": "O controlador ainda consegue relacionar os códigos aos titulares por meio da tabela auxiliar. O procedimento descrito é de pseudonimização. A separação das informações reduz a exposição, mas preserva a possibilidade de reidentificação."
+    "exp": "O controlador ainda consegue relacionar os códigos aos titulares por meio da tabela auxiliar. Trata-se de pseudonimização, como na definição do art. 13, § 4.º, da LGPD para estudos em saúde pública. Como basta consultar a tabela para reverter a associação com esforço razoável, os dados continuam pessoais (art. 12). A separação das informações reduz a exposição, mas preserva a possibilidade de reidentificação."
   },
   {
     "id": "cgu26-dados-022",

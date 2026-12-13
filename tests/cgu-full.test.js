@@ -39,7 +39,7 @@ test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
 });
 test('Reforço mantém justificativas e evita pistas textuais predominantes',()=>{
  const qs=[...banks.P1,...banks.P2,...banks.P3];
- assert.equal(new Set(qs.map(q=>q.exp)).size,389);
+ assert.equal(new Set(qs.map(q=>q.exp)).size,400);
  for(const marker of [/\b(pode|podem|ajuda|permite|favorece)\b/i,/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i]){
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
@@ -115,4 +115,14 @@ test('Cada questão autoral preserva sua referência, resposta e justificativa',
   assert.ok(!texts.has(text),q.id);
   texts.add(text);
  }
+});
+
+test('CGU · cada afirmação revisada apresenta sua própria justificativa',()=>{
+ const reviewed=mapped.filter(x=>/^affc-(ref-(118|125)|ampliacao-(22|69))-/.test(x.id));
+ assert.equal(reviewed.length,15);
+ assert.equal(new Set(reviewed.map(x=>x.exp)).size,15);
+ const explanation=id=>mapped.find(x=>x.id===id).exp;
+ assert.match(explanation('affc-ampliacao-22-2'),/ato decisório/);
+ assert.match(explanation('affc-ref-125-3'),/rastreabilidade/);
+ assert.ok(explanation('affc-ref-0-0').length>30);
 });

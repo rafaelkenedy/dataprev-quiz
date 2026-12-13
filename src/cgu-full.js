@@ -12,11 +12,11 @@ import {shuffle} from './session.js';
 export const extras = rows.flatMap(({section,item,ctx,claims,exp})=>{
   const block=section.slice(0,2);
   const disc=block+' · '+(eixos[section.slice(3)] ?? section.slice(3));
-  return claims.map(({id,q,ans})=>({
+  return claims.map(({id,q,ans,exp:reason=exp})=>({
     id, block, disc, item, collection:'cgu', source:'autoral',
     format:'certo-errado', weight:block==='P3'?2:1, opts:['Certo','Errado'],
     ctx:ctx+'.', q:q+'.', ans,
-    exp,
+    exp:reason,
     ref:'Study · Autoral · '+disc+' · '+item,
   }));
 });
@@ -37,10 +37,10 @@ const areas = ['P1 Estado e democracia','P1 Sociedade e diversidade','P1 Ética 
 export const reinforcement = gaps.flatMap(({area,ctx,claims,exp})=>{
   const section=areas[area] ?? 'P3 '+eixos[area];
   const block=section.slice(0,2), disc=block+' · '+section.slice(3);
-  return claims.map(({id,q,item,ans})=>{
+  return claims.map(({id,q,item,ans,exp:reason=exp})=>{
     return {id,block,disc,item,collection:'cgu',source:'autoral',
       format:'certo-errado',weight:block==='P3'?2:1,opts:['Certo','Errado'],
-      ctx:ctx+'.',q:q+'.',ans,exp,ref:'Study · Reforço · '+disc+' · '+item};
+      ctx:ctx+'.',q:q+'.',ans,exp:reason,ref:'Study · Reforço · '+disc+' · '+item};
   });
 });
 export const applied = [...cases, ...technicalCases.map(({area,...row})=>({
