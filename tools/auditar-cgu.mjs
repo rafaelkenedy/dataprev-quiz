@@ -15,7 +15,7 @@ function profile(name, bank) {
       absolutos:avg(q=>/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i.test(q.q)?100:0)+'%'};
   });
 }
-console.table([...profile('Cebraspe',official),...profile('Autorais',mapped),...profile('Reforço',reinforcement),...profile('Aplicadas',applied)]);
+console.table([...profile('Cebraspe',official),...profile('Autorais',mapped),...profile('Reforço',reinforcement),...profile('Aplicadas P1/P2',applied.filter(q=>q.block!=='P3')),...profile('Aplicadas P3',applied.filter(q=>q.block==='P3'))]);
 for(const block of ['P1','P2','P3']){
   const rows=mapped.filter(q=>q.block===block);
   const sets=Object.values(Object.groupBy(rows,q=>q.disc+'/'+q.item));

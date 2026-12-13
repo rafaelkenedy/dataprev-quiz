@@ -1,4 +1,5 @@
 import exams from './provas-cgu.json' with {type:'json'};
+import technicalCases from './cgu-aplicadas-ti.json' with {type:'json'};
 import cases from './cgu-aplicadas.json' with {type:'json'};
 import gaps from './cgu-lacunas.json' with {type:'json'};
 import rows from './cgu-reforco.json' with {type:'json'};
@@ -44,9 +45,11 @@ export const reinforcement = gaps.flatMap(({area,item,ctx,claims,exp,answers},i)
       ctx:ctx+'.',q:q+'.',ans:answers[j],exp,ref:'Study · Reforço · '+disc+' · '+code};
   });
 });
-export const applied = cases.map(row=>({
+export const applied = [...cases, ...technicalCases.map(({area,...row})=>({
+  ...row, disc:'P3 · '+eixos[area],
+}))].map(row=>({
   ...row, id:'affc-caso-'+row.disc+'-'+row.item, block:row.disc.slice(0,2),
-  collection:'cgu', source:'autoral', format:'certo-errado', weight:1,
+  collection:'cgu', source:'autoral', format:'certo-errado', weight:row.disc.startsWith('P3')?2:1,
   opts:['Certo','Errado'], ref:'Study · Caso aplicado · '+row.disc+' · '+row.item,
 }));
 export const banks={P1:[],P2:[],P3:[],Oficiais:official,RealP1:gerais.filter(q=>q.block==="P1"),RealP2:gerais.filter(q=>q.block==="P2")};

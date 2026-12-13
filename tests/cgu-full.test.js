@@ -4,8 +4,8 @@ import {banks,fullExam,score,mapped,p1Topics} from '../src/cgu-full.js';
 import {createSession} from '../src/session.js';
 import {complementares} from '../src/cgu-complementares.js';
 test('Cargo 4 · banco, origens e respostas',()=>{
- assert.deepEqual(Object.values(banks).map(x=>x.length),[260,296,289,5,48,33]);
- assert.equal(new Set(mapped.map(q=>q.id)).size,1025);
+ assert.deepEqual(Object.values(banks).map(x=>x.length),[260,296,369,5,48,33]);
+ assert.equal(new Set(mapped.map(q=>q.id)).size,1105);
  for(const q of Object.values(banks).flat())assert.ok(q.exp&&q.q&&['C','E'].includes(q.ans));
  assert.ok(banks.Oficiais.every(q=>q.keyUrl.startsWith('https://cdn.cebraspe.org.br/')&&q.bookletUrl));
  assert.equal(complementares.length,26);
@@ -39,7 +39,7 @@ test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
 });
 test('Reforço mantém justificativas e evita pistas textuais predominantes',()=>{
  const qs=[...banks.P1,...banks.P2,...banks.P3];
- assert.equal(new Set(qs.map(q=>q.exp)).size,277);
+ assert.equal(new Set(qs.map(q=>q.exp)).size,357);
  for(const marker of [/\b(pode|podem|ajuda|permite|favorece)\b/i,/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i]){
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
@@ -82,9 +82,17 @@ test('Casos aplicados cobrem os 76 subitens antes limitados a um cenário',()=>{
  const groups=qs=>Object.values(Object.groupBy(qs,key));
  const single=qs=>groups(qs).filter(group=>new Set(group.map(q=>q.ctx||q.id)).size===1);
  const previous=mapped.filter(q=>!applied.includes(q));
- assert.equal(applied.length,76);
- assert.deepEqual(new Set(applied.map(key)),new Set(single(previous).map(group=>key(group[0]))));
+ const basic=applied.filter(q=>q.block!=='P3');
+ const technical=applied.filter(q=>q.block==='P3');
+ const two=groups(previous.filter(q=>q.block==='P3')).filter(g=>new Set(g.map(q=>q.ctx||q.id)).size===2);
+ assert.equal(technical.length,80);
+ assert.deepEqual(new Set(technical.map(key)),new Set(two.map(g=>key(g[0]))));
+ assert.ok(technical.every(q=>q.weight===2 && q.exp && q.ctx));
+ assert.equal(technical.filter(q=>q.ans==='C').length,40);
+ assert.ok(groups(mapped.filter(q=>q.block==='P3')).every(g=>new Set(g.map(q=>q.ctx||q.id)).size>=3));
+ assert.equal(basic.length,76);
+ assert.deepEqual(new Set(basic.map(key)),new Set(single(previous).map(group=>key(group[0]))));
  assert.equal(single(mapped).length,0);
- assert.equal(applied.filter(q=>q.ans==='C').length,38);
- assert.equal(new Set(applied.map(q=>q.ctx)).size,76);
+ assert.equal(basic.filter(q=>q.ans==='C').length,38);
+ assert.equal(new Set(applied.map(q=>q.ctx)).size,156);
 });
