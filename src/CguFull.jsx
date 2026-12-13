@@ -3,6 +3,7 @@ import {banks,fullExam,mapped,p1Topics} from './cgu-full.js';
 import {shuffle} from './session.js';
 import {dayNumber} from './journey.js';
 
+const realTopics = Object.entries(Object.groupBy([...banks.RealP1, ...banks.RealP2], q=>q.disc));
 const topics=Object.entries(Object.groupBy(mapped,q=>q.disc+' · '+q.item));
 export default function CguFull({onStart,stats,game,simulation}){
  const [key,setKey]=useState('P1');
@@ -16,7 +17,7 @@ export default function CguFull({onStart,stats,game,simulation}){
   {key.startsWith("Real") && <p>Itens reais com gabarito definitivo. A classificação por prova da CGU é do Study. O simulado completo continua autoral.</p>}
   <label className="field">Banco
    <select value={key} onChange={e=>setKey(e.target.value)}>
-    {['P1 · Básicos','P2 · Complementares','P3 · TI','P3 · STM, TCE-RN e Fapeal','P1 · Cebraspe · TCU e TCE-RS','P2 · Cebraspe · TCU e TCE-RS'].map((label,i)=>{
+    {['P1 · Básicos','P2 · Complementares','P3 · TI','P3 · STM, TCE-RN e Fapeal','P1 · Cebraspe · 6 concursos','P2 · Cebraspe · 3 concursos'].map((label,i)=>{
       const k=Object.keys(banks)[i];
       return <option key={k} value={k}>{label} · {banks[k].length} {i<3?'autorais':'reais'}</option>;
     })}
@@ -26,6 +27,17 @@ export default function CguFull({onStart,stats,game,simulation}){
    <button className="primary" onClick={()=>onStart(shuffle(pool),'treino')}>Treinar bloco</button>
    <button className="secondary" disabled={!pending.length} onClick={()=>onStart(shuffle(pending).slice(0,10),'treino')}>Até 10 inéditas · {pending.length} disponíveis</button>
   </div>
+  <details>
+   <summary>Cebraspe · Questões reais por tema e prova ({realTopics.reduce((n,[,qs])=>n+qs.length,0)})</summary>
+   <p>TCU 2026, TCE-RS, PF, Ibama e TRF6 de 2025 e CGE-RJ de 2024. Os comentários são do Study. Cada resposta dá acesso ao caderno e ao gabarito definitivo.</p>
+   <div className="actions">
+    {realTopics.map(([name,items])=>(
+      <button key={name} className="secondary" onClick={()=>onStart(shuffle(items),'treino')}>
+        {name} · {items.filter(q=>stats[q.id]).length}/{items.length}
+      </button>
+    ))}
+   </div>
+  </details>
   <details>
    <summary>P1 · Treinos por tema · FGV · CPNU 2025</summary>
    <p>Seleção de múltipla escolha dos cadernos já disponíveis. Seu histórico é compartilhado com os originais.</p>

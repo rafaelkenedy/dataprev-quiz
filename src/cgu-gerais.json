@@ -910,5 +910,665 @@
     "ref": "Cebraspe · TCE-RS 2025 · Item 69",
     "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
     "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-81",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Acerca de questão social, direitos de cidadania, e política social, julgue os itens a seguir.",
+    "q": "No Brasil, as políticas que compõem a seguridade social são universais e contributivas.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A seguridade reúne saúde, assistência e previdência. A previdência é contributiva, a saúde é universal e a assistência é prestada a quem dela necessitar, independentemente de contribuição.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 81",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-82",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Acerca de questão social, direitos de cidadania, e política social, julgue os itens a seguir.",
+    "q": "A política social é compreendida enquanto um campo de mediações de interesses e poderes convergentes, em que os interesses das classes sociais se encontram e se afirmam mutuamente.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "As políticas sociais são disputadas por interesses que podem ser antagônicos. A negociação entre grupos não implica convergência de suas prioridades.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 82",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-84",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Acerca de questão social, direitos de cidadania, e política social, julgue os itens a seguir.",
+    "q": "A questão social brasileira tem suas raízes em um capitalismo de origem híbrida, fruto de um processo colonizatório dependente, com a formação de uma aristocracia latifundiária, que instituiu o modo de produção no Brasil fundado hegemonicamente no trabalho escravo.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Na leitura histórica cobrada pela banca, concentração da terra, dependência colonial e trabalho escravizado ajudam a explicar a formação das desigualdades brasileiras.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 84",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-95",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Acerca das políticas sociais, julgue os itens subsequentes.",
+    "q": "Uma das diretrizes da Política Nacional para a Integração da Pessoa Portadora de Deficiência é a ampliação das alternativas de inserção econômica da pessoa portadora de deficiência, com vistas a proporcionar a ela qualificação profissional e incorporação no mercado de trabalho.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A diretriz conecta formação profissional e inserção econômica. O enunciado conserva a terminologia histórica da política citada. Hoje se usa pessoa com deficiência.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 95",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-96",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Acerca das políticas sociais, julgue os itens subsequentes.",
+    "q": "A pessoa com transtorno do espectro autista é considerada pessoa com questões de saúde mental, para os efeitos legais.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A Lei 12.764/2012, art. 1º, § 2º, considera a pessoa com transtorno do espectro autista pessoa com deficiência para todos os efeitos legais.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 96",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-112",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Julgue o item sobre saúde mental no trabalho.",
+    "q": "O índice de doenças mentais relacionadas ao trabalho está relacionado ao impacto das transformações do mundo do trabalho, ao ritmo laboral e às expressivas mudanças nos processos produtivos e nas relações de emprego.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Ritmo, organização e relações de emprego integram as condições de trabalho. Alterações nesses fatores podem aumentar a exposição a riscos psicossociais.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 112",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-116",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Julgue os próximos itens, relativos à avaliação biopsicossocial da deficiência.",
+    "q": "A avaliação biopsicossocial da deficiência requer equipe multiprofissional e interdisciplinar.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A avaliação considera impedimentos e barreiras à participação. O art. 2º da Lei 13.146/2015 prevê atuação conjunta de profissionais de áreas distintas.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 116",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-117",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Julgue os próximos itens, relativos à avaliação biopsicossocial da deficiência.",
+    "q": "O processo de avaliação direcionado pelo modelo biopsicossocial tem caráter colaborativo, pois envolve tanto profissionais de diferentes áreas quanto o próprio indivíduo com deficiência.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A participação do próprio indivíduo permite identificar obstáculos vivenciados nas atividades diárias que o exame clínico isolado pode deixar de captar.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 117",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-118",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Sociedade e diversidade",
+    "ctx": "Julgue os próximos itens, relativos à avaliação biopsicossocial da deficiência.",
+    "q": "A avaliação pelo modelo biopsicossocial, introduzido pela Classificação Internacional de Funcionalidade, Incapacidade e Saúde (CIF) e apoiado pela Convenção Internacional sobre os Direitos da Pessoa com Deficiência, permite uma compreensão mais ampla acerca das dimensões social, cultural e política da deficiência.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O modelo relaciona funcionalidade e ambiente. Assim, examina também barreiras sociais e condições de participação para além do diagnóstico clínico.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 118",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-109",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética e relações de trabalho",
+    "ctx": "Julgue os próximos itens com base no Decreto n.º 12.122/2024, que institui o Programa Federal de Prevenção e Enfrentamento do Assédio e da Discriminação.",
+    "q": "É prevista a implementação de mecanismos capazes de acolher, orientar e fazer a escuta ativa das pessoas afetadas por assédio moral decorrente de relações de trabalho.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O acolhimento previsto pelo programa inclui orientação e escuta ativa. Receber a pessoa afetada é uma etapa distinta da apuração da responsabilidade.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 109",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-113",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética e relações de trabalho",
+    "ctx": "De acordo com a Convenção n.º 190 da OIT sobre Violência e Assédio, julgue os itens a seguir.",
+    "q": "Para a resolução de conflitos em casos de violência e assédio no mundo do trabalho, a referida convenção determina a seus membros a adoção de medidas para a proteção contra a vitimização ou retaliação das pessoas queixosas.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O art. 10 da Convenção 190 da OIT prevê proteção contra vitimização e retaliação. O item pergunta pelo texto da convenção.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 113",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-114",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética e relações de trabalho",
+    "ctx": "De acordo com a Convenção n.º 190 da OIT sobre Violência e Assédio, julgue os itens a seguir.",
+    "q": "Situações de assédio ocorridas durante atividades sociais relacionadas ao trabalho, porém realizadas fora do ambiente laboral, não são reconhecidas pela referida convenção, uma vez que aconteceram fora do espaço institucional.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O art. 3º da Convenção 190 inclui atividades sociais relacionadas ao trabalho. O vínculo com a atividade profissional importa mesmo fora do prédio do empregador.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 114",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-pf-social-115",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética e relações de trabalho",
+    "ctx": "De acordo com a Convenção n.º 190 da OIT sobre Violência e Assédio, julgue os itens a seguir.",
+    "q": "Cada membro da citada convenção deve adotar leis e regulamentos que imponham aos empregadores a observância dos riscos psicossociais associados a violência e assédio, incluída a violência baseada no gênero, no contexto da gestão da saúde e da segurança no trabalho.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O art. 9º da Convenção 190 orienta a inclusão dos riscos psicossociais associados à violência e ao assédio na gestão da saúde e segurança ocupacional.",
+    "ref": "Cebraspe · PF · Assistente Social · 2025 · Item 115",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/PF_25_ADM/arquivos/094_PF_002_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/pf_25_adm/arquivos/Gab_Definitivo_094_PF_002_01.pdf"
+  },
+  {
+    "id": "cgu-gerais-ibama-38",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Com base no Código de Conduta Ética dos Agentes Públicos do IBAMA, julgue os itens a seguir.",
+    "q": "A situação na qual haja confronto entre o interesse público e interesse privado, com potencial de influenciar o desempenho imparcial da função de um agente público do IBAMA, é denominada conflito de interesses.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O ponto decisivo é o potencial de interferência do interesse privado no exercício imparcial das atribuições. Não é preciso aguardar dano consumado.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 38",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-39",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Julgue os itens seguintes, à luz do Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal.",
+    "q": "As comissões de ética devem ser criadas na administração pública federal direta, bem como na administração indireta autárquica e fundacional, para fins de orientação e aconselhamento sobre a ética profissional do servidor e de aplicação da pena de censura, quando cabível, por meio de procedimento próprio.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "No regime ético federal, as comissões orientam servidores e podem aplicar censura ética em procedimento próprio. A censura se distingue de penalidades disciplinares como suspensão.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 39",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-40",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Julgue os itens seguintes, à luz do Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal.",
+    "q": "Assegura-se a possibilidade de omissão da verdade quando a realidade dos fatos for prejudicial à administração pública.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A regra VIII do Código aprovado pelo Decreto 1.171/1994 protege o direito à verdade mesmo quando ela contraria interesses da administração. O dever de sigilo legal é questão distinta.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 40",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-41",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Julgue os itens que se seguem, relativos ao assédio no serviço público.",
+    "q": "Na realidade contemporânea do serviço público, a rotatividade de pessoal e o absenteísmo não são identificados como possíveis consequências da ocorrência de assédio moral.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O afastamento por adoecimento e a busca por outro ambiente de trabalho explicam a relação entre assédio, absenteísmo e rotatividade.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 41",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-42",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Julgue os itens que se seguem, relativos ao assédio no serviço público.",
+    "q": "A configuração do assédio moral pressupõe conduta reiterada e prolongada no tempo.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A banca adotou a concepção de assédio moral como prática reiterada e prolongada. Um episódio isolado também pode ser grave e exigir providências.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 42",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-43",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Julgue os próximos itens, referentes aos processos participativos de gestão pública.",
+    "q": "A gestão por resultados otimiza os serviços públicos mediante a prevalência política sobre a racionalidade administrativa.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A gestão por resultados utiliza objetivos, metas, indicadores e avaliação. A prevalência política sobre critérios administrativos não define esse modelo.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 43",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-45",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Em relação ao governo eletrônico, julgue os itens a seguir.",
+    "q": "A divulgação de relatórios de gestão com informações técnicas importantes, mas pouco claras para o cidadão comum devido ao emprego de termos específicos da área relatada está de acordo com os princípios de accountability .",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A prestação de contas exige informação compreensível. Publicar dados que o público não consegue interpretar limita a capacidade de fiscalização.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 45",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-ibama-47",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Ética pública e controle social",
+    "ctx": "Em relação ao governo eletrônico, julgue os itens a seguir.",
+    "q": "Para implantar mecanismos de controle social e cidadania, o governo pode optar por instrumentos como ouvidorias, iniciativas legislativas populares e fiscalização orçamentária.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A ouvidoria recebe manifestações, a iniciativa popular abre espaço à proposição legislativa e o acompanhamento do orçamento permite fiscalizar o uso de recursos.",
+    "ref": "Cebraspe · Ibama · Analista Administrativo · 2025 · Item 47",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/057_IBAMA_CB1_01.pdf#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/ibama_25/arquivos/Gab_Definitivo_057_IBAMA_CB1_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-trf6-109",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Diversidade e direitos",
+    "ctx": "Julgue os itens que se seguem, referentes ao direito ao trabalho conforme disposto no Estatuto da Pessoa com Deficiência.",
+    "q": "A pessoa com deficiência terá direito à prioridade no que se refere à participação e acesso a cursos, educação continuada, planos de carreira e promoções.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O art. 34, § 4º, da Lei 13.146/2015 prevê acesso a cursos e progressão profissional em igualdade de oportunidades. O item troca igualdade por preferência.",
+    "ref": "Cebraspe · TRF6 · Serviço Social · 2025 · Item 109",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/trf6_24/arquivos/034_TRF6_021_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/trf6_24/arquivos/GAB_DEFINITIVO_034_TRF6_021_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-trf6-110",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Diversidade e direitos",
+    "ctx": "Julgue os próximos itens, tendo como referência o Estatuto da Pessoa Idosa.",
+    "q": "É considerado crime discriminar pessoa idosa, impedindo ou dificultando seu acesso a operações bancárias.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O art. 96 do Estatuto da Pessoa Idosa tipifica impedir ou dificultar o acesso a operações bancárias por motivo de idade. A causa discriminatória é relevante.",
+    "ref": "Cebraspe · TRF6 · Serviço Social · 2025 · Item 110",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/trf6_24/arquivos/034_TRF6_021_01.PDF#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/trf6_24/arquivos/GAB_DEFINITIVO_034_TRF6_021_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-78",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · Corrupção e ilícitos",
+    "ctx": "Em relação à aplicação da lei penal, ao tempo e lugar do crime, aos crimes contra o patrimônio e aos crimes contra a administração pública, julgue os itens seguintes.",
+    "q": "Um agente público estadual que, no exercício de suas funções e em razão delas, exige vantagem de um particular, visando beneficiar outra pessoa, pratica o crime de corrupção passiva.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A palavra decisiva é exigir. O art. 316 do Código Penal trata a exigência de vantagem indevida como concussão. Solicitar, receber ou aceitar promessa são verbos da corrupção passiva.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 78",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-87",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca do sistema normativo anticorrupção, no que se refere ao enriquecimento ilícito, aos programas de integridade e ao whistleblower (denunciante), julgue os itens seguintes.",
+    "q": "A implementação de um programa de integridade visa atingir objetivos éticos, sem levar em consideração as metas financeiras da empresa.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A integridade deve fazer parte da estratégia empresarial, inclusive da definição de incentivos e metas comerciais que possam gerar riscos de conduta.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 87",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-88",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca do sistema normativo anticorrupção, no que se refere ao enriquecimento ilícito, aos programas de integridade e ao whistleblower (denunciante), julgue os itens seguintes.",
+    "q": "O programa de integridade deve ser estruturado, aplicado e atualizado de acordo com as características das pessoas jurídicas de grande porte, cujo aprimoramento serve de modelo para as de pequeno porte.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O programa deve refletir os riscos, o porte e as atividades da própria organização. Copiar o modelo de uma grande companhia pode deixar riscos concretos sem tratamento.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 88",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-89",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca do sistema normativo anticorrupção, no que se refere ao enriquecimento ilícito, aos programas de integridade e ao whistleblower (denunciante), julgue os itens seguintes.",
+    "q": "A existência de canais de denúncia amplamente divulgados a funcionários e terceiros é um parâmetro pouco significativo na avaliação de programas de integridade.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O art. 57 do Decreto 11.129/2022 inclui canais acessíveis e divulgados a empregados e terceiros entre os parâmetros de avaliação do programa.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 89",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-91",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "No que diz respeito à recuperação de ativos, ao monitoramento e à avaliação em programas de compliance , julgue os itens a seguir.",
+    "q": "A devida diligência no contexto do compliance está associada à mitigação de riscos associados a terceiros, de forma que, mesmo que uma empresa tenha compromisso com a legalidade e a integridade corporativa, a falta de diligência na seleção e no monitoramento de terceiros pode resultar em responsabilidade objetiva, nos termos da legislação brasileira.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A diligência alcança a seleção e o acompanhamento de terceiros. A pessoa jurídica pode responder por atos lesivos praticados em seu interesse ou benefício, sem exigência de prova de culpa empresarial.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 91",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=2",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-95",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Com base na legislação relativa ao acesso à informação, julgue os itens a seguir.",
+    "q": "A Política de Transparência e Acesso à Informação da Administração Pública Federal compreende, entre outras ações, a transparência ativa exclusivamente para promover pesquisas, estudos, inovações e geração de negócios.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A transparência ativa também serve ao controle social e à prestação de contas. O erro está em limitar a divulgação a pesquisas, inovação e finalidades econômicas.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 95",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-96",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca do sigilo, dos prazos de resposta e do formato de divulgação relativo a documentos públicos, julgue os itens seguintes.",
+    "q": "Os órgãos e as entidades responsáveis pelo tratamento dos pedidos de informação devem indicar a existência de dados pessoais ou informações protegidas por sigilo que impeçam a sua disponibilização em transparência ativa.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A identificação de restrições permite verificar o que pode ser publicado e se cabe disponibilizar versão com proteção das partes sigilosas.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 96",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-98",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca da responsabilidade atribuída às autoridades, da transparência orçamentária e dos relatórios de transparência, julgue os itens que se seguem.",
+    "q": "Para fins de transparência ativa, devem ser divulgadas informações sobre repasses ou transferências de recursos financeiros e sobre execução orçamentária e financeira detalhada.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "Dados sobre transferências e execução do orçamento permitem acompanhar a destinação e o gasto dos recursos sem necessidade de pedido individual.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 98",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-99",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca da responsabilidade atribuída às autoridades, da transparência orçamentária e dos relatórios de transparência, julgue os itens que se seguem.",
+    "q": "A transparência orçamentária restringe-se à divulgação, de forma oportuna e sistemática, de todas as informações orçamentárias relevantes, o que contribui para melhorar a confiança entre governo e cidadãos.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A divulgação oportuna é uma dimensão da transparência orçamentária. Compreensão, acesso e possibilidade de acompanhamento pelo cidadão também importam.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 99",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
+  },
+  {
+    "id": "cgu-gerais-cgerj-100",
+    "block": "P2",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P2 · Integridade e transparência",
+    "ctx": "Acerca da responsabilidade atribuída às autoridades, da transparência orçamentária e dos relatórios de transparência, julgue os itens que se seguem.",
+    "q": "As autoridades têm a responsabilidade de garantir o acesso à informação.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A autoridade tem dever ativo de assegurar acesso à informação pública, respeitadas as hipóteses legais de restrição e as garantias de proteção de dados.",
+    "ref": "Cebraspe · CGE-RJ · Auditor do Estado · 2024 · Item 100",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/925_CGE_RJ_001_01.PDF#page=3",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/cge_rj_23/arquivos/GAB_DEFINITIVO_925_CGE_RJ_001_01.PDF"
   }
 ]

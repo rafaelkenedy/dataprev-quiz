@@ -4,7 +4,7 @@ import {banks,fullExam,score,mapped,p1Topics} from '../src/cgu-full.js';
 import {createSession} from '../src/session.js';
 import {complementares} from '../src/cgu-complementares.js';
 test('Cargo 4 · banco, origens e respostas',()=>{
- assert.deepEqual(Object.values(banks).map(x=>x.length),[160,160,184,5,24,24]);
+ assert.deepEqual(Object.values(banks).map(x=>x.length),[160,160,184,5,48,33]);
  assert.equal(new Set(mapped.map(q=>q.id)).size,684);
  for(const q of Object.values(banks).flat())assert.ok(q.exp&&q.q&&['C','E'].includes(q.ans));
  assert.ok(banks.Oficiais.every(q=>q.keyUrl.startsWith('https://cdn.cebraspe.org.br/')&&q.bookletUrl));
@@ -28,7 +28,7 @@ test('Cargo 4 · duração, composição e notas',()=>{
 });
 test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
  const pool=[...banks.RealP1,...banks.RealP2];
- assert.equal(new Set(pool.map(q=>q.id)).size,48);
+ assert.equal(new Set(pool.map(q=>q.id)).size,81);
  for(const q of pool){
   assert.equal(q.source,'cebraspe');
   assert.equal(q.weight,1);
