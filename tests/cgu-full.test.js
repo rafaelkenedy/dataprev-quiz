@@ -39,7 +39,7 @@ test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
 });
 test('Reforço mantém justificativas e evita pistas textuais predominantes',()=>{
  const qs=[...banks.P1,...banks.P2,...banks.P3];
- assert.equal(new Set(qs.map(q=>q.exp)).size,400);
+ assert.equal(new Set(qs.map(q=>q.exp)).size,430);
  for(const marker of [/\b(pode|podem|ajuda|permite|favorece)\b/i,/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i]){
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
@@ -124,5 +124,10 @@ test('CGU · cada afirmação revisada apresenta sua própria justificativa',()=
  const explanation=id=>mapped.find(x=>x.id===id).exp;
  assert.match(explanation('affc-ampliacao-22-2'),/ato decisório/);
  assert.match(explanation('affc-ref-125-3'),/rastreabilidade/);
- assert.ok(explanation('affc-ref-0-0').length>30);
+ const estado=mapped.filter(x=>/^affc-ref-[0-9]-/.test(x.id));
+ assert.equal(estado.length,40);
+ assert.equal(new Set(estado.map(x=>x.exp)).size,40);
+ assert.match(explanation('affc-ref-3-2'),/falsos positivos/);
+ assert.match(explanation('affc-ref-6-3'),/conluio/);
+ assert.ok(explanation('affc-ref-10-0').length>30);
 });
