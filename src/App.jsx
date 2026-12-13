@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadernos, isOfficial, officialKeyLabel } from './bank.js';
 import RichText, { Inline, plainText } from './RichText.jsx';
 import Cgu from './Cgu.jsx';
+import { score } from './cgu-full.js';
 import { eixos } from './cgu-autorais.js';
 import comentariosCgu from './comentarios-cgu.json';
 import { Journey, Reward } from './Journey.jsx';
@@ -29,6 +30,7 @@ function AnswerNotes({ question }) {
         <p>Gabarito definitivo. Letra no caderno original: <b>{question.originalAnswer ?? question.ans}</b>.</p>
       )}
       {comentario && <p className="exp"><b>Comentário de estudo</b> · {comentario}</p>}
+      {question.keyUrl && <p><a href={question.bookletUrl} target="_blank" rel="noreferrer">Caderno</a> · <a href={question.keyUrl} target="_blank" rel="noreferrer">Gabarito</a></p>}
       {question.exp && <p className="exp">{question.exp}</p>}
       {question.ref && <p className="ref">{question.ref}</p>}
     </>
@@ -239,7 +241,7 @@ export default function App() {
         </>
       )}
       <div hidden={activeScreen !== 'home' || section !== 'cgu'}>
-        <Cgu onStart={start} stats={stats} simulation={simulation} onResume={resume} reviewEssay={reviewEssay} />
+        <Cgu game={progress.game} onStart={start} stats={stats} simulation={simulation} onResume={resume} reviewEssay={reviewEssay} />
       </div>
       {activeScreen === 'quiz' && session && !showResult && (
         <Quiz session={session} remaining={remaining} setSession={setSession} onFinish={finish} recordTrainingAnswer={recordTrainingAnswer} />
@@ -472,7 +474,8 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
   return (
     <main className="quiz">
       <div className="quiz-head">
-        <span className="badge">{cur.eixo ? eixos[cur.eixo] : DISCIPLINES[cur.disc]}</span>
+        <span className="badge">{cur.block || cur.keyUrl ? cur.disc : cur.eixo ? eixos[cur.eixo] : DISCIPLINES[cur.disc]}</span>
+        {cur.block && !cur.eixo && <span className="badge">Autoral · Study</span>}
         {cur.eixo && <span className="badge">Autoral · Study · Bateria {cur.lote ?? 1}</span>}
         {isOfficial(cur) && <span className="badge official">{cur.collection === 'cgu' ? cur.ref : `${cur.ref.match(/^FGV \d+/)[0]} · ${cadernos(cur)[0]}`}</span>}
         <span className="progress-text">Questão {idx + 1} de {list.length}</span>
@@ -546,8 +549,10 @@ function Result({ session, onRestart }) {
   const { list, answers, mode } = session;
   const earned = Object.values(session.rewards ?? {}).reduce((sum, r) => sum + r.xp, 0);
   const certoErrado = list[0].format === 'certo-errado';
-  const autoralCgu = Boolean(list[0].eixo);
-  const cguWeight = list[0].weight ?? 2;
+  const autoralCgu = Boolean(list[0].eixo && !list[0].block);
+  const full=list.length===170 && list.every(q=>q.block);
+  const audit=full && score(list,answers);
+
   const results = list.map((qq) => ({ qq, given: answers[qq.id], ok: answers[qq.id] === qq.ans }));
   const correct = results.filter((r) => r.ok).length;
   const pct = Math.round((100 * correct) / list.length);
@@ -559,6 +564,7 @@ function Result({ session, onRestart }) {
   const byDisc = {};
   for (const r of results) {
     const d = (byDisc[r.qq.disc] ||= { ok: 0, total: 0 });
+    if (r.qq.block) d.net=(d.net??0)+(r.given?(r.ok?1:-1)*r.qq.weight:0);
     d.total++;
     if (r.ok) d.ok++;
   }
@@ -575,8 +581,9 @@ function Result({ session, onRestart }) {
           {mode === 'treino' ? <p className="quiz-xp">+{earned} XP neste treino</p> :
             session.reward?.xp > 0 && <Reward reward={session.reward} />}
           {session.finished === 'prazo' && <p className="muted">Simulado encerrado pelo prazo.</p>}
-          {certoErrado
-            ? <p className="muted">Saldo dos itens específicos: {cguWeight * (correct - wrong.length)} / {cguWeight * list.length} pontos</p>
+          {full ? <div><p>P1 {audit.P1}/40 (mín. 8) · P2 {audit.P2}/40 (mín. 12) · P3 {audit.P3}/180 (mín. 54)</p>
+            <strong>{audit.total}/260 (mín. 78) · {audit.pass?'Mínimos atingidos':'Abaixo dos mínimos'}</strong></div> : certoErrado
+            ? <p className="muted">Saldo líquido: {results.reduce((s,r)=>s+(r.given?(r.ok?1:-1)*(r.qq.weight??2):0),0)} / {list.reduce((s,q)=>s+(q.weight??2),0)} pontos</p>
             : list[0].collection !== 'cgu' && <p className="muted">Pontos com peso da prova: {pts.toLocaleString('pt-BR')} / {maxPts.toLocaleString('pt-BR')} ({Math.round((100 * pts) / maxPts)}%) · Corte do edital: 50% (57,5/115)</p>}
         </div>
         <div className="actions">
@@ -585,7 +592,7 @@ function Result({ session, onRestart }) {
               Refazer as {wrong.length} erradas
             </button>
           )}
-          <button className="secondary" onClick={() => onRestart(shuffle(list), mode)}>Repetir bloco</button>
+          <button className="secondary" onClick={() => onRestart(full ? list : shuffle(list), mode)}>Repetir bloco</button>
         </div>
       </section>
 
@@ -596,7 +603,7 @@ function Result({ session, onRestart }) {
             const p = Math.round((100 * d.ok) / d.total);
             return (
               <div key={k} className="bd-row">
-                <span>{autoralCgu ? eixos[k] : DISCIPLINES[k]}</span>
+                <span>{autoralCgu ? eixos[k] : DISCIPLINES[k] ?? k}{d.net!=null && <small> · saldo {d.net}</small>}</span>
                 <div className="bar small"><div className={p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad'} style={{ width: `${p}%` }} /></div>
                 <span className="num">{d.ok}/{d.total}</span>
               </div>
@@ -611,7 +618,7 @@ function Result({ session, onRestart }) {
           {review.map(({ qq, given, ok }) => (
             <details key={qq.id} className="review">
               <summary>
-                <span className="badge small">{autoralCgu ? eixos[qq.eixo] : DISCIPLINES[qq.disc]}</span> {plainText(qq.q).slice(0, 160)}
+                <span className="badge small">{autoralCgu ? eixos[qq.eixo] : DISCIPLINES[qq.disc] ?? qq.disc}</span> {plainText(qq.q).slice(0, 160)}
                 {plainText(qq.q).length > 160 && '…'}
               </summary>
               <QuestionBody qq={qq} />

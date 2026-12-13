@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import exams from './provas-cgu.json';
 import { shuffle } from './session.js';
 import { lotes, eixos, selecionarAutorais } from './cgu-autorais.js';
+import CguFull from './CguFull.jsx';
 import CguDiscursiva from './CguDiscursiva.jsx';
 
 const cgu2026 = 'https://www.cebraspe.org.br/concursos/cgu_26_affc';
@@ -102,7 +103,7 @@ function TreinoAutoral({ onStart, stats, simulation, onResume }) {
   );
 }
 
-export default function Cgu({ onStart, stats, simulation, onResume, reviewEssay }) {
+export default function Cgu({ onStart, stats, simulation, onResume, reviewEssay, game }) {
   const [examId, setExamId] = useState(exams[0].id);
   const exam = exams.find((entry) => entry.id === examId);
   const { questions } = exam;
@@ -123,6 +124,7 @@ export default function Cgu({ onStart, stats, simulation, onResume, reviewEssay 
           ['Página do concurso e local de prova', cgu2026],
         ]} />
       </section>
+      <CguFull {...{onStart, stats, game, simulation}} />
       <TreinoAutoral {...{ onStart, stats, simulation, onResume }} />
       <section className="card" aria-labelledby="cgu-treino">
         <h2 id="cgu-treino">Questões das provas</h2>

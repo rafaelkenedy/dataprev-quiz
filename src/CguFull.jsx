@@ -1,0 +1,42 @@
+import React,{useState} from 'react';
+import {banks,fullExam,mapped} from './cgu-full.js';
+import {shuffle} from './session.js';
+import {dayNumber} from './journey.js';
+
+const topics=Object.entries(Object.groupBy(mapped,q=>q.disc+' · '+q.item));
+export default function CguFull({onStart,stats,game,simulation}){
+ const [key,setKey]=useState('P1');
+ const pool=banks[key], today=dayNumber();
+ const pending=pool.filter(q=>!stats[q.id]);
+ return <section className="card">
+  <h2>Simulado completo · Cargo 4</h2>
+  <p>170 itens autorais em 5 horas · P1 e P2 com 40 itens cada (±1) · P3 com 90 (±2). Em branco vale zero.</p>
+  <button className="primary" disabled={simulation && !simulation.finished} onClick={()=>onStart(fullExam(),'simulado')}>Iniciar simulado completo</button>
+  <h3>Reforço por prova</h3>
+  <label className="field">Banco
+   <select value={key} onChange={e=>setKey(e.target.value)}>
+    {['P1 · Básicos','P2 · Complementares','P3 · TI','Oficiais · STM, TCE-RN e Fapeal'].map((label,i)=>{
+      const k=Object.keys(banks)[i];
+      return <option key={k} value={k}>{label} · {banks[k].length} {i<3?'autorais':'reais'}</option>;
+    })}
+   </select>
+  </label>
+  <div className="actions">
+   <button className="primary" onClick={()=>onStart(shuffle(pool),'treino')}>Treinar bloco</button>
+   <button className="secondary" disabled={!pending.length} onClick={()=>onStart(shuffle(pending).slice(0,10),'treino')}>Até 10 inéditas · {pending.length} disponíveis</button>
+  </div>
+  <details><summary>Mapa do edital · Banco autoral</summary>
+   <p>Mostrando {key==='Oficiais'?'P3':key}. Altere o banco acima para mudar de prova.</p>
+   <p>Última resposta de cada item. P1 e P2 agrupadas por tema, P3 por subitem. O saldo considera apenas itens respondidos.</p>
+   {topics.filter(([,qs])=>qs[0].block===(key==='Oficiais'?'P3':key)).map(([name,qs])=>{
+     const answered=qs.filter(q=>stats[q.id]), n=answered.length;
+     const ok=answered.filter(q=>stats[q.id].last).length;
+     const due=qs.filter(q=>game?.cards?.[q.id]?.due<=today);
+     return <details key={name}><summary>{name} · {n}/{qs.length}</summary>
+      <p>{n?Math.round(100*ok/n)+'% de acertos · saldo '+(2*ok-n)*qs[0].weight:'Ainda sem respostas'} · {due.length} revisões</p>
+      <button className="secondary" onClick={()=>onStart(shuffle(due.length?due:qs),'treino')}>{due.length?'Revisar':'Treinar tema'}</button>
+     </details>;
+   })}
+  </details>
+ </section>;
+}

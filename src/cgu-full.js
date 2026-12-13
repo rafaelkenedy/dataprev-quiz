@@ -1,0 +1,32 @@
+import rows from './cgu-reforco.json' with {type:'json'};
+import official from './cgu-selecao.json' with {type:'json'};
+import {lotes,eixos} from './cgu-autorais.js';
+import {shuffle} from './session.js';
+
+export const extras = rows.flatMap(([section,item,context,...claims],i)=>{
+  const block=section.slice(0,2);
+  const disc=block+' · '+(eixos[section.slice(3)] ?? section.slice(3));
+  return claims.map((claim,j)=>({
+    id:'affc-ref-'+i+'-'+j, block, disc, item, collection:'cgu', source:'autoral',
+    format:'certo-errado', weight:block==='P3'?2:1, opts:['Certo','Errado'],
+    ctx:context+'.', q:claim+'.', ans:j<2?'C':'E',
+    exp:claims[j===0?1:0]+'. '+claims[j===0?0:1]+'.',
+    ref:'Study · Autoral · '+disc+' · '+item,
+  }));
+});
+export const banks={P1:[],P2:[],P3:[],Oficiais:official};
+for(const q of extras) banks[q.block].push(q);
+const prior=[...lotes.v1,...lotes.v2].map(q=>({...q,block:'P3',disc:'P3 · '+eixos[q.eixo]}));
+export const mapped=[...extras,...prior];
+function draw(pool){
+  return shuffle(Object.values(Object.groupBy(pool,q=>q.ctx||q.id)).map(group=>shuffle(group)[0]));
+}
+export function fullExam(){
+  return [...draw(banks.P1),...draw(banks.P2),...shuffle([...draw(banks.P3).slice(0,45),...shuffle(prior).slice(0,45)])];
+}
+export function score(list,answers){
+  const scores={P1:0,P2:0,P3:0};
+  for(const q of list) if(answers[q.id])scores[q.block]+=q.weight*(answers[q.id]===q.ans?1:-1);
+  const {P1,P2,P3}=scores,total=P1+P2+P3;
+  return {...scores,total,pass:P1>=8&&P2>=12&&P3>=54&&total>=78};
+}

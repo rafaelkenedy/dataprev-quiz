@@ -1,0 +1,97 @@
+[
+  {
+    "id": "prova-S-60",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "format": "certo-errado",
+    "disc": "Oficiais · TI",
+    "q": "JSON e XML são representações usadas para a troca de dados entre aplicações, sendo o XML mais adequado para a troca de dados de forma organizada, e o JSON, quando são exigidas informações de metadata .",
+    "ctx": "",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "ref": "Cebraspe · STM · 01/06/2025 · Item 60",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/stm_25/arquivos/072_STM_003_01.pdf",
+    "weight": 2,
+    "exp": "Ambos representam estruturas e metadados. XML oferece atributos e namespaces, enquanto JSON representa objetos e listas. A divisão proposta é artificial.",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/stm_25/arquivos/Gab_Definitivo_072_STM_003_01.pdf"
+  },
+  {
+    "id": "prova-N-51",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "format": "certo-errado",
+    "disc": "Oficiais · TI",
+    "q": "Bancos de dados NoSQL são projetados para garantir, por padrão, consistência forte ( strong consistency ), priorizando a integridade imediata dos dados em ambientes distribuídos.",
+    "ctx": "",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "ref": "Cebraspe · TCE-RN · 12/04/2026 · Item 51",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rn_25/arquivos/D794D51B24F49D57884C4BACA10D545C9D56B8CBBB3ACBE82A0CA2B6B3DBE3E3.pdf",
+    "weight": 2,
+    "exp": "NoSQL reúne tecnologias com garantias diferentes. A consistência pode ser eventual ou configurável conforme a operação.",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/41BEDC41DCBCC480B9306E929A88A2C23E6C4B7FD0D83DE19C629A7158A242A9.pdf"
+  },
+  {
+    "id": "prova-N-57",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "format": "certo-errado",
+    "disc": "Oficiais · TI",
+    "q": "A instrução UPDATE pode ser utilizada em conjunto com subconsultas correlacionadas para modificar dados com base em valores provenientes de outras tabelas, respeitando as restrições de integridade definidas no banco de dados.",
+    "ctx": "",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "ref": "Cebraspe · TCE-RN · 12/04/2026 · Item 57",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rn_25/arquivos/D794D51B24F49D57884C4BACA10D545C9D56B8CBBB3ACBE82A0CA2B6B3DBE3E3.pdf",
+    "weight": 2,
+    "exp": "A subconsulta pode referenciar a linha externa para calcular um valor por registro. As restrições continuam aplicáveis à atualização.",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RN_25/arquivos/41BEDC41DCBCC480B9306E929A88A2C23E6C4B7FD0D83DE19C629A7158A242A9.pdf"
+  },
+  {
+    "id": "prova-F-69",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "format": "certo-errado",
+    "disc": "Oficiais · TI",
+    "q": "Em Java, as variáveis de instância representam o estado de um objeto, ao passo que os métodos representam os comportamentos que o objeto é capaz de executar.",
+    "ctx": "",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "ref": "Cebraspe · Fapeal · 16/08/2026 · Item 69",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/FAPEAL_26/arquivos/AFC3621DCE5976025DBE1928E7FAA3142A8F0D9607C0AE2175607EB002231DF1.pdf",
+    "weight": 2,
+    "exp": "Cada instância mantém seus próprios campos de instância e os métodos definem operações sobre esse estado.",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/FAPEAL_26/arquivos/5D04B5567164BBC14AE4A65442BDD8CC3FDFFBA35D35CB8F3428EF427103D62C.pdf"
+  },
+  {
+    "id": "prova-F-96",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "format": "certo-errado",
+    "disc": "Oficiais · TI",
+    "q": "No OpenID Connect, o ID Token é um JWT que contém declarações sobre a autenticação do usuário e cuja integridade pode ser verificada por meio de assinatura digital.",
+    "ctx": "",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "ref": "Cebraspe · Fapeal · 16/08/2026 · Item 96",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/FAPEAL_26/arquivos/AFC3621DCE5976025DBE1928E7FAA3142A8F0D9607C0AE2175607EB002231DF1.pdf",
+    "weight": 2,
+    "exp": "O token de identidade transporta declarações sobre a autenticação. A assinatura permite detectar alterações no conteúdo.",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/FAPEAL_26/arquivos/5D04B5567164BBC14AE4A65442BDD8CC3FDFFBA35D35CB8F3428EF427103D62C.pdf"
+  }
+]

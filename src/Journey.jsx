@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { ALL_QUESTIONS } from './bank.js';
+import {shuffle} from './session.js';
+import {banks} from './cgu-full.js';
 import exams from './provas-cgu.json';
 import { lotes } from './cgu-autorais.js';
 import { dayNumber, goals, level, medals, practicePlan, snapshot } from './journey.js';
 import './journey.css';
 
-const cgu = [...exams.flatMap(x => x.questions), ...lotes.v2, ...lotes.v1];
+const cgu = [...exams.flatMap(x => x.questions), ...lotes.v2, ...lotes.v1, ...shuffle(Object.values(banks).flat())];
 const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
 function Peaks() {

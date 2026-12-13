@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { additionalCases, tcuRubric } from './cgu-discursivas.js';
 import { modelAnswers } from './cgu-respostas-modelo.js';
 import { thematicCases } from './cgu-temas-discursiva.js';
+import CguTimed from './CguTimed.jsx';
+import { complementares } from './cgu-complementares.js';
 import { desafios } from './cgu-desafios.js';
 import { Reward } from './Journey.jsx';
 import { PesquisaDiscursiva, Autoavaliacao } from './CguPesquisaDiscursiva.jsx';
@@ -11,6 +13,7 @@ const MODEL_CHARACTERS_PER_LINE = 60;
 
 const cases = [
   ...desafios,
+  ...complementares,
   ...thematicCases,
   {
     id: 'tcu26-scrum',
@@ -174,7 +177,8 @@ export default function CguDiscursiva({ reviewEssay }) {
   return (
     <section className="card cgu-discursiva" aria-labelledby="cgu-situacao-problema">
       <h2 id="cgu-situacao-problema">Treino de situação-problema</h2>
-      <p>{desafios.length} novos desafios autorais com resposta-modelo e autoavaliação. Escreva para revisar pelos critérios ou abra a resposta diretamente para uma leitura rápida.</p>
+      <p>{desafios.length} desafios técnicos e {complementares.length} novos desafios complementares com resposta-modelo e autoavaliação. Escreva para revisar pelos critérios ou abra a resposta diretamente para uma leitura rápida.</p>
+      <CguTimed cases={cases} />
       <PesquisaDiscursiva />
       <details>
         <summary>Método de rascunho de um aprovado da CGU</summary>
