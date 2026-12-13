@@ -103,3 +103,16 @@ test('P3 avançada inclui oito questões por eixo, com peso e contexto preservad
  assert.ok(advanced.every(q=>banks.P3.includes(q)&&mapped.includes(q)&&!('expected' in q)));
  assert.equal(score(advanced,Object.fromEntries(advanced.map(q=>[q.id,q.ans]))).P3,64);
 });
+test('Cada questão autoral preserva sua referência, resposta e justificativa',()=>{
+ const texts=new Set();
+ for(const q of mapped){
+  assert.ok(q.id && q.item && q.disc && q.ref.includes(q.item),q.id);
+  assert.equal(q.weight,q.block==='P3'?2:1,q.id);
+  assert.ok(['C','E'].includes(q.ans),q.id);
+  assert.deepEqual(q.opts,['Certo','Errado'],q.id);
+  assert.ok(q.exp.trim().length>30 && q.q.trim().length>10,q.id);
+  const text=q.q.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim();
+  assert.ok(!texts.has(text),q.id);
+  texts.add(text);
+ }
+});

@@ -9,14 +9,13 @@ import official from './cgu-selecao.json' with {type:'json'};
 import {lotes,eixos} from './cgu-autorais.js';
 import {shuffle} from './session.js';
 
-export const extras = rows.flatMap(([section,item,context,...claims],i)=>{
-  const exp=claims.pop();
+export const extras = rows.flatMap(({section,item,ctx,claims,exp})=>{
   const block=section.slice(0,2);
   const disc=block+' · '+(eixos[section.slice(3)] ?? section.slice(3));
-  return claims.map((claim,j)=>({
-    id:'affc-ref-'+i+'-'+j, block, disc, item, collection:'cgu', source:'autoral',
+  return claims.map(({id,q,ans})=>({
+    id, block, disc, item, collection:'cgu', source:'autoral',
     format:'certo-errado', weight:block==='P3'?2:1, opts:['Certo','Errado'],
-    ctx:context+'.', q:claim+'.', ans:j<2?'C':'E',
+    ctx:ctx+'.', q:q+'.', ans,
     exp,
     ref:'Study · Autoral · '+disc+' · '+item,
   }));
@@ -35,15 +34,13 @@ export const p1Topics = {
 
 const areas = ['P1 Estado e democracia','P1 Sociedade e diversidade','P1 Ética pública','P1 Administração e políticas públicas',
   'P2 Governança e integridade','P2 Transparência e ouvidoria','P2 Direito e responsabilização','P2 Evidências e IA','P2 Auditoria governamental'];
-export const reinforcement = gaps.flatMap(({area,item,ctx,claims,exp,answers},i)=>{
+export const reinforcement = gaps.flatMap(({area,ctx,claims,exp})=>{
   const section=areas[area] ?? 'P3 '+eixos[area];
   const block=section.slice(0,2), disc=block+' · '+section.slice(3);
-  const codes=item.split('/');
-  return claims.map((q,j)=>{
-    const code=codes[j%codes.length];
-    return {id:'affc-ampliacao-'+i+'-'+j,block,disc,item:code,collection:'cgu',source:'autoral',
+  return claims.map(({id,q,item,ans})=>{
+    return {id,block,disc,item,collection:'cgu',source:'autoral',
       format:'certo-errado',weight:block==='P3'?2:1,opts:['Certo','Errado'],
-      ctx:ctx+'.',q:q+'.',ans:answers[j],exp,ref:'Study · Reforço · '+disc+' · '+code};
+      ctx:ctx+'.',q:q+'.',ans,exp,ref:'Study · Reforço · '+disc+' · '+item};
   });
 });
 export const applied = [...cases, ...technicalCases.map(({area,...row})=>({
