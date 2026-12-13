@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {banks,fullExam,mapped} from './cgu-full.js';
+import {banks,fullExam,mapped,p1Topics} from './cgu-full.js';
 import {shuffle} from './session.js';
 import {dayNumber} from './journey.js';
 
@@ -26,6 +26,17 @@ export default function CguFull({onStart,stats,game,simulation}){
    <button className="primary" onClick={()=>onStart(shuffle(pool),'treino')}>Treinar bloco</button>
    <button className="secondary" disabled={!pending.length} onClick={()=>onStart(shuffle(pending).slice(0,10),'treino')}>Até 10 inéditas · {pending.length} disponíveis</button>
   </div>
+  <details>
+   <summary>P1 · Treinos por tema · FGV · CPNU 2025</summary>
+   <p>Seleção de múltipla escolha dos cadernos já disponíveis. Seu histórico é compartilhado com os originais.</p>
+   <div className="actions">
+    {Object.entries(p1Topics).map(([name,items])=>(
+      <button key={name} className="secondary" onClick={()=>onStart(shuffle(items),'treino')}>
+        {name} · {items.filter(q=>stats[q.id]).length}/{items.length}
+      </button>
+    ))}
+   </div>
+  </details>
   <details><summary>Mapa do edital · Banco autoral</summary>
    <p>Mostrando {key==='Oficiais'?'P3':key.replace('Real','')}. Altere o banco acima para mudar de prova.</p>
    <p>Última resposta de cada item. P1 e P2 agrupadas por tema, P3 por subitem. O saldo considera apenas itens respondidos.</p>

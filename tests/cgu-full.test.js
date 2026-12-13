@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {banks,fullExam,score,mapped} from '../src/cgu-full.js';
+import {banks,fullExam,score,mapped,p1Topics} from '../src/cgu-full.js';
 import {createSession} from '../src/session.js';
 import {complementares} from '../src/cgu-complementares.js';
 test('Cargo 4 · banco, origens e respostas',()=>{
- assert.deepEqual(Object.values(banks).map(x=>x.length),[160,160,184,5,10,24]);
+ assert.deepEqual(Object.values(banks).map(x=>x.length),[160,160,184,5,24,24]);
  assert.equal(new Set(mapped.map(q=>q.id)).size,684);
  for(const q of Object.values(banks).flat())assert.ok(q.exp&&q.q&&['C','E'].includes(q.ans));
  assert.ok(banks.Oficiais.every(q=>q.keyUrl.startsWith('https://cdn.cebraspe.org.br/')&&q.bookletUrl));
@@ -28,7 +28,7 @@ test('Cargo 4 · duração, composição e notas',()=>{
 });
 test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
  const pool=[...banks.RealP1,...banks.RealP2];
- assert.equal(new Set(pool.map(q=>q.id)).size,34);
+ assert.equal(new Set(pool.map(q=>q.id)).size,48);
  for(const q of pool){
   assert.equal(q.source,'cebraspe');
   assert.equal(q.weight,1);
@@ -44,4 +44,10 @@ test('Reforço mantém justificativas e evita pistas textuais predominantes',()=
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
  }
+});
+test('P1 · atalhos mantêm os itens oficiais do CPNU sem duplicações',()=>{
+ const qs=Object.values(p1Topics).flat();
+ assert.deepEqual(Object.values(p1Topics).map(x=>x.length),[3,7,2,19]);
+ assert.equal(new Set(qs.map(x=>x.id)).size,31);
+ assert.ok(qs.every(q=>q.source==='fgv-cgu' && q.opts.length===5));
 });

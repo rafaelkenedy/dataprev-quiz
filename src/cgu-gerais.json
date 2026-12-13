@@ -644,5 +644,271 @@
     "ref": "Cebraspe · TCE-RS 2025 · Item 79",
     "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=5",
     "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-T62",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "O poder constituinte decorrente compreende, além do poder de reforma da constituição federal, o poder constituinte derivado, que consiste no poder atribuído pelo constituinte originário aos estados-membros de uma federação para a elaboração de suas constituições locais.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O poder derivado abrange o reformador, que altera a Constituição Federal, e o decorrente, que permite aos estados elaborar suas constituições. O enunciado inverte a relação entre gênero e espécie.",
+    "ref": "Cebraspe · TCU 2026 · Item 62",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T65",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "O poder constituinte originário caracteriza-se pela instauração de uma nova ordem jurídica estatal, em uma ruptura da ordem anterior.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A criação de uma nova Constituição pelo poder originário substitui o fundamento de validade da ordem anterior. Uma emenda, em contraste, segue as regras da ordem vigente.",
+    "ref": "Cebraspe · TCU 2026 · Item 65",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T66",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Permanência, estabilidade e possibilidade de mudança são exigências recíprocas para que uma constituição permaneça em vigor não apenas simbolicamente.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A estabilidade constitucional protege a continuidade da ordem jurídica. Procedimentos de alteração permitem adaptar o texto a mudanças sociais preservando essa continuidade.",
+    "ref": "Cebraspe · TCU 2026 · Item 66",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T69",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Em razão da competência concorrente para legislar sobre produção e consumo, aos estados-membros é facultado impor, por lei, às empresas seguradoras de automóveis a obrigação de comunicar ao DETRAN todos os sinistros de veículos registrados com perda total no respectivo território.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A regra descrita disciplina as obrigações de seguradoras e envolve matéria reservada à União. Invocar proteção ao consumidor não desloca a competência sobre seguros e trânsito.",
+    "ref": "Cebraspe · TCU 2026 · Item 69",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T70",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Por competir privativamente à União legislar sobre direito penal, a criação de tipo penal por meio de lei estadual consubstancia inconstitucionalidade formal manifesta e incontornável.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A Constituição, no art. 22, I, atribui à União a competência para legislar sobre direito penal. O vício formal decorre de o estado criar tipo penal fora de sua competência.",
+    "ref": "Cebraspe · TCU 2026 · Item 70",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-T71",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCU",
+    "q": "Em razão da competência concorrente para legislar sobre direito tributário, aos estados-membros é facultado instituir, por lei, programa de renegociação, regularização fiscal ou de parcelamento de débitos de ICMS que limite a fixação de honorários sucumbenciais a percentual estabelecido em lei estadual.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "O parcelamento do ICMS é tema tributário, mas limitar honorários de sucumbência envolve direito processual, matéria de competência legislativa privativa da União conforme o art. 22, I, da Constituição.",
+    "ref": "Cebraspe · TCU 2026 · Item 71",
+    "bookletUrl": "https://arquivos.qconcursos.com/prova/arquivo_prova/146630/cespe-cebraspe-2026-tcu-auditor-federal-de-controle-externo-area-de-controle-externo-orientacao-auditoria-de-tecnologia-da-informacao-prova.pdf#page=5",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCU_25_AUFC/arquivos/FC2383E92E294F91C8C350498AC15C7A00B7B145773F86084285F93A425AC852.pdf"
+  },
+  {
+    "id": "cgu-gerais-R61",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "A CF é classificada, quanto à extensão, como sintética, por reunir e sintetizar os dogmas e as ideias fundamentais predominantes no momento de sua promulgação.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A Constituição de 1988 é analítica quanto à extensão porque disciplina numerosas matérias em detalhe. A classificação dogmática utiliza outro critério, o modo de elaboração.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 61",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R62",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Quanto à rigidez, a CF classifica-se como semirrígida, em virtude do procedimento especial que se exige para sua alteração.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A exigência de procedimento mais difícil que o das leis comuns caracteriza uma Constituição rígida. Na semirrígida, parte do texto pode ser alterada pelo processo legislativo comum.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 62",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R63",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "A CF classifica-se, quanto à origem, como promulgada, por ter sido elaborada por representantes eleitos pelo povo.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A Assembleia Nacional Constituinte reuniu representantes eleitos. Essa participação popular indireta fundamenta a classificação da Constituição de 1988 como promulgada.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 63",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R64",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Ao Congresso Nacional compete a edição de lei complementar para fixar os subsídios do presidente e do vice-presidente da República.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A fixação dos subsídios é competência exclusiva do Congresso, prevista no art. 49, VIII, da Constituição. O instrumento é decreto legislativo, sem sanção presidencial.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 64",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R66",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Desde a expedição do diploma, os membros do Congresso Nacional não poderão ser presos, salvo em flagrante de crime inafiançável, caso em que os autos serão remetidos à respectiva casa legislativa, para que nela se resolva sobre a prisão.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "A proteção formal começa com a diplomação. Na hipótese excepcional de flagrante de crime inafiançável, o art. 53, § 2º, prevê a remessa dos autos à Casa respectiva em 24 horas.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 66",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R67",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Em razão da imunidade parlamentar material, os congressistas não podem ser responsabilizados, civil ou penalmente, por suas opiniões, palavras e votos, independentemente da vinculação da manifestação com o exercício do mandato.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "E",
+    "exp": "A generalização ignora o vínculo funcional. Fora do recinto parlamentar, a proteção material exige relação entre a manifestação e o exercício do mandato.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 67",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R68",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Nos casos de acumulação de cargos, empregos e funções autorizados constitucionalmente, a incidência do teto remuneratório pressupõe a consideração de cada um dos vínculos formalizados, afastada a observância do teto remuneratório quanto ao somatório dos ganhos do agente público.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "O STF, no Tema 377, reconheceu que, nas acumulações constitucionalmente autorizadas, o teto incide sobre cada vínculo considerado separadamente.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 68",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
+  },
+  {
+    "id": "cgu-gerais-R69",
+    "block": "P1",
+    "source": "cebraspe",
+    "collection": "cgu",
+    "weight": 1,
+    "format": "certo-errado",
+    "disc": "P1 · TCE-RS",
+    "q": "Sem previsão constitucionalmente adequada e instituída por lei, não é legítima a cláusula de edital de concurso público que restrinja a participação de candidato pelo simples fato de ele responder a inquérito ou ação penal.",
+    "opts": [
+      "Certo",
+      "Errado"
+    ],
+    "ans": "C",
+    "exp": "No Tema 22, o STF afastou a restrição fundada apenas na existência de investigação ou ação penal sem base legal constitucionalmente adequada. O edital isolado não cria essa restrição.",
+    "ref": "Cebraspe · TCE-RS 2025 · Item 69",
+    "bookletUrl": "https://cdn.cebraspe.org.br/concursos/tce_rs_25/arquivos/A07A9AB36794D46172971974AB0E10DD59F725E5E98C1B038920626F1434115E.pdf#page=4",
+    "keyUrl": "https://cdn.cebraspe.org.br/concursos/TCE_RS_25/arquivos/ED939BAF5B74F70525E21D4DA001CD500810EF5A5D2FC68B75B1935797F5D7D7.pdf"
   }
 ]

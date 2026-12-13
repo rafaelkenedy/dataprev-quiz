@@ -1,3 +1,4 @@
+import exams from './provas-cgu.json' with {type:'json'};
 import rows from './cgu-reforco.json' with {type:'json'};
 import gerais from './cgu-gerais.json' with {type:'json'};
 import official from './cgu-selecao.json' with {type:'json'};
@@ -16,6 +17,18 @@ export const extras = rows.flatMap(([section,item,context,...claims],i)=>{
     ref:'Study · Autoral · '+disc+' · '+item,
   }));
 });
+// Os atalhos preservam os IDs do CPNU e não entram outra vez na fila diária.
+const cpnu = exams.filter(e=>e.id.startsWith('cpnu25-')).flatMap(e=>e.questions);
+function subset(numbers) {
+  return cpnu.filter(q=>numbers.includes(Number(q.id.split('-').at(-1))));
+}
+export const p1Topics = {
+  'Estado e democracia': subset([3,4,5]),
+  'Diversidade e desigualdades': subset([2,10,16,17,18,19,20]),
+  'Ética e governança': subset([14,15]),
+  'Políticas públicas': subset([1,6,7,8,9,53,54,55,56,57,58,59,60,61,62,63,64,65,66]),
+};
+
 export const banks={P1:[],P2:[],P3:[],Oficiais:official,RealP1:gerais.filter(q=>q.block==="P1"),RealP2:gerais.filter(q=>q.block==="P2")};
 for(const q of extras) banks[q.block].push(q);
 const prior=[...lotes.v1,...lotes.v2].map(q=>({...q,block:'P3',disc:'P3 · '+eixos[q.eixo]}));

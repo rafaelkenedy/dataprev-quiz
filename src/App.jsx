@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadernos, isOfficial, officialKeyLabel } from './bank.js';
 import RichText, { Inline, plainText } from './RichText.jsx';
 import Cgu from './Cgu.jsx';
-import { score } from './cgu-full.js';
+import { score, p1Topics } from './cgu-full.js';
 import { eixos } from './cgu-autorais.js';
 import comentariosCgu from './comentarios-cgu.json';
 import { Journey, Reward } from './Journey.jsx';
@@ -12,6 +12,16 @@ import {
   answerKeys, PROGRESS_KEY, SECONDS_PER_QUESTION, completeSimulation, createSession,
   loadProgress, recordAnswers, remainingSeconds, scopedQuestions, shuffle,
 } from './session.js';
+
+const p1Labels = new Map(Object.entries(p1Topics).flatMap(([name,items]) =>
+  items.map(q => [q.id, 'P1 · ' + name])));
+function discipline(q) {
+  if (q.block || q.keyUrl) return q.disc;
+  if (q.eixo) return eixos[q.eixo];
+  if (p1Labels.has(q.id)) return p1Labels.get(q.id);
+  if (q.id.startsWith('prova-cpnu25-')) return 'CPNU · Administração';
+  return DISCIPLINES[q.disc] ?? q.disc;
+}
 
 const SOURCE_KEY = 'dataprev-quiz-source';
 const CADERNO_KEY = 'dataprev-quiz-caderno';
@@ -474,7 +484,7 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
   return (
     <main className="quiz">
       <div className="quiz-head">
-        <span className="badge">{cur.block || cur.keyUrl ? cur.disc : cur.eixo ? eixos[cur.eixo] : DISCIPLINES[cur.disc]}</span>
+        <span className="badge">{discipline(cur)}</span>
         {cur.block && cur.source === "autoral" && !cur.eixo && <span className="badge">Autoral · Study</span>}
         {cur.eixo && <span className="badge">Autoral · Study · Bateria {cur.lote ?? 1}</span>}
         {isOfficial(cur) && <span className="badge official">{cur.collection === 'cgu' ? cur.ref : `${cur.ref.match(/^FGV \d+/)[0]} · ${cadernos(cur)[0]}`}</span>}
@@ -563,7 +573,7 @@ function Result({ session, onRestart }) {
 
   const byDisc = {};
   for (const r of results) {
-    const d = (byDisc[r.qq.disc] ||= { ok: 0, total: 0 });
+    const d = (byDisc[discipline(r.qq)] ||= { ok: 0, total: 0 });
     if (r.qq.block) d.net=(d.net??0)+(r.given?(r.ok?1:-1)*r.qq.weight:0);
     d.total++;
     if (r.ok) d.ok++;
@@ -603,7 +613,7 @@ function Result({ session, onRestart }) {
             const p = Math.round((100 * d.ok) / d.total);
             return (
               <div key={k} className="bd-row">
-                <span>{autoralCgu ? eixos[k] : DISCIPLINES[k] ?? k}{d.net!=null && <small> · saldo {d.net}</small>}</span>
+                <span>{k}{d.net!=null && <small> · saldo {d.net}</small>}</span>
                 <div className="bar small"><div className={p >= 70 ? 'good' : p >= 50 ? 'mid' : 'bad'} style={{ width: `${p}%` }} /></div>
                 <span className="num">{d.ok}/{d.total}</span>
               </div>
@@ -618,7 +628,7 @@ function Result({ session, onRestart }) {
           {review.map(({ qq, given, ok }) => (
             <details key={qq.id} className="review">
               <summary>
-                <span className="badge small">{autoralCgu ? eixos[qq.eixo] : DISCIPLINES[qq.disc] ?? qq.disc}</span> {plainText(qq.q).slice(0, 160)}
+                <span className="badge small">{discipline(qq)}</span> {plainText(qq.q).slice(0, 160)}
                 {plainText(qq.q).length > 160 && '…'}
               </summary>
               <QuestionBody qq={qq} />
