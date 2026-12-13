@@ -1,4 +1,5 @@
 import exams from './provas-cgu.json' with {type:'json'};
+import advancedRows from './cgu-avancadas.json' with {type:'json'};
 import technicalCases from './cgu-aplicadas-ti.json' with {type:'json'};
 import cases from './cgu-aplicadas.json' with {type:'json'};
 import gaps from './cgu-lacunas.json' with {type:'json'};
@@ -52,10 +53,19 @@ export const applied = [...cases, ...technicalCases.map(({area,...row})=>({
   collection:'cgu', source:'autoral', format:'certo-errado', weight:row.disc.startsWith('P3')?2:1,
   opts:['Certo','Errado'], ref:'Study · Caso aplicado · '+row.disc+' · '+row.item,
 }));
+export const advanced = advancedRows.map(({area,item,ans,ctx,code,q,exp},index)=>{
+  const disc='P3 · '+eixos[area];
+  return {
+    id:'affc-avancada-'+(index+1), block:'P3', disc, item, ans, q, exp,
+    collection:'cgu', source:'autoral', format:'certo-errado', weight:2, opts:['Certo','Errado'],
+    ctx:code ? ctx+'\n\n```\n'+code+'\n```' : ctx,
+    ref:'Study · Avançadas · '+disc+' · '+item,
+  };
+});
 export const banks={P1:[],P2:[],P3:[],Oficiais:official,RealP1:gerais.filter(q=>q.block==="P1"),RealP2:gerais.filter(q=>q.block==="P2")};
-for(const q of [...extras,...reinforcement,...applied]) banks[q.block].push(q);
+for(const q of [...extras,...reinforcement,...applied,...advanced]) banks[q.block].push(q);
 const prior=[...lotes.v1,...lotes.v2].map(q=>({...q,block:'P3',disc:'P3 · '+eixos[q.eixo]}));
-export const mapped=[...extras,...reinforcement,...applied,...prior];
+export const mapped=[...extras,...reinforcement,...applied,...advanced,...prior];
 function draw(pool){
   return shuffle(Object.values(Object.groupBy(pool,q=>q.ctx||q.id)).map(group=>shuffle(group)[0]));
 }

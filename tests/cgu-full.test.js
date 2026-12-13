@@ -4,8 +4,8 @@ import {banks,fullExam,score,mapped,p1Topics} from '../src/cgu-full.js';
 import {createSession} from '../src/session.js';
 import {complementares} from '../src/cgu-complementares.js';
 test('Cargo 4 · banco, origens e respostas',()=>{
- assert.deepEqual(Object.values(banks).map(x=>x.length),[260,296,369,5,48,33]);
- assert.equal(new Set(mapped.map(q=>q.id)).size,1105);
+ assert.deepEqual(Object.values(banks).map(x=>x.length),[260,296,401,5,48,33]);
+ assert.equal(new Set(mapped.map(q=>q.id)).size,1137);
  for(const q of Object.values(banks).flat())assert.ok(q.exp&&q.q&&['C','E'].includes(q.ans));
  assert.ok(banks.Oficiais.every(q=>q.keyUrl.startsWith('https://cdn.cebraspe.org.br/')&&q.bookletUrl));
  assert.equal(complementares.length,26);
@@ -39,7 +39,7 @@ test('Itens reais de P1 e P2 mantêm referência, comentário e gabarito',()=>{
 });
 test('Reforço mantém justificativas e evita pistas textuais predominantes',()=>{
  const qs=[...banks.P1,...banks.P2,...banks.P3];
- assert.equal(new Set(qs.map(q=>q.exp)).size,357);
+ assert.equal(new Set(qs.map(q=>q.exp)).size,389);
  for(const marker of [/\b(pode|podem|ajuda|permite|favorece)\b/i,/garante|elimina|automaticamente|dispensa|sempre|comprova|exclusivamente|assegura|irrelevante/i]){
    const count=ans=>qs.filter(q=>q.ans===ans&&marker.test(q.q)).length;
    assert.ok(Math.abs(count('C')-count('E'))<15);
@@ -52,7 +52,7 @@ test('P1 · atalhos mantêm os itens oficiais do CPNU sem duplicações',()=>{
  assert.ok(qs.every(q=>q.source==='fgv-cgu' && q.opts.length===5));
 });
 import {titles} from '../src/cgu-temas-mapa.js';
-import {reinforcement,applied} from '../src/cgu-full.js';
+import {reinforcement,applied,advanced} from '../src/cgu-full.js';
 test('O mapa inclui os códigos do edital por disciplina e preserva questões únicas',()=>{
  const codes=[
   [1,1,1,1,1,2,2,3,4],[1,1,1,1,1],[1,2,2,2,1],[1,1,1,1,1],
@@ -81,7 +81,7 @@ test('Casos aplicados cobrem os 76 subitens antes limitados a um cenário',()=>{
  const key=q=>q.disc+'/'+q.item;
  const groups=qs=>Object.values(Object.groupBy(qs,key));
  const single=qs=>groups(qs).filter(group=>new Set(group.map(q=>q.ctx||q.id)).size===1);
- const previous=mapped.filter(q=>!applied.includes(q));
+ const previous=mapped.filter(q=>!applied.includes(q) && !advanced.includes(q));
  const basic=applied.filter(q=>q.block!=='P3');
  const technical=applied.filter(q=>q.block==='P3');
  const two=groups(previous.filter(q=>q.block==='P3')).filter(g=>new Set(g.map(q=>q.ctx||q.id)).size===2);
@@ -95,4 +95,11 @@ test('Casos aplicados cobrem os 76 subitens antes limitados a um cenário',()=>{
  assert.equal(single(mapped).length,0);
  assert.equal(basic.filter(q=>q.ans==='C').length,38);
  assert.equal(new Set(applied.map(q=>q.ctx)).size,156);
+});
+test('P3 avançada inclui oito questões por eixo, com peso e contexto preservados',()=>{
+ assert.deepEqual(Object.values(Object.groupBy(advanced,q=>q.disc)).map(a=>a.length),[8,8,8,8]);
+ assert.equal(advanced.filter(q=>q.ans==='C').length,16);
+ assert.equal(advanced.filter(q=>q.ctx.includes('```')).length,19);
+ assert.ok(advanced.every(q=>banks.P3.includes(q)&&mapped.includes(q)&&!('expected' in q)));
+ assert.equal(score(advanced,Object.fromEntries(advanced.map(q=>[q.id,q.ans]))).P3,64);
 });

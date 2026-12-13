@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {titles} from './cgu-temas-mapa.js';
-import {banks,fullExam,mapped,p1Topics,reinforcement,applied} from './cgu-full.js';
+import {banks,fullExam,mapped,p1Topics,reinforcement,applied,advanced} from './cgu-full.js';
 import {shuffle} from './session.js';
 import {dayNumber} from './journey.js';
 
@@ -23,6 +23,16 @@ export default function CguFull({onStart,stats,game,simulation}){
   <h2>Simulado completo · Cargo 4</h2>
   <p>170 itens autorais em 5 horas · P1 e P2 com 40 itens cada (±1) · P3 com 90 (±2). Em branco vale zero.</p>
   <button className="primary" disabled={simulation && !simulation.finished} onClick={()=>onStart(fullExam(),'simulado')}>Iniciar simulado completo</button>
+  <details>
+   <summary>P3 avançada · 32 itens autorais · {advanced.filter(q=>stats[q.id]).length} respondidos</summary>
+   <p>Java e JavaScript, SQL, arquitetura e gestão da entrega. Cada acerto vale 2 pontos e cada erro desconta 2.</p>
+   <div className="actions">
+    <button className="primary" onClick={()=>onStart(shuffle(advanced),'treino')}>Treinar as 32 avançadas</button>
+    {Object.entries(Object.groupBy(advanced,q=>q.disc)).map(([name,qs])=>
+      <button className="secondary" key={name} onClick={()=>onStart(shuffle(qs),'treino')}>{name.slice(5)} ({qs.length})</button>)}
+    <button className="secondary" disabled={simulation && !simulation.finished} onClick={()=>onStart(shuffle(advanced),'simulado')}>Simulado avançado · 64 pontos</button>
+   </div>
+  </details>
   <h3>Reforço por prova</h3>
   {key.startsWith("Real") && <p>Itens reais com gabarito definitivo. A classificação por prova da CGU é do Study. O simulado completo continua autoral.</p>}
   <label className="field">Banco
