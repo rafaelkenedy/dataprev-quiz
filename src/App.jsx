@@ -4,6 +4,8 @@ import RichText, { Inline, plainText } from './RichText.jsx';
 import Cgu from './Cgu.jsx';
 import { eixos } from './cgu-autorais.js';
 import comentariosCgu from './comentarios-cgu.json';
+import { Journey, Reward } from './Journey.jsx';
+import { credit, level } from './journey.js';
 
 import {
   answerKeys, PROGRESS_KEY, SECONDS_PER_QUESTION, completeSimulation, createSession,
@@ -191,8 +193,17 @@ export default function App() {
   }, [mode, simulationId, updateProgress]);
 
   const recordTrainingAnswer = useCallback((id, correct) => {
-    updateProgress((state) => ({ ...state, stats: recordAnswers(state.stats, [[id, correct]]) }));
+    const pairs = [[id, correct]];
+    const { game, reward } = credit(latest.current.game, latest.current.stats, pairs);
+    updateProgress(state => ({ ...state, game, stats: recordAnswers(state.stats, pairs) }));
+    return reward;
   }, [updateProgress]);
+
+  const reviewEssay = (id) => {
+    const result = credit(latest.current.game, latest.current.stats, [['essay:' + id, true]]);
+    if (result.reward.xp) updateProgress(state => ({ ...state, game: result.game }));
+    return result.reward;
+  };
 
   const finish = useCallback(() => {
     if (mode === 'simulado') closeSimulation(simulationId);
@@ -206,6 +217,7 @@ export default function App() {
       <header className="topbar">
         <span className="brand">Study</span>
         <span className="sub">{section === 'cgu' ? 'CGU · Cebraspe' : 'DATAPREV · FGV'}</span>
+        {activeScreen !== 'home' && <span className="quiz-xp">Nív. {level(progress.game?.xp ?? 0)} · {progress.game?.xp ?? 0} XP</span>}
         {activeScreen !== 'home' && (
           <button className="ghost" onClick={() => setScreen('home')}>Início</button>
         )}
@@ -217,15 +229,17 @@ export default function App() {
             <button type="button" aria-pressed={section === 'dataprev'} onClick={() => setSection('dataprev')}>DATAPREV</button>
             <button type="button" aria-pressed={section === 'cgu'} onClick={() => setSection('cgu')}>CGU</button>
           </nav>
+          <Journey progress={progress} section={section} start={start}
+            setGoal={goal => updateProgress(s => ({ ...s, game: { ...s.game, goal } }))} />
           <div hidden={section !== 'dataprev'}>
             <Home stats={stats} onStart={start} simulation={simulation} onResume={resume}
               onDiscard={() => updateProgress((state) => ({ ...state, simulation: null }))}
-              onReset={() => updateProgress((state) => ({ ...state, stats: {} }))} />
+              onReset={() => updateProgress((state) => ({ ...state, stats: {}, game: undefined }))} />
           </div>
         </>
       )}
       <div hidden={activeScreen !== 'home' || section !== 'cgu'}>
-        <Cgu onStart={start} stats={stats} simulation={simulation} onResume={resume} />
+        <Cgu onStart={start} stats={stats} simulation={simulation} onResume={resume} reviewEssay={reviewEssay} />
       </div>
       {activeScreen === 'quiz' && session && !showResult && (
         <Quiz session={session} remaining={remaining} setSession={setSession} onFinish={finish} recordTrainingAnswer={recordTrainingAnswer} />
@@ -398,7 +412,7 @@ function Home({ stats, onStart, onReset, simulation, onResume, onDiscard }) {
           {pool.length} questões nos filtros · {pool.length - unseen.length} já respondidas
         </div>
         {Object.keys(stats).length > 0 && (
-          <button className="link danger" onClick={() => confirm('Apagar todo o histórico de respostas?') && onReset()}>
+          <button className="link danger" onClick={() => confirm('Apagar histórico, XP, sequência, metas e revisões das duas abas?') && onReset()}>
             zerar histórico
           </button>
         )}
@@ -422,12 +436,13 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
 
   const choose = useCallback((letter) => {
     if (mode === 'treino' && revealed[cur.id]) return;
+    const reward = mode === 'treino' && recordTrainingAnswer(cur.id, letter === cur.ans);
     setSession((s) => ({
       ...s,
+      ...(reward && { rewards: { ...s.rewards, [cur.id]: reward } }),
       answers: { ...s.answers, [cur.id]: letter },
       revealed: mode === 'treino' ? { ...s.revealed, [cur.id]: true } : s.revealed,
     }));
-    if (mode === 'treino') recordTrainingAnswer(cur.id, letter === cur.ans);
   }, [mode, revealed, cur, setSession, recordTrainingAnswer]);
 
   const go = useCallback((delta) => {
@@ -492,6 +507,7 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
         {isRevealed && (
           <div className={`feedback ${chosen === cur.ans ? 'ok' : 'ko'}`}>
             <strong>{chosen === cur.ans ? 'Correto!' : `Resposta incorreta. Gabarito: ${cur.format === 'certo-errado' ? cur.opts[keys.indexOf(cur.ans)] : cur.ans}`}</strong>
+            <Reward reward={session.rewards?.[cur.id]} />
             <AnswerNotes question={cur} />
           </div>
         )}
@@ -528,6 +544,7 @@ function Quiz({ session, remaining, setSession, onFinish, recordTrainingAnswer }
 
 function Result({ session, onRestart }) {
   const { list, answers, mode } = session;
+  const earned = Object.values(session.rewards ?? {}).reduce((sum, r) => sum + r.xp, 0);
   const certoErrado = list[0].format === 'certo-errado';
   const autoralCgu = Boolean(list[0].eixo);
   const cguWeight = list[0].weight ?? 2;
@@ -555,6 +572,8 @@ function Result({ session, onRestart }) {
         <div className={`big ${pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'bad'}`}>{pct}%</div>
         <div>
           <p><b>{correct}</b> de {list.length} corretas{mode === 'simulado' && ` · ${blanks} em branco`}</p>
+          {mode === 'treino' ? <p className="quiz-xp">+{earned} XP neste treino</p> :
+            session.reward?.xp > 0 && <Reward reward={session.reward} />}
           {session.finished === 'prazo' && <p className="muted">Simulado encerrado pelo prazo.</p>}
           {certoErrado
             ? <p className="muted">Saldo dos itens específicos: {cguWeight * (correct - wrong.length)} / {cguWeight * list.length} pontos</p>

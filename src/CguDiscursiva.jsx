@@ -3,6 +3,7 @@ import { additionalCases, tcuRubric } from './cgu-discursivas.js';
 import { modelAnswers } from './cgu-respostas-modelo.js';
 import { thematicCases } from './cgu-temas-discursiva.js';
 import { desafios } from './cgu-desafios.js';
+import { Reward } from './Journey.jsx';
 import { PesquisaDiscursiva, Autoavaliacao } from './CguPesquisaDiscursiva.jsx';
 
 const STORAGE_PREFIX = 'study-cgu-discursiva-v1:';
@@ -58,7 +59,8 @@ function readDraft(key) {
   }
 }
 
-function Exercise({ exercise }) {
+function Exercise({ exercise, reviewEssay }) {
+  const [reward, setReward] = useState(null);
   const key = STORAGE_PREFIX + exercise.id;
   const [draft, setDraft] = useState(() => readDraft(key));
   const [reviewing, setReviewing] = useState(false);
@@ -78,6 +80,7 @@ function Exercise({ exercise }) {
 
   function updateDraft(event) {
     const value = event.target.value;
+    setReward(null);
     setDraft(value);
     try {
       localStorage.setItem(key, value);
@@ -133,6 +136,9 @@ function Exercise({ exercise }) {
             <label key={criterion}><input type="checkbox" /> {criterion}</label>
           ))}
         </fieldset>}
+        <button type="button" className="secondary" disabled={!canReview || !!reward}
+          onClick={() => setReward(reviewEssay(exercise.id))}>Concluí a revisão da resposta</button>
+        <Reward reward={reward} />
         {exercise.rubric && (
           <a href={exercise.rubric} target="_blank" rel="noreferrer">
             {exercise.preliminary ? 'Ver padrão preliminar do Cebraspe' : 'Ver padrão definitivo do Cebraspe'}
@@ -162,7 +168,7 @@ function Exercise({ exercise }) {
   );
 }
 
-export default function CguDiscursiva() {
+export default function CguDiscursiva({ reviewEssay }) {
   const [caseId, setCaseId] = useState(cases[0].id);
   const exercise = cases.find(({ id }) => id === caseId);
   return (
@@ -191,7 +197,7 @@ export default function CguDiscursiva() {
           ))}
         </select>
       </label>
-      <Exercise key={caseId} exercise={exercise} />
+      <Exercise key={caseId} exercise={exercise} reviewEssay={reviewEssay} />
     </section>
   );
 }

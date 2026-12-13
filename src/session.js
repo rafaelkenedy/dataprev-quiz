@@ -1,3 +1,5 @@
+import { credit, dayNumber } from './journey.js';
+
 export const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 const CERTO_ERRADO = ['C', 'E'];
 export const answerKeys = (question) => question.format === 'certo-errado' ? CERTO_ERRADO : LETTERS;
@@ -80,9 +82,12 @@ export function completeSimulation(progress, simulationId, now = Date.now()) {
       ? [[question.id, simulation.answers[question.id] === question.ans]]
       : [],
   );
+  const day = dayNumber(Math.min(now, simulation.deadline));
+  const { game, reward } = credit(progress.game, progress.stats, pairs, day);
   return {
+    ...progress, game,
     stats: recordAnswers(progress.stats, pairs),
-    simulation: { ...simulation, finished: now >= simulation.deadline ? 'prazo' : 'entrega' },
+    simulation: { ...simulation, reward, finished: now >= simulation.deadline ? 'prazo' : 'entrega' },
   };
 }
 

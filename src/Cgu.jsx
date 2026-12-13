@@ -102,7 +102,7 @@ function TreinoAutoral({ onStart, stats, simulation, onResume }) {
   );
 }
 
-export default function Cgu({ onStart, stats, simulation, onResume }) {
+export default function Cgu({ onStart, stats, simulation, onResume, reviewEssay }) {
   const [examId, setExamId] = useState(exams[0].id);
   const exam = exams.find((entry) => entry.id === examId);
   const { questions } = exam;
@@ -161,7 +161,7 @@ export default function Cgu({ onStart, stats, simulation, onResume }) {
           <p className="muted">O simulado usa a pontuação de específicos da CGU 2026: +2 por acerto, −2 por erro e zero em branco.</p>
         )}
       </section>
-      <CguDiscursiva />
+      <CguDiscursiva reviewEssay={reviewEssay} />
       <section className="card" aria-labelledby="cgu-discursiva">
         <h2 id="cgu-discursiva">Discursiva técnica · PCDF 2025</h2>
         <p>Pratique a questão real de DevOps sobre o modelo CALMS. Use o padrão de resposta definitivo da banca para comparar sua resposta.</p>
