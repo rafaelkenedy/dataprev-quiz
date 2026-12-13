@@ -3,6 +3,7 @@ import { DISCIPLINES, SPECIFIC, SOURCES, SOURCE_INFO, bySource, provasOf, cadern
 import RichText, { Inline, plainText } from './RichText.jsx';
 import Cgu from './Cgu.jsx';
 import { eixos } from './cgu-autorais.js';
+import comentariosCgu from './comentarios-cgu.json';
 
 import {
   answerKeys, PROGRESS_KEY, SECONDS_PER_QUESTION, completeSimulation, createSession,
@@ -13,6 +14,7 @@ const SOURCE_KEY = 'dataprev-quiz-source';
 const CADERNO_KEY = 'dataprev-quiz-caderno';
 
 function AnswerNotes({ question }) {
+  const comentario = question.collection === 'cgu' ? comentariosCgu[question.id] : question.studyComment;
   return (
     <>
       {isOfficial(question) && question.officialKey && (
@@ -24,7 +26,7 @@ function AnswerNotes({ question }) {
       {(question.source === 'cgu-esaf' || question.source === 'cgu-universidade') && (
         <p>Gabarito definitivo. Letra no caderno original: <b>{question.originalAnswer ?? question.ans}</b>.</p>
       )}
-      {question.studyComment && <p className="exp"><b>Comentário de estudo</b> · {question.studyComment}</p>}
+      {comentario && <p className="exp"><b>Comentário de estudo</b> · {comentario}</p>}
       {question.exp && <p className="exp">{question.exp}</p>}
       {question.ref && <p className="ref">{question.ref}</p>}
     </>

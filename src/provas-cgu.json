@@ -911,7 +911,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "O uso de computação em nuvem no governo federal deve obedecer à Lei Geral de Proteção de Dados Pessoais (LGPD), com garantia dos direitos fundamentais de titularidade, guarda de registros das operações de tratamento e adoção de responsabilidades compartilhadas entre órgãos e provedores. Segundo relatório da McKinsey de 2024, 78% das organizações entrevistadas afirmam já usar IA em pelo menos uma função de negócio. Apesar do entusiasmo, essa inserção de tecnologia disruptiva implica sérios riscos, como imprecisão dos resultados, quebra de privacidade e violação de propriedade intelectual. Esses riscos são tão evidentes que, segundo o mesmo estudo, cerca de 27% dos entrevistados afirmam que 100% dos resultados da IA generativa são revisados por humanos antes do uso. Ainda, o relatório aponta que não há uma propensão a abordar riscos relacionados à precisão ou explicabilidade dos resultados da IA. Ivette Luna. Da predição à compreensão : o papel da explicabilidade na implementação de IA em políticas públicas. In : Jornal da UNICAMP , 29 de setembro de 2025. Internet: <jornal.unicamp.br> (com adaptações).",
+        "q": "O uso de computação em nuvem no governo federal deve obedecer à Lei Geral de Proteção de Dados Pessoais (LGPD), com garantia dos direitos fundamentais de titularidade, guarda de registros das operações de tratamento e adoção de responsabilidades compartilhadas entre órgãos e provedores.",
         "ctx": "Com base nas normas relativas à computação em nuvem no governo federal, julgue o próximo item.",
         "opts": [
           "Certo",
@@ -929,7 +929,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "Explicabilidade e interpretabilidade tratam do desafio de entender como os modelos de aprendizado de máquina funcionam, devido especialmente à natureza de “caixa-preta” de muitos modelos, que pode tornar difícil ou impossível a capacidade de explicar uma previsão ou decisão.",
-        "ctx": "No que se refere a ética, transparência e responsabilidade no uso de IA, julgue os próximos itens.",
+        "ctx": "Segundo relatório da McKinsey de 2024, 78% das organizações entrevistadas afirmam já usar IA em pelo menos uma função de negócio. Apesar do entusiasmo, essa inserção de tecnologia disruptiva implica sérios riscos, como imprecisão dos resultados, quebra de privacidade e violação de propriedade intelectual. Esses riscos são tão evidentes que, segundo o mesmo estudo, cerca de 27% dos entrevistados afirmam que 100% dos resultados da IA generativa são revisados por humanos antes do uso. Ainda, o relatório aponta que não há uma propensão a abordar riscos relacionados à precisão ou explicabilidade dos resultados da IA. Ivette Luna. Da predição à compreensão : o papel da explicabilidade na implementação de IA em políticas públicas. In : Jornal da UNICAMP , 29 de setembro de 2025. Internet: <jornal.unicamp.br> (com adaptações).\n\nNo que se refere a ética, transparência e responsabilidade no uso de IA, julgue os próximos itens.",
         "opts": [
           "Certo",
           "Errado"
@@ -946,7 +946,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "Há discriminação algorítmica quando um sistema de IA usa, para uma tomada de decisão, sem justificativa válida, a informação de que alguém pertence a um grupo social (ou características que funcionam como proxies ), de modo a gerar desvantagens sistemáticas para esse grupo em contextos em que esse critério não deveria influenciar a decisão.",
-        "ctx": "No que se refere a ética, transparência e responsabilidade no uso de IA, julgue os próximos itens.",
+        "ctx": "Segundo relatório da McKinsey de 2024, 78% das organizações entrevistadas afirmam já usar IA em pelo menos uma função de negócio. Apesar do entusiasmo, essa inserção de tecnologia disruptiva implica sérios riscos, como imprecisão dos resultados, quebra de privacidade e violação de propriedade intelectual. Esses riscos são tão evidentes que, segundo o mesmo estudo, cerca de 27% dos entrevistados afirmam que 100% dos resultados da IA generativa são revisados por humanos antes do uso. Ainda, o relatório aponta que não há uma propensão a abordar riscos relacionados à precisão ou explicabilidade dos resultados da IA. Ivette Luna. Da predição à compreensão : o papel da explicabilidade na implementação de IA em políticas públicas. In : Jornal da UNICAMP , 29 de setembro de 2025. Internet: <jornal.unicamp.br> (com adaptações).\n\nNo que se refere a ética, transparência e responsabilidade no uso de IA, julgue os próximos itens.",
         "opts": [
           "Certo",
           "Errado"
@@ -1081,7 +1081,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "A construção de um repositório estruturado de versionamento e governança de modelos é uma prática recomendada em MLOps para garantir rastreabilidade, controle de implantação e execução segura de rollbacks . O Conselho Nacional de Justiça (CNJ) e a Universidade de Brasília (UnB) desenvolvem, no âmbito do Programa Justiça 4.0, um modelo de IA que irá permitir a verificação automática de precedentes qualificados. A partir do texto da petição inicial, o modelo será capaz de identificar os precedentes qualificados dos tribunais superiores e listá-los em ordem decrescente de similaridade, até o limite mínimo de 70% de correspondência. O modelo adota o método não supervisionado, que consiste no aprendizado de máquina de forma mais autônoma a partir da inclusão de novos dados, que não precisam ser categorizados previamente. Vanessa Maeji. Parceria com a UnB desenvolve modelo de IA de verificação automática de precedentes qualificados . In : Agência CNJ de Notícias , 24 de junho de 2023. Internet: <www.cnj.jus.br> (com adaptações). Tendo o texto como referência inicial, julgue os itens subsecutivos, a respeito de aprendizado de máquina.",
+        "q": "A construção de um repositório estruturado de versionamento e governança de modelos é uma prática recomendada em MLOps para garantir rastreabilidade, controle de implantação e execução segura de rollbacks .",
         "ctx": "Em relação a MLOps ( machine learning operations ), julgue os itens a seguir.",
         "opts": [
           "Certo",
@@ -1099,7 +1099,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "O aprendizado por reforço é essencialmente uma forma de aprendizagem não supervisionada, pois seu objetivo principal é descobrir padrões ocultos e agrupamento nos dados, sem uso de rótulos; nesse paradigma, a recompensa funciona como um critério secundário de avaliação.",
-        "ctx": "Em relação a MLOps ( machine learning operations ), julgue os itens a seguir.",
+        "ctx": "O Conselho Nacional de Justiça (CNJ) e a Universidade de Brasília (UnB) desenvolvem, no âmbito do Programa Justiça 4.0, um modelo de IA que irá permitir a verificação automática de precedentes qualificados. A partir do texto da petição inicial, o modelo será capaz de identificar os precedentes qualificados dos tribunais superiores e listá-los em ordem decrescente de similaridade, até o limite mínimo de 70% de correspondência. O modelo adota o método não supervisionado, que consiste no aprendizado de máquina de forma mais autônoma a partir da inclusão de novos dados, que não precisam ser categorizados previamente. Vanessa Maeji. Parceria com a UnB desenvolve modelo de IA de verificação automática de precedentes qualificados . In : Agência CNJ de Notícias , 24 de junho de 2023. Internet: <www.cnj.jus.br> (com adaptações). Tendo o texto como referência inicial, julgue os itens subsecutivos, a respeito de aprendizado de máquina.",
         "opts": [
           "Certo",
           "Errado"
@@ -1116,7 +1116,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "A aprendizagem por reforço se diferencia da aprendizagem supervisionada, pois se baseia em feedback avaliativo, em vez de exemplos rotulados ou especificação da ação correta por um supervisor externo, para julgar a qualidade das ações.",
-        "ctx": "Em relação a MLOps ( machine learning operations ), julgue os itens a seguir.",
+        "ctx": "O Conselho Nacional de Justiça (CNJ) e a Universidade de Brasília (UnB) desenvolvem, no âmbito do Programa Justiça 4.0, um modelo de IA que irá permitir a verificação automática de precedentes qualificados. A partir do texto da petição inicial, o modelo será capaz de identificar os precedentes qualificados dos tribunais superiores e listá-los em ordem decrescente de similaridade, até o limite mínimo de 70% de correspondência. O modelo adota o método não supervisionado, que consiste no aprendizado de máquina de forma mais autônoma a partir da inclusão de novos dados, que não precisam ser categorizados previamente. Vanessa Maeji. Parceria com a UnB desenvolve modelo de IA de verificação automática de precedentes qualificados . In : Agência CNJ de Notícias , 24 de junho de 2023. Internet: <www.cnj.jus.br> (com adaptações). Tendo o texto como referência inicial, julgue os itens subsecutivos, a respeito de aprendizado de máquina.",
         "opts": [
           "Certo",
           "Errado"
@@ -1133,7 +1133,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "Modelos preditivos dispensam validação em um conjunto separado de dados porque a acurácia calculada durante o treinamento já representa a capacidade real do modelo de prever eventos futuros.",
-        "ctx": "Em relação a MLOps ( machine learning operations ), julgue os itens a seguir.",
+        "ctx": "O Conselho Nacional de Justiça (CNJ) e a Universidade de Brasília (UnB) desenvolvem, no âmbito do Programa Justiça 4.0, um modelo de IA que irá permitir a verificação automática de precedentes qualificados. A partir do texto da petição inicial, o modelo será capaz de identificar os precedentes qualificados dos tribunais superiores e listá-los em ordem decrescente de similaridade, até o limite mínimo de 70% de correspondência. O modelo adota o método não supervisionado, que consiste no aprendizado de máquina de forma mais autônoma a partir da inclusão de novos dados, que não precisam ser categorizados previamente. Vanessa Maeji. Parceria com a UnB desenvolve modelo de IA de verificação automática de precedentes qualificados . In : Agência CNJ de Notícias , 24 de junho de 2023. Internet: <www.cnj.jus.br> (com adaptações). Tendo o texto como referência inicial, julgue os itens subsecutivos, a respeito de aprendizado de máquina.",
         "opts": [
           "Certo",
           "Errado"
@@ -3050,7 +3050,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "Uma forma de realizar desenvolvimento mobile utilizando - se JavaScript no frontend e COBOL no backend é definir o HTML básico na data division do COBOL e gerar na procedure division o conteúdo dinâmico que poderá interagir com o código JavaScript. JUSTIFICA TIVA - Certo. Em um sistema que usa COBOL no backend e JavaScript no frontend , a geração de HTML pode ocorrer com o COBOL gerando HTML básico, que é, então, aprimorado e manipulado pelo JavaScript no navegador. Essa é uma forma válida de realizar o desenvo lvimento mobile híbrido e em camadas, utilizando - se JavaScript no navegador e o COBOL no servidor. Assim, na data division do programa COBOL, é realizada a definição do conteúdo HTML básico. A data division do COBOL inclui a working - storage section , onde s e definem as variáveis e as estruturas de dados que são usadas internamente pelo programa. Em seguida, na procedure division , é escrito o conteúdo dinâmico deste HTML em uma variável de saída e que poderá interagir com código JavaScript.",
+        "q": "Uma forma de realizar desenvolvimento mobile utilizando - se JavaScript no frontend e COBOL no backend é definir o HTML básico na data division do COBOL e gerar na procedure division o conteúdo dinâmico que poderá interagir com o código JavaScript.",
         "ctx": "Julgue os próximos itens, a respeito de desenvolvimento de sistemas.",
         "opts": [
           "Certo",
@@ -3662,7 +3662,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "No gerenciamento de memória swap , cada programa tem seu próprio espaço de endereçamento, o qual é dividido em blocos denominados páginas, com uma série de endereços adjacentes. JUSTIFICATI VA - Errado. O conceito apresentado no item é o de memória virtual.",
+        "q": "No gerenciamento de memória swap , cada programa tem seu próprio espaço de endereçamento, o qual é dividido em blocos denominados páginas, com uma série de endereços adjacentes.",
         "ctx": "Julgue os próximos itens, relativos a gerenciamento de memória, conceitos de processo e threads e LDAP.",
         "opts": [
           "Certo",
@@ -4036,7 +4036,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "Uma API RESTful permite a comunicação entre cliente e servidor via HTTP, com arquitetura stateless , com suporte a cache , interface padronizada e sistema em camadas, garantindo escalabilidade e eficiência. JUSTIFICAT IVA - Certo. Uma API RESTful facilita a comunicação entre um cliente (como um navegador ou aplicativo) e um servidor por meio de solicitações HTTP. Na comunicação via HTTP, as APIs RESTful utilizam métodos HTTP, como GET, POST, PUT e DELETE, para interagir com recursos no servidor.",
+        "q": "Uma API RESTful permite a comunicação entre cliente e servidor via HTTP, com arquitetura stateless , com suporte a cache , interface padronizada e sistema em camadas, garantindo escalabilidade e eficiência.",
         "ctx": "A respeito dos padrões e das tecnologias de comunicação e integração de sistemas, julgue os itens que se seguem.",
         "opts": [
           "Certo",
@@ -4053,7 +4053,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "Em JSON, um objeto é um conjunto não ordenado de pares nome/valor, delimitado por chaves, com os nomes e valores separados por vírgulas e os pares separados por dois - pontos. JUST IFICATIVA - Errado. Um objeto em JSON é um conjunto não ordenado de pares nome/valor. Isso significa que os itens dentro de um objeto não têm uma ordem fixa e podem ser acessados por seus nomes, independentemente da posição. Os objetos são iniciados com um a chave esquerda { e terminados com uma chave direita }. Tudo que está entre essas chaves faz parte do objeto. Os itens de um objeto JSON são organizados como pares nome/valor.",
+        "q": "Em JSON, um objeto é um conjunto não ordenado de pares nome/valor, delimitado por chaves, com os nomes e valores separados por vírgulas e os pares separados por dois - pontos.",
         "ctx": "A respeito dos padrões e das tecnologias de comunicação e integração de sistemas, julgue os itens que se seguem.",
         "opts": [
           "Certo",
@@ -4502,7 +4502,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "A interoperabilidade de sistemas é a capacidade de acessar informações de aplicações quando necessário, independentemente de onde elas estejam armazenadas ou de como sejam processadas. <message name=“getTermRequest”> <part name=“term” type=“xs:string”/> </message> <message name=“getTermResponse”> <part name=“value” type=“xs:string”/> </message> <portType name=“glossaryTerms”> <operation name=“getTerm”> <input message=“getTermRequest”/> <output message=“getTermResponse”/> </operation> </portType> <binding type=“glossaryTerms” name=“b1”> <soap:binding style=“document” transport=“http://schemas.xmlsoap.org/soap/http” /> <operation> <soap:operation soapAction=“http://example.com/getTerm”/> <input><soap:body use=“literal”/></input> <output><soap:body use=“literal”/></output> </operation> </binding>",
+        "q": "A interoperabilidade de sistemas é a capacidade de acessar informações de aplicações quando necessário, independentemente de onde elas estejam armazenadas ou de como sejam processadas.",
         "ctx": "Julgue os próximos itens, relativos a arquitetura de software .",
         "opts": [
           "Certo",
@@ -4520,7 +4520,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "No código apresentado, o termo name é um elemento e o termo message é uma tag .",
-        "ctx": "Com base no código XML precedente, julgue os próximos itens.",
+        "ctx": "Com base no código XML, julgue o item.\n\n```\n<message name=“getTermRequest”>\n<part name=“term” type=“xs:string”/>\n</message>\n<message name=“getTermResponse”>\n<part name=“value” type=“xs:string”/>\n</message>\n<portType name=“glossaryTerms”>\n<operation name=“getTerm”>\n<input message=“getTermRequest”/>\n<output message=“getTermResponse”/>\n</operation>\n</portType>\n<binding type=“glossaryTerms” name=“b1”>\n<soap:binding style=“document” transport=“http://schemas.xmlsoap.org/soap/http” />\n<operation>\n<soap:operation soapAction=“http://example.com/getTerm”/>\n<input><soap:body use=“literal”/></input>\n<output><soap:body use=“literal”/></output>\n</operation>\n</binding>\n```",
         "opts": [
           "Certo",
           "Errado"
@@ -4537,7 +4537,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "No referido código, o termo transport indica que o ESB será acessado por meio da URL a seguir. http://schemas.xmlsoap.org/soap/http",
-        "ctx": "Com base no código XML precedente, julgue os próximos itens.",
+        "ctx": "Com base no código XML, julgue o item.\n\n```\n<message name=“getTermRequest”>\n<part name=“term” type=“xs:string”/>\n</message>\n<message name=“getTermResponse”>\n<part name=“value” type=“xs:string”/>\n</message>\n<portType name=“glossaryTerms”>\n<operation name=“getTerm”>\n<input message=“getTermRequest”/>\n<output message=“getTermResponse”/>\n</operation>\n</portType>\n<binding type=“glossaryTerms” name=“b1”>\n<soap:binding style=“document” transport=“http://schemas.xmlsoap.org/soap/http” />\n<operation>\n<soap:operation soapAction=“http://example.com/getTerm”/>\n<input><soap:body use=“literal”/></input>\n<output><soap:body use=“literal”/></output>\n</operation>\n</binding>\n```",
         "opts": [
           "Certo",
           "Errado"
@@ -4570,7 +4570,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "Ao se utilizar o REST em uma arquitetura com web services , a mensagem SOAP pode ser codificada com o uso de JSON, desde que seja utilizada, no XML resultante, uma referência DTD em que seja possível definir a estrutura, os elementos e os atributos do documento XML. Tendo como referência o diagrama de caso de uso apresentado anteriormente, julgue os próximos itens, relativos a UML ( unified modeling language ).",
+        "q": "Ao se utilizar o REST em uma arquitetura com web services , a mensagem SOAP pode ser codificada com o uso de JSON, desde que seja utilizada, no XML resultante, uma referência DTD em que seja possível definir a estrutura, os elementos e os atributos do documento XML.",
         "ctx": "Julgue os próximos itens, relativos aos padrões XML, SOAP, REST e JSON.",
         "opts": [
           "Certo",
@@ -4588,7 +4588,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "No diagrama apresentado, seria adequado utilizar o diagrama de estrutura composta para, caso se queira, descrever os detalhes das partes internas que compõem uma classe e a forma como elas colaboram entre si.",
-        "ctx": "Julgue os próximos itens, relativos aos padrões XML, SOAP, REST e JSON.",
+        "ctx": "Tendo como referência o diagrama de caso de uso apresentado anteriormente, julgue os próximos itens, relativos a UML ( unified modeling language ).\n\nTranscrição do diagrama Comprar Produto (pág. 6). O cliente navega pelo catálogo, coloca itens no carrinho e finaliza a compra. De finalizar compra partem setas «extends» para informar endereço e preencher dados do cartão de crédito, e «include» para faturar compra. De preencher dados parte «include» para verificar dados do cartão de crédito. O ator sistema liga-se a verificar dados, faturar compra e enviar e-mail.",
         "opts": [
           "Certo",
           "Errado"
@@ -4605,7 +4605,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "O caso de uso informar endereço será acionado opcionalmente ao se acionar o caso de uso finalizar compra .",
-        "ctx": "Julgue os próximos itens, relativos aos padrões XML, SOAP, REST e JSON.",
+        "ctx": "Tendo como referência o diagrama de caso de uso apresentado anteriormente, julgue os próximos itens, relativos a UML ( unified modeling language ).\n\nTranscrição do diagrama Comprar Produto (pág. 6). O cliente navega pelo catálogo, coloca itens no carrinho e finaliza a compra. De finalizar compra partem setas «extends» para informar endereço e preencher dados do cartão de crédito, e «include» para faturar compra. De preencher dados parte «include» para verificar dados do cartão de crédito. O ator sistema liga-se a verificar dados, faturar compra e enviar e-mail.",
         "opts": [
           "Certo",
           "Errado"
@@ -4622,7 +4622,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "Quando o ator sistema acionar o caso de uso verificar dados do cartão de crédito , este acionará, obrigatoriamente, o caso de uso preencher dados do cartão de crédito .",
-        "ctx": "Julgue os próximos itens, relativos aos padrões XML, SOAP, REST e JSON.",
+        "ctx": "Tendo como referência o diagrama de caso de uso apresentado anteriormente, julgue os próximos itens, relativos a UML ( unified modeling language ).\n\nTranscrição do diagrama Comprar Produto (pág. 6). O cliente navega pelo catálogo, coloca itens no carrinho e finaliza a compra. De finalizar compra partem setas «extends» para informar endereço e preencher dados do cartão de crédito, e «include» para faturar compra. De preencher dados parte «include» para verificar dados do cartão de crédito. O ator sistema liga-se a verificar dados, faturar compra e enviar e-mail.",
         "opts": [
           "Certo",
           "Errado"
@@ -5301,7 +5301,7 @@
         "weight": 2,
         "format": "certo-errado",
         "disc": "outros",
-        "q": "O processo de gestão de riscos deve contribuir para a identificação dos riscos de segurança da informação. Conforme o que preconiza a LPGD para o encarregado de dados,",
+        "q": "O processo de gestão de riscos deve contribuir para a identificação dos riscos de segurança da informação.",
         "ctx": "Com base na NBR ISO/IEC 27005, julgue os itens seguintes.",
         "opts": [
           "Certo",
@@ -5319,7 +5319,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "Cabe ao encarregado aceitar reclamações e comunicações dos titulares de dados.",
-        "ctx": "julgue os itens subsequentes.",
+        "ctx": "Conforme o que preconiza a LPGD para o encarregado de dados, julgue os itens subsequentes.",
         "opts": [
           "Certo",
           "Errado"
@@ -5336,7 +5336,7 @@
         "format": "certo-errado",
         "disc": "outros",
         "q": "A identidade e as informações de contato do encarregado de dados devem ser mantidas em sigilo, podendo ser publicadas mediante solicitação do interessado.",
-        "ctx": "julgue os itens subsequentes.",
+        "ctx": "Conforme o que preconiza a LPGD para o encarregado de dados, julgue os itens subsequentes.",
         "opts": [
           "Certo",
           "Errado"

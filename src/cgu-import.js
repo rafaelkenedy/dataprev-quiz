@@ -61,7 +61,7 @@ export function readBooklet(pages, first, last) {
       const margin = Math.min(...lines.map((cells) => cells[0].x));
       for (const cells of lines) {
         const line = rowText(cells);
-        if (/^JUSTIFICATIVA\s*[-–—:]/i.test(line)) {
+        if (/^JUSTIFICATIVA[-–—:]/i.test(line.replace(/\s/g, ''))) {
           explanation = true;
           current = null;
           continue;
@@ -119,6 +119,34 @@ export async function pdfPages(pdf, data) {
   }
 }
 
+// Alguns textos-base iniciam no fim da coluna ou página do item anterior.
+export function ajustarContextos(itens) {
+  const porId = new Map(itens.map(q => [q.id, q]));
+  function mover(prefixo, anterior, inicio, destinos, formatar = texto => texto) {
+    const item = porId.get(prefixo + anterior);
+    if (!item) return;
+    const pos = item.q.indexOf(inicio);
+    if (pos < 0) return;
+    const texto = formatar(item.q.slice(pos));
+    item.q = item.q.slice(0, pos).trimEnd();
+    for (const numero of destinos) {
+      const destino = porId.get(prefixo + numero);
+      if (destino) destino.ctx = texto;
+    }
+  }
+  const tcu = 'prova-tcu26-ti-';
+  const ac = 'prova-tceac24-ti-';
+  mover(tcu, 162, 'Segundo relatório da McKinsey', [163, 164], texto =>
+    texto + '\n\n' + porId.get(tcu + 163).ctx);
+  mover(tcu, 173, 'O Conselho Nacional de Justiça', [174, 175, 176]);
+  mover(ac, 67, '<message name=', [68, 69], texto =>
+    'Com base no código XML, julgue o item.\n\n```\n' + texto.replace(/> </g, '>\n<') + '\n```');
+  mover(ac, 71, 'Tendo como referência o diagrama', [72, 73, 74], texto =>
+    texto + '\n\nTranscrição do diagrama Comprar Produto (pág. 6). O cliente navega pelo catálogo, coloca itens no carrinho e finaliza a compra. De finalizar compra partem setas «extends» para informar endereço e preencher dados do cartão de crédito, e «include» para faturar compra. De preencher dados parte «include» para verificar dados do cartão de crédito. O ator sistema liga-se a verificar dados, faturar compra e enviar e-mail.');
+  mover(ac, 114, 'Conforme o que preconiza', [115, 116], texto => texto + ' julgue os itens subsequentes.');
+  return itens;
+}
+
 export function importCguExam(exam, bookletPages, keyPages) {
   const keyRows = keyPages.flatMap(({ rows }) => rows);
   const header = keyRows.map(({ cells }) => rowText(cells)).join(' ');
@@ -127,7 +155,7 @@ export function importCguExam(exam, bookletPages, keyPages) {
   }
   const answers = readAnswerKey(keyRows, exam.first, exam.last);
   const questions = readBooklet(bookletPages, exam.first, exam.last);
-  return [...questions.values()].filter(({ number }) => answers.get(number) !== 'X')
+  const itens = [...questions.values()].filter(({ number }) => answers.get(number) !== 'X')
     .map(({ number, page, text, context }) => ({
       id: `prova-${exam.id}-${number}`,
       source: 'cebraspe',
@@ -142,4 +170,5 @@ export function importCguExam(exam, bookletPages, keyPages) {
       ref: `Cebraspe · ${exam.name} · Item ${number}`,
       bookletUrl: `${exam.booklet}#page=${page}`,
     }));
+  return ajustarContextos(itens);
 }

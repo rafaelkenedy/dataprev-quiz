@@ -138,7 +138,8 @@ export default function Cgu({ onStart, stats, simulation, onResume }) {
             ))}
           </select>
         </label>
-        <p>{questions.length} questões com gabarito definitivo.</p>
+        <p>{questions.length} questões com gabarito definitivo e comentários de estudo do Study.</p>
+        <p className="muted">No treino, a explicação aparece após a resposta. No simulado, abra cada questão na revisão após a entrega.</p>
         <div className="actions">
           <button className="primary" onClick={() => onStart(questions, 'treino')}>Começar treino</button>
           <button className="secondary" disabled={!unseen.length} onClick={() => onStart(shuffle(unseen), 'treino')}>

@@ -1,6 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readAnswerKey, readBooklet, textRows } from '../src/cgu-import.js';
+import provas from '../src/provas-cgu.json' with { type: 'json' };
+import comentarios from '../src/comentarios-cgu.json' with { type: 'json' };
+
+test('todas as questões oficiais da CGU têm explicação própria sem antecipar o gabarito', () => {
+  const itens = provas.flatMap(p => p.questions);
+  assert.deepEqual(Object.keys(comentarios).sort(), itens.map(q => q.id).sort());
+  assert.equal(new Set(Object.values(comentarios)).size, itens.length);
+  for (const q of itens) {
+    assert(comentarios[q.id].trim().length > 35, q.id);
+    assert.doesNotMatch((q.q + (q.ctx ?? '')).replace(/\s/g, ''), /JUSTIFICATIVA[-–—:](Certo|Errado)/i);
+  }
+});
 
 const item = (str, x, y) => ({ str, transform: [1, 0, 0, 1, x, y] });
 
@@ -41,7 +53,7 @@ test('ignora as colunas de preenchimento de um gabarito do Cebraspe', () => {
 test('não mostra a justificativa embutida e preserva o código da questão seguinte', () => {
   const rows = textRows([
     item('1 Enunciado um.', 36, 700),
-    item('JUSTIFICATIVA - Certo.', 36, 680),
+    item('JUSTIFICA TIVA - Certo.', 36, 680),
     item('Trecho que revela a resposta.', 36, 660),
     item('<Fi mJust>', 36, 640),
     item('const exemplo = true;', 36, 620),
